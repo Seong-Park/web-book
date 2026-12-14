@@ -23,8 +23,9 @@
   const drawerOverlay = document.getElementById('drawerOverlay');
   const menuToggle = document.getElementById('menuToggle');
   const closeSidebar = document.getElementById('closeSidebar');
-  const fontDecrease = document.getElementById('fontDecrease');
-  const fontIncrease = document.getElementById('fontIncrease');
+  const settingsToggle = document.getElementById('settingsToggle');
+  const settingsPopover = document.getElementById('settingsPopover');
+  const fontSizeIndicator = document.getElementById('fontSizeIndicator');
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
@@ -32,7 +33,8 @@
 
   // State
   let currentIndex = 0;
-  let fontSize = parseInt(localStorage.getItem(STORAGE_KEYS.fontSize) || '18', 10);
+  const defaultFontSize = window.innerWidth <= 680 ? 16 : 18;
+  let fontSize = parseInt(localStorage.getItem(STORAGE_KEYS.fontSize) || String(defaultFontSize), 10);
   let readSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.readChapters) || '[]'));
 
   // Data for Interactive Widgets
@@ -86,15 +88,18 @@
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem(STORAGE_KEYS.theme, theme);
-    document.querySelectorAll('.theme-dot').forEach((btn) => {
+    document.querySelectorAll('[data-theme-set]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.themeSet === theme);
     });
   }
 
   function applyFontSize(size) {
-    fontSize = Math.min(24, Math.max(15, size));
+    fontSize = Math.min(24, Math.max(14, size));
     document.documentElement.style.setProperty('--reader-font-size', fontSize + 'px');
     localStorage.setItem(STORAGE_KEYS.fontSize, String(fontSize));
+    if (fontSizeIndicator) {
+      fontSizeIndicator.textContent = fontSize + 'px';
+    }
   }
 
   function saveReadProgress(chapterId) {
@@ -442,13 +447,33 @@
     goToChapter(0, true);
   });
 
-  // Theme & font size listeners
-  document.querySelectorAll('.theme-dot').forEach((btn) => {
+  // Theme & font size listeners (desktop + mobile popover)
+  document.querySelectorAll('[data-theme-set]').forEach((btn) => {
     btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet));
   });
 
-  fontDecrease.addEventListener('click', () => applyFontSize(fontSize - 1));
-  fontIncrease.addEventListener('click', () => applyFontSize(fontSize + 1));
+  document.querySelectorAll('[data-font-action="decrease"]').forEach((btn) => {
+    btn.addEventListener('click', () => applyFontSize(fontSize - 1));
+  });
+  document.querySelectorAll('[data-font-action="increase"]').forEach((btn) => {
+    btn.addEventListener('click', () => applyFontSize(fontSize + 1));
+  });
+
+  // Mobile Aa settings popover
+  if (settingsToggle && settingsPopover) {
+    settingsToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = settingsPopover.classList.toggle('open');
+      settingsToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!settingsPopover.contains(e.target) && e.target !== settingsToggle) {
+        settingsPopover.classList.remove('open');
+        settingsToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 
   // Lightbox close
   lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));

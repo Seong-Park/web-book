@@ -41,17 +41,44 @@
     <div class="topbar-center" id="topbarChapterTitle">표지</div>
 
     <div class="topbar-right">
-      <div class="font-controls" role="group" aria-label="글자 크기 조절">
-        <button class="text-btn" id="fontDecrease" title="글자 작게" aria-label="글자 작게">가-</button>
-        <button class="text-btn" id="fontIncrease" title="글자 크게" aria-label="글자 크게">가+</button>
+      <div class="desktop-controls">
+        <div class="font-controls" role="group" aria-label="글자 크기 조절">
+          <button class="text-btn" data-font-action="decrease" title="글자 작게" aria-label="글자 작게">가-</button>
+          <button class="text-btn" data-font-action="increase" title="글자 크게" aria-label="글자 크게">가+</button>
+        </div>
+        <div class="theme-controls" role="group" aria-label="화면 테마 선택">
+          <button class="theme-dot light" data-theme-set="light" title="밝은 종이 모드" aria-label="밝은 종이 모드"></button>
+          <button class="theme-dot sepia" data-theme-set="sepia" title="따뜻한 세피아 모드" aria-label="따뜻한 세피아 모드"></button>
+          <button class="theme-dot dark" data-theme-set="dark" title="어두운 밤 모드" aria-label="어두운 밤 모드"></button>
+        </div>
       </div>
-      <div class="theme-controls" role="group" aria-label="화면 테마 선택">
-        <button class="theme-dot light" data-theme-set="light" title="밝은 종이 모드" aria-label="밝은 종이 모드"></button>
-        <button class="theme-dot sepia" data-theme-set="sepia" title="따뜻한 세피아 모드" aria-label="따뜻한 세피아 모드"></button>
-        <button class="theme-dot dark" data-theme-set="dark" title="어두운 밤 모드" aria-label="어두운 밤 모드"></button>
-      </div>
+
+      <!-- Mobile Reader Settings Trigger (Aa) -->
+      <button class="aa-btn" id="settingsToggle" aria-label="글자 크기 및 화면 테마 설정" aria-expanded="false">
+        Aa
+      </button>
     </div>
   </header>
+
+  <!-- Mobile Reader Settings Popover -->
+  <div class="settings-popover" id="settingsPopover" role="dialog" aria-label="읽기 화면 설정">
+    <div class="settings-row">
+      <span class="settings-label">글자 크기</span>
+      <div class="font-controls">
+        <button class="text-btn" data-font-action="decrease">가-</button>
+        <span class="font-size-indicator" id="fontSizeIndicator">17px</span>
+        <button class="text-btn" data-font-action="increase">가+</button>
+      </div>
+    </div>
+    <div class="settings-row">
+      <span class="settings-label">화면 테마</span>
+      <div class="theme-pills">
+        <button class="theme-pill" data-theme-set="light">밝음</button>
+        <button class="theme-pill" data-theme-set="sepia">세피아</button>
+        <button class="theme-pill" data-theme-set="dark">다크</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Mobile Drawer Overlay -->
   <div class="drawer-overlay" id="drawerOverlay"></div>
