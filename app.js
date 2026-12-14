@@ -306,6 +306,103 @@
         });
       });
     }
+
+    // Widget 4: Quick Self-Check Quiz (Appendix)
+    const quizList = document.getElementById('quizList');
+    if (quizList) {
+      const scoreBadge = document.getElementById('quizScoreBadge');
+      const QUESTIONS = [
+        {
+          q: 'Q1. 커즈와일이 말하는 "수확 가속의 법칙"의 핵심은 무엇일까요?',
+          options: [
+            '기술은 매년 똑같은 속도(일직선)로 천천히 발전한다.',
+            '더 좋은 기술이 다음 기술을 더 빨리 만들어내어 기하급수적으로 빨라진다.',
+            '반도체 크기가 한계에 도달하면 AI 발전도 곧 멈춘다.'
+          ],
+          answer: 1,
+          explain: '정답! 좋은 도구가 다음 도구를 더 빨리·싸게 만드는 선순환 덕분에 정보 기술은 두 배씩(기하급수적으로) 가속해요.'
+        },
+        {
+          q: 'Q2. 커즈와일이 "뇌가 클라우드와 연결돼도 여전히 나"라고 주장하는 철학적 근거는?',
+          options: [
+            '내 몸의 세포는 평생 한 번도 바뀌지 않기 때문이다.',
+            '"나"는 몸의 재료가 아니라 계속 이어지는 기억과 성격의 "패턴"이기 때문이다.',
+            'AI가 인간의 기억을 전부 지우고 새로 써주기 때문이다.'
+          ],
+          answer: 1,
+          explain: '정답! 물방울이 계속 바뀌어도 같은 강물이듯, 기억과 성격의 정보 패턴이 이어지면 여전히 "나"라는 패턴주의(Patternism)예요.'
+        },
+        {
+          q: 'Q3. "수명 탈출 속도(LEV)"가 뜻하는 상태는?',
+          options: [
+            '우주선을 타고 지구를 탈출해 무중력에서 사는 것',
+            '내가 1년 나이를 먹는 동안 의학 기술이 기대수명을 1년 이상 늘려주는 시점',
+            '영양제만 먹으면 운동을 전혀 안 해도 되는 상태'
+          ],
+          answer: 1,
+          explain: '정답! 의학의 발전 속도가 노화의 속도를 추월해, 1년 살수록 남은 수명이 오히려 늘어나는 분기점을 뜻해요.'
+        },
+        {
+          q: 'Q4. AI·바이오 위험에 대한 커즈와일의 핵심 해법은?',
+          options: [
+            '모든 AI와 생명공학 연구를 전 세계적으로 영구 금지한다.',
+            '위험은 과장됐으니 아무 규제 없이 내버려 둔다.',
+            '기술을 멈추는 대신, 선제적 방어 기술(나노 면역 체계 등)과 국제 협력·AI 정렬을 강화한다.'
+          ],
+          answer: 2,
+          explain: '정답! 착한 연구만 멈추면 오히려 무방비 상태가 되므로, 백신처럼 더 강력한 방어 기술과 안전장치를 먼저 구축해야 한다고 강조해요.'
+        }
+      ];
+
+      let answered = 0;
+      let correctCount = 0;
+
+      quizList.innerHTML = QUESTIONS.map(
+        (item, qi) => `
+          <div class="quiz-card" data-qi="${qi}">
+            <p class="quiz-q">${item.q}</p>
+            <div class="quiz-options">
+              ${item.options
+                .map(
+                  (opt, oi) =>
+                    `<button class="quiz-opt" data-oi="${oi}">${oi + 1}. ${opt}</button>`
+                )
+                .join('')}
+            </div>
+            <p class="quiz-feedback"></p>
+          </div>
+        `
+      ).join('');
+
+      quizList.querySelectorAll('.quiz-card').forEach((card) => {
+        const qi = parseInt(card.dataset.qi, 10);
+        const item = QUESTIONS[qi];
+        const feedback = card.querySelector('.quiz-feedback');
+        const buttons = card.querySelectorAll('.quiz-opt');
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (card.dataset.done === '1') return;
+            card.dataset.done = '1';
+            answered++;
+
+            const chosen = parseInt(btn.dataset.oi, 10);
+            buttons.forEach((b) => (b.disabled = true));
+            buttons[item.answer].classList.add('correct');
+
+            if (chosen === item.answer) {
+              correctCount++;
+              feedback.textContent = '✅ ' + item.explain;
+            } else {
+              btn.classList.add('wrong');
+              feedback.textContent = '💡 아쉽지만 오답! ' + item.explain;
+            }
+            feedback.classList.add('show');
+            scoreBadge.textContent = `${answered} / ${QUESTIONS.length} 풀음 (정답 ${correctCount}개)`;
+          });
+        });
+      });
+    }
   }
 
   // Reading scroll progress bar

@@ -373,7 +373,11 @@ window.BOOK_CHAPTERS = [
       </p>
       <p>
         그런데 4장에서 커즈와일은 엄청난 양의 실제 통계 데이터를 펼쳐 보이며 이렇게 말해요.
-        <strong>"우리가 그렇게 느끼는 건 세상이 나빠져서가 아니라, 나쁜 소식만 실시간으로 우리 스마트폰에 쏟아지기 때문이야!"</strong>
+        <strong>"우리가 그렇게 느끼는 건 세상이 나빠져서가 아니라, 인간 뇌가 원래 '좋은 추세'보다 '당장의 위협'에 민감하게 진화했고, 나쁜 소식만 실시간으로 우리 스마트폰에 쏟아지기 때문이야!"</strong>
+      </p>
+      <p>
+        또 한 가지 놓치기 쉬운 사실이 있어요. 정보 기술은 생각보다 훨씬 강력한 <strong>'위대한 민주화 도구'</strong>라는 점이에요.
+        옛날엔 왕이나 억만장자만 누리던 방대한 지식, 번역, 교육, 의료 정보를 지금은 전 세계 수십억 명이 주머니 속 스마트폰 하나로 공짜처럼 누리고 있거든요.
       </p>
 
       <h2>뉴스가 안 보여주는 조용한 기적들</h2>
@@ -567,9 +571,10 @@ window.BOOK_CHAPTERS = [
       </div>
 
       <div class="callout warn">
-        <div class="callout-title">⚠️ 3. 통제 불능 AI와 사이버 범죄</div>
+        <div class="callout-title">⚠️ 3. AI 정렬 문제(Alignment)와 사이버 범죄</div>
         <p>
-          인간보다 훨씬 똑똑한 AI가 우리 가치관과 어긋난 목표를 추구하거나, 정교한 사이버 범죄·대규모 감시·자율 무기 등에 악용될 위험도 분명히 존재해요.
+          인간보다 훨씬 똑똑한 AI가 <strong>인간의 가치관·윤리와 어긋난 목표를 추구하는 'AI 정렬 문제(AI Alignment Problem)'</strong>가 가장 큰 숙제예요.
+          여기에 정교한 사이버 범죄·대규모 감시·자율 무기 등에 악용될 위험도 분명히 존재하죠.
         </p>
       </div>
 
@@ -645,6 +650,20 @@ window.BOOK_CHAPTERS = [
           <p>
             AI는 외계에서 쳐들어온 침략자가 아니에요. 인류 문명과 지식이 낳은 자식이고, 곧 우리의 뇌와 연결되어 한 몸이 될 도구예요.
             안전장치와 윤리 기준을 잘 세우면서 함께 진화해 나간다면, 우리는 더 자비롭고 창의적인 존재로 거듭날 수 있습니다.
+          </p>
+        </div>
+
+        <div class="dialogue-card cassandra">
+          <div class="dialogue-speaker">🔥 카산드라의 질문 4: "끝없는 기술 성장이 결국 지구 환경을 망가뜨리는 거 아냐?"</div>
+          <p>
+            지금도 데이터센터 전기 때문에 난리인데, 기술이 기하급수적으로 커지면 지구가 버틸 수 있을까요?
+          </p>
+        </div>
+        <div class="dialogue-card ray">
+          <div class="dialogue-speaker">🧭 커즈와일의 대답: "오히려 더 작고 효율적인 청정 기술이 지구를 살려요."</div>
+          <p>
+            옛날의 거대한 화석연료 공장과 달리, 정보 기술과 나노기술은 점점 더 적은 자원으로 더 많은 가치를 만들어내요.
+            태양광·배터리 효율이 기하급수적으로 좋아지고 AI가 에너지와 신소재를 최적화하면, 성장과 환경 보호는 충돌하지 않고 함께 갈 수 있어요.
           </p>
         </div>
       </div>
@@ -729,6 +748,26 @@ window.BOOK_CHAPTERS = [
           <p class="glossary-en">Universal Basic Income</p>
           <p class="glossary-def">AI 자동화로 일자리가 재편되는 과도기에, 모든 시민에게 조건 없이 기본 생활비를 지급해 안전망을 만드는 제도.</p>
         </div>
+        <div class="glossary-card">
+          <h3 class="glossary-term">AI 정렬 문제</h3>
+          <p class="glossary-en">The AI Alignment Problem</p>
+          <p class="glossary-def">인간보다 똑똑해진 AI가 엉뚱하거나 위험한 행동을 하지 않도록, 인간의 가치관과 안전 목표에 맞게 설계·통제하는 핵심 과제.</p>
+        </div>
+        <div class="glossary-card">
+          <h3 class="glossary-term">감각질 (퀄리아)</h3>
+          <p class="glossary-en">Qualia</p>
+          <p class="glossary-def">"빨간색을 볼 때의 느낌", "딸기의 달콤함"처럼 주관적으로 직접 느끼는 생생한 경험. AI가 진짜 의식을 가질 수 있는지 논할 때 핵심 개념이에요.</p>
+        </div>
+      </div>
+
+      <h2>🎯 완독 기념: 1분 핵심 이해도 퀴즈</h2>
+      <div class="widget-box" id="quizWidget">
+        <div class="widget-header">
+          <h3 class="widget-title">🧠 내 특이점 이해도는 몇 점?</h3>
+          <span class="widget-tag" id="quizScoreBadge">0 / 4 풀음</span>
+        </div>
+        <p class="widget-desc">방금 읽은 핵심 개념 4가지를 가볍게 체크해 보세요! 보기를 누르면 바로 정답과 쉬운 해설이 나와요.</p>
+        <div class="quiz-list" id="quizList"></div>
       </div>
 
       <h2>📚 오픈소스 현황 및 참고 자료</h2>
@@ -736,7 +775,7 @@ window.BOOK_CHAPTERS = [
         <div class="callout-title">ℹ️ 오픈소스 참고 및 저작권 안내</div>
         <p>
           레이 커즈와일의 원서 <em>The Singularity Is Nearer</em>(2024)는 저작권이 있는 상업 출판물(Viking / Penguin Books)이므로 원문 전문을 복제하지 않았습니다.
-          대신 오픈소스 미래학 요약 프로젝트인 <strong>Futurismo Tropical (GitHub)</strong>의 챕터 요약·예측 방법론 분석과, 공개된 원서 목차·위키피디아·LessWrong 리뷰·국내 번역서(《마침내 특이점이 시작된다》) 서지 정보를 교차 참고하여 <strong>누구나 쉽게 이해할 수 있는 한국어 구어체 웹북</strong>으로 재구성했습니다.
+          대신 오픈소스 학습·요약 프로젝트인 <strong>Futurismo Tropical</strong>, <strong>SI-SIN-Study-App</strong>, <strong>awesome-agi-aci-asi</strong>와 공개된 원서 목차·위키피디아·LessWrong 리뷰·국내 번역서(《마침내 특이점이 시작된다》) 서지 정보를 교차 참고하여 <strong>누구나 쉽게 이해할 수 있는 한국어 구어체 웹북</strong>으로 재구성했습니다.
         </p>
       </div>
 
@@ -747,26 +786,31 @@ window.BOOK_CHAPTERS = [
           <br /><a href="https://github.com/edrodrigues/futurismo-tropical" target="_blank" rel="noopener noreferrer">GitHub — edrodrigues/futurismo-tropical ↗</a>
         </li>
         <li class="ref-item">
-          <strong>2. 원서 정보 — Ray Kurzweil (2024)</strong>
+          <strong>2. 오픈소스 학습 앱 — SI-SIN-Study-App (GitHub)</strong>
+          <em>The Singularity Is Nearer</em> 8개 챕터 구조화 요약, 40개 핵심 개념, 주요 논점 및 퀴즈 구성 참고.
+          <br /><a href="https://github.com/AlanSinclair-spec/SI-SIN-Study-App" target="_blank" rel="noopener noreferrer">GitHub — AlanSinclair-spec/SI-SIN-Study-App ↗</a>
+        </li>
+        <li class="ref-item">
+          <strong>3. AGI/ASI 큐레이션 목록 — awesome-agi-aci-asi (GitHub)</strong>
+          AGI·초지능(ASI)·특이점 핵심 문헌 및 제어/정렬 문제(Control &amp; Alignment) 정의 참고.
+          <br /><a href="https://github.com/nellaivijay/awesome-agi-aci-asi" target="_blank" rel="noopener noreferrer">GitHub — nellaivijay/awesome-agi-aci-asi ↗</a>
+        </li>
+        <li class="ref-item">
+          <strong>4. 원서 정보 — Ray Kurzweil (2024)</strong>
           <em>The Singularity Is Nearer: When We Merge with AI</em>, Viking / Penguin Random House.
           <br /><a href="https://en.wikipedia.org/wiki/The_Singularity_Is_Nearer" target="_blank" rel="noopener noreferrer">Wikipedia — The Singularity Is Nearer ↗</a>
         </li>
         <li class="ref-item">
-          <strong>3. 국내 번역서 서지 정보 (2025)</strong>
+          <strong>5. 국내 번역서 서지 정보 (2025)</strong>
           레이 커즈와일 저, 《마침내 특이점이 시작된다》 공개 목차 및 서지 요약 참고.
         </li>
         <li class="ref-item">
-          <strong>4. 공식 미래학·예측 아카이브</strong>
-          커즈와일의 수확 가속의 법칙 및 연도별 기술 예측 검증 아카이브.
-          <br /><a href="https://www.kurzweilai.net/" target="_blank" rel="noopener noreferrer">KurzweilAI.net 공식 사이트 ↗</a>
+          <strong>6. 공식 미래학·예측 아카이브 &amp; 심층 리뷰</strong>
+          <a href="https://www.kurzweilai.net/" target="_blank" rel="noopener noreferrer">KurzweilAI.net ↗</a> ·
+          <a href="https://www.lesswrong.com/" target="_blank" rel="noopener noreferrer">LessWrong AI Reviews ↗</a>
         </li>
         <li class="ref-item">
-          <strong>5. 심층 서평 및 비판적 분석 참고</strong>
-          AI 타임라인(2029/2045), 수명 탈출 속도(LEV), 나노기술 실현 가능성에 대한 커뮤니티 분석.
-          <br /><a href="https://www.lesswrong.com/" target="_blank" rel="noopener noreferrer">LessWrong — AI & Singularity Reviews ↗</a>
-        </li>
-        <li class="ref-item">
-          <strong>6. 개념 일러스트 & 오픈 웹북 소스</strong>
+          <strong>7. 개념 일러스트 &amp; 오픈 웹북 소스</strong>
           본 웹북의 모든 개념 일러스트는 <strong>Nano Banana 3</strong>로 제작되었으며, 소스코드는 GitHub에서 관리됩니다.
           <br /><a href="https://github.com/Seong-Park/web-book" target="_blank" rel="noopener noreferrer">GitHub — Seong-Park/web-book ↗</a>
         </li>
