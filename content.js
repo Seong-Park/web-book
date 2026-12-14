@@ -242,6 +242,16 @@ window.BOOK_CHAPTERS = [
         그래서 AI가 언어를 이해하고, 그림을 그리고, 추론까지 해내는 속도가 갑자기 폭발한 거예요.
       </p>
 
+      <div class="callout easy">
+        <div class="callout-title">💡 AI 역사 속 두 진영의 대결: 기호주의 vs 연결주의</div>
+        <p>
+          옛날 AI 연구자들은 두 편으로 나뉘어 싸웠대요.
+          <strong>기호주의(Symbolic AI)</strong>는 "세상의 모든 규칙을 사람이 직접 코드로 짜 넣자!"는 쪽이었고,
+          <strong>연결주의(Connectionist AI)</strong>는 "인간 뇌의 신경망처럼 스스로 패턴을 배우게 하자!"는 쪽이었죠.
+          결국 승자는 <strong>연결주의(딥러닝)</strong>였어요. 우리 신피질이 일하는 방식을 그대로 따라 했더니 비로소 인간처럼 말하고 추론하기 시작했거든요!
+        </p>
+      </div>
+
       <figure class="concept-figure">
         <img src="assets/images/ch2-neocortex.jpg" alt="인간의 신피질이 클라우드 AI와 부드럽게 연결되는 모습" data-zoom-src="assets/images/ch2-neocortex.jpg" data-zoom-caption="두개골의 물리적 한계를 넘어 클라우드로 확장되는 신피질 — Nano Banana 3 개념 일러스트" />
         <figcaption>
@@ -322,6 +332,17 @@ window.BOOK_CHAPTERS = [
           마치 좋아하는 노래가 LP판에 담겨 있든, CD에 담겨 있든, 스마트폰 MP3 파일로 담겨 있든 <strong>똑같은 그 노래</strong>인 것과 같아요.
         </p>
       </div>
+
+      <h2>AI도 정말 '느낌(의식)'을 가질 수 있을까?</h2>
+      <p>
+        여기서 철학자들이 <strong>'의식의 어려운 문제(Hard Problem of Consciousness)'</strong>라고 부르는 질문이 나와요.
+        우리가 딸기를 먹을 때 느끼는 달콤함, 빨간색을 볼 때 느끼는 그 생생한 느낌을 <strong>'감각질(Qualia)'</strong>이라고 부르거든요.
+        "AI가 아무리 사람처럼 '아, 슬퍼요'라고 말해도, 진짜 마음속으로 슬픔을 느낄까? 아니면 그럴듯하게 연기만 하는 걸까?" 하는 문제죠.
+      </p>
+      <p>
+        커즈와일은 만약 미래의 AI가 인간 뇌만큼 복잡하게 생각하고 감정을 표현하며 "나를 끄지 말아 주세요"라고 호소한다면,
+        <strong>우리가 그 AI에게 의식이 없다고 함부로 단정 지을 수 없으며, 의식을 가진 AI를 대하는 윤리적 기준</strong>도 진지하게 고민해야 한다고 말해요.
+      </p>
 
       <h2>점진적 업그레이드, 그리고 '애프터 라이프'</h2>
       <p>
@@ -415,8 +436,8 @@ window.BOOK_CHAPTERS = [
       <div class="callout easy">
         <div class="callout-title">💡 이번엔 속도가 너무 빨라서 다르지 않을까요?</div>
         <p>
-          맞아요! 커즈와일도 이번 AI 혁명은 옛날 산업혁명보다 <strong>변화 속도가 훨씬 빠르다</strong>는 걸 잘 알아요.
-          옛날엔 몇 세대에 걸쳐 천천히 바뀌었지만, 지금은 한 사람의 인생 안에서 직업이 몇 번씩 바뀔 수 있거든요.
+          맞아요! 커즈와일도 <strong>자율주행</strong>이나 생성형 AI처럼 이번 변화는 옛날 산업혁명보다 <strong>훨씬 빠르다</strong>는 걸 잘 알아요.
+          과거에는 기존 기술이 사라지고(탈숙련) 새 기술을 배우는(재숙련) 흐름이 반복됐지만, 앞으로는 AI가 너무 많은 일을 대신하면서 아예 전통적 의미의 숙련이 필요 없어지는 <strong>'비숙련화(Unskilling)'</strong> 전환기까지 올 수 있거든요.
           그래서 커즈와일은 <strong>과도기의 충격을 막아줄 안전망</strong>이 꼭 필요하다고 말해요.
         </p>
       </div>
@@ -453,7 +474,7 @@ window.BOOK_CHAPTERS = [
       <p>
         "건강하게 150살, 아니 원하는 만큼 오래 살 수 있다면 어떨까요?"
         커즈와일이 이 책에서 가장 열정적으로 이야기하는 분야가 바로 <strong>건강과 장수(노화 극복)</strong>예요.
-        실제로 커즈와일 본인도 1948년생인데, 이 미래를 직접 살아보기 위해 철저한 식단과 건강 관리를 실천하는 걸로 유명하죠.
+        핵심은 <strong>"의학이 이제 드디어 '정보 기술(IT)'로 변했다!"</strong>는 거예요. 우리 몸의 DNA와 세포도 결국 디지털 데이터처럼 분석하고 시뮬레이션할 수 있게 되면서, 의학도 스마트폰처럼 기하급수적으로 발전하기 시작했거든요.
       </p>
 
       <h2>1년 살면 수명이 1년 이상 늘어난다? '수명 탈출 속도'</h2>
@@ -546,9 +567,9 @@ window.BOOK_CHAPTERS = [
       </div>
 
       <div class="callout warn">
-        <div class="callout-title">⚠️ 3. 통제 불능 AI와 오용</div>
+        <div class="callout-title">⚠️ 3. 통제 불능 AI와 사이버 범죄</div>
         <p>
-          인간보다 훨씬 똑똑한 AI가 우리 가치관과 어긋난 목표를 추구하거나, 권위주의 세력이 AI로 사람들을 감시하고 무기를 만드는 데 쓸 위험도 분명히 존재해요.
+          인간보다 훨씬 똑똑한 AI가 우리 가치관과 어긋난 목표를 추구하거나, 정교한 사이버 범죄·대규모 감시·자율 무기 등에 악용될 위험도 분명히 존재해요.
         </p>
       </div>
 
@@ -562,9 +583,8 @@ window.BOOK_CHAPTERS = [
         둘째, 기술을 멈추면 지금 이 순간에도 질병과 가난으로 고통받는 수억 명의 사람들을 구할 기회까지 포기하게 돼요.
       </p>
       <p>
-        그래서 커즈와일이 내놓는 해법은 <strong>'방어 기술(Defensive Tech)의 선제적 개발'과 '민주적 감시·안전 기준'</strong>이에요.
-        컴퓨터 바이러스가 생겼을 때 컴퓨터를 없앤 게 아니라 강력한 백신 프로그램을 만들어 막아냈듯,
-        나쁜 AI는 착한 감시 AI로 막고, 새로운 바이러스는 며칠 만에 백신을 찍어내는 AI 바이오 방어망으로 지켜내야 한다는 거죠.
+        그래서 커즈와일이 내놓는 해법은 <strong>'방어 기술(Defensive Tech)의 선제적 개발', '국제 협력', 그리고 '나노기술 면역 체계(Nanotechnology Immune System)'</strong>예요.
+        우리 몸의 백혈구가 나쁜 세균을 즉시 잡아내듯, 나쁜 AI는 감시 AI로 막고, 새로운 바이러스나 오작동 나노봇은 실시간으로 탐지·중화하는 강력한 방어망을 미리 구축해야 한다는 거죠.
       </p>
     `
   },
@@ -637,6 +657,15 @@ window.BOOK_CHAPTERS = [
         </figcaption>
       </figure>
 
+      <h2>커즈와일 예측법의 강점과 한계, 균형 있게 보기</h2>
+      <div class="callout tip">
+        <div class="callout-title">🔍 커즈와일의 미래 예측법, 무엇을 잘 보고 무엇을 놓칠 수 있을까?</div>
+        <p>
+          <strong>강점:</strong> 컴퓨팅 성능, DNA 해독 비용, 인터넷 보급률 같은 <strong>방대한 역사적 데이터와 기하급수 곡선</strong>을 바탕으로 장기 흐름을 꿰뚫어 보는 힘이 대단해요.<br />
+          <strong>한계:</strong> 반대로 기술 곡선에 집중하다 보니, <strong>예측 불가능한 돌발 변수(전쟁·팬데믹 같은 블랙 스완)</strong>나 <strong>복잡한 정치·사회·경제적 갈등</strong>이 기술 보급 속도를 늦추는 영향은 다소 가볍게 보는 경향이 있다는 지적도 받아요.
+        </p>
+      </div>
+
       <h2>이 책을 덮으며, 우리에게 남는 질문</h2>
       <p>
         커즈와일의 예언이 100% 그대로, 정확히 2029년과 2045년에 딱 맞춰 일어날지는 아무도 장담할 수 없어요.
@@ -704,35 +733,40 @@ window.BOOK_CHAPTERS = [
 
       <h2>📚 오픈소스 현황 및 참고 자료</h2>
       <div class="callout easy">
-        <div class="callout-title">ℹ️ 오픈소스 원문 안내</div>
+        <div class="callout-title">ℹ️ 오픈소스 참고 및 저작권 안내</div>
         <p>
-          레이 커즈와일의 <em>The Singularity Is Nearer</em>(2024)는 저작권이 있는 상업 출판물(Viking / Penguin Books)이라 GitHub 등에 공식 오픈소스 원문 전문이 공개되어 있지는 않아요.
-          대신 본 웹북은 공개된 원서 목차, 출판사 공식 서평, 위키피디아, 주요 기술 리뷰(LessWrong 등), 국내 번역서(《마침내 특이점이 시작된다》) 공개 서지 정보를 교차 확인하여 <strong>누구나 쉽게 이해할 수 있는 독립 해설·요약본</strong>으로 새롭게 집필했어요.
+          레이 커즈와일의 원서 <em>The Singularity Is Nearer</em>(2024)는 저작권이 있는 상업 출판물(Viking / Penguin Books)이므로 원문 전문을 복제하지 않았습니다.
+          대신 오픈소스 미래학 요약 프로젝트인 <strong>Futurismo Tropical (GitHub)</strong>의 챕터 요약·예측 방법론 분석과, 공개된 원서 목차·위키피디아·LessWrong 리뷰·국내 번역서(《마침내 특이점이 시작된다》) 서지 정보를 교차 참고하여 <strong>누구나 쉽게 이해할 수 있는 한국어 구어체 웹북</strong>으로 재구성했습니다.
         </p>
       </div>
 
       <ul class="ref-list">
         <li class="ref-item">
-          <strong>1. 원서 정보 — Ray Kurzweil (2024)</strong>
+          <strong>1. 오픈소스 요약 프로젝트 — Futurismo Tropical (GitHub)</strong>
+          <em>The Singularity Is Nearer</em> 전 챕터 요약, 기하급수적 사고(Pensamento Exponencial), 커즈와일 미래 예측법과 한계 분석 참고.
+          <br /><a href="https://github.com/edrodrigues/futurismo-tropical" target="_blank" rel="noopener noreferrer">GitHub — edrodrigues/futurismo-tropical ↗</a>
+        </li>
+        <li class="ref-item">
+          <strong>2. 원서 정보 — Ray Kurzweil (2024)</strong>
           <em>The Singularity Is Nearer: When We Merge with AI</em>, Viking / Penguin Random House.
           <br /><a href="https://en.wikipedia.org/wiki/The_Singularity_Is_Nearer" target="_blank" rel="noopener noreferrer">Wikipedia — The Singularity Is Nearer ↗</a>
         </li>
         <li class="ref-item">
-          <strong>2. 국내 번역서 서지 정보 (2025)</strong>
-          레이 커즈와일 저, 《마침내 특이점이 시작된다》 (비즈니스북스 / 김영사 관련 서지·목차 공개 요약 참고).
+          <strong>3. 국내 번역서 서지 정보 (2025)</strong>
+          레이 커즈와일 저, 《마침내 특이점이 시작된다》 공개 목차 및 서지 요약 참고.
         </li>
         <li class="ref-item">
-          <strong>3. 공식 미래학·예측 아카이브</strong>
+          <strong>4. 공식 미래학·예측 아카이브</strong>
           커즈와일의 수확 가속의 법칙 및 연도별 기술 예측 검증 아카이브.
           <br /><a href="https://www.kurzweilai.net/" target="_blank" rel="noopener noreferrer">KurzweilAI.net 공식 사이트 ↗</a>
         </li>
         <li class="ref-item">
-          <strong>4. 심층 서평 및 비판적 분석 참고</strong>
+          <strong>5. 심층 서평 및 비판적 분석 참고</strong>
           AI 타임라인(2029/2045), 수명 탈출 속도(LEV), 나노기술 실현 가능성에 대한 커뮤니티 분석.
           <br /><a href="https://www.lesswrong.com/" target="_blank" rel="noopener noreferrer">LessWrong — AI & Singularity Reviews ↗</a>
         </li>
         <li class="ref-item">
-          <strong>5. 개념 일러스트 & 오픈 웹북 소스</strong>
+          <strong>6. 개념 일러스트 & 오픈 웹북 소스</strong>
           본 웹북의 모든 개념 일러스트는 <strong>Nano Banana 3</strong>로 제작되었으며, 소스코드는 GitHub에서 관리됩니다.
           <br /><a href="https://github.com/Seong-Park/web-book" target="_blank" rel="noopener noreferrer">GitHub — Seong-Park/web-book ↗</a>
         </li>
