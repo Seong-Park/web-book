@@ -3,115 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>마침내 특이점이 시작된다 — 누구나 쉽게 읽는 웹북</title>
-  <meta name="description" content="레이 커즈와일의 《The Singularity Is Nearer(마침내 특이점이 시작된다)》 핵심 내용을 쉬운 단어와 친근한 구어체, 나노바나나3 개념 일러스트로 풀어낸 인터랙티브 웹북입니다." />
-  <meta property="og:title" content="마침내 특이점이 시작된다 — 누구나 쉽게 읽는 웹북" />
-  <meta property="og:description" content="AI와 인간이 만나는 미래, 레이 커즈와일의 2029·2045 예언을 가장 쉽게 풀어낸 인터랙티브 웹북" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/images/cover.jpg" />
+  <title>웹북 서재 — 누구나 쉽게 읽는 디지털 북 라이브러리</title>
+  <meta name="description" content="어려운 명저를 쉬운 단어와 구어체, 나노바나나3 개념 일러스트, 인터랙티브 위젯으로 풀어내는 오픈 웹북 서재입니다." />
+  <meta property="og:title" content="웹북 서재 — 누구나 쉽게 읽는 디지털 북 라이브러리" />
+  <meta property="og:description" content="폴더별로 수백 권까지 확장할 수 있는 나만의 Cloudflare Pages 웹북 서재" />
+  <meta property="og:image" content="singularity/assets/images/cover.jpg" />
 
-  <!-- Fonts: Pretendard & Noto Serif KR -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="library.css" />
 </head>
 <body>
-  <!-- Reading Progress Bar -->
-  <div class="progress-track" aria-hidden="true">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
-
-  <!-- Top Navigation Header -->
-  <header class="topbar" id="topbar">
-    <div class="topbar-left">
-      <button class="icon-btn" id="menuToggle" aria-label="목차 열기" title="목차 열기">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-      <a href="#cover" class="brand" id="brandLink">
-        <span class="brand-badge">WEB BOOK</span>
-        <span class="brand-title">마침내 특이점이 시작된다</span>
-      </a>
-    </div>
-
-    <div class="topbar-center" id="topbarChapterTitle">표지</div>
-
-    <div class="topbar-right">
-      <div class="font-controls" role="group" aria-label="글자 크기 조절">
-        <button class="text-btn" id="fontDecrease" title="글자 작게" aria-label="글자 작게">가-</button>
-        <button class="text-btn" id="fontIncrease" title="글자 크게" aria-label="글자 크게">가+</button>
+  <header class="lib-header">
+    <div class="lib-header-inner">
+      <div class="lib-brand">
+        <span class="lib-badge">WEB BOOK LIBRARY</span>
+        <span class="lib-name">내 웹북 서재</span>
       </div>
-      <div class="theme-controls" role="group" aria-label="화면 테마 선택">
-        <button class="theme-dot light" data-theme-set="light" title="밝은 종이 모드" aria-label="밝은 종이 모드"></button>
-        <button class="theme-dot sepia" data-theme-set="sepia" title="따뜻한 세피아 모드" aria-label="따뜻한 세피아 모드"></button>
-        <button class="theme-dot dark" data-theme-set="dark" title="어두운 밤 모드" aria-label="어두운 밤 모드"></button>
+      <div class="lib-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="테마 전환">🌙 다크 모드</button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Drawer Overlay -->
-  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <main class="lib-main">
+    <section class="lib-hero">
+      <p class="hero-kicker">EASY TO READ · INTERACTIVE WEB BOOKS</p>
+      <h1 class="hero-title">세상의 어려운 책들을,<br />누구나 쉽게 읽는 웹북으로.</h1>
+      <p class="hero-desc">
+        전문 용어는 쉬운 구어체로 풀어내고, 핵심 개념은 <strong>Nano Banana 3 일러스트</strong>와 <strong>직접 만져보는 시뮬레이터</strong>로 정리한 디지털 서재예요.
+        하나의 Cloudflare Pages 프로젝트 안에서 폴더별로 수백 권까지 계속 확장할 수 있습니다.
+      </p>
 
-  <!-- Main Shell -->
-  <div class="book-shell">
-    <!-- Left Sidebar Table of Contents -->
-    <aside class="sidebar" id="sidebar" aria-label="책 목차">
-      <div class="sidebar-header">
-        <div>
-          <p class="sidebar-eyebrow">RAY KURZWEIL · 2024</p>
-          <h2 class="sidebar-book-title">The Singularity Is Nearer</h2>
-        </div>
-        <button class="icon-btn mobile-only" id="closeSidebar" aria-label="목차 닫기">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+      <div class="search-bar">
+        <input type="search" id="bookSearch" placeholder="책 제목, 저자, 키워드로 검색 (예: AI, 특이점, 레이 커즈와일)..." aria-label="웹북 검색" />
+        <span class="book-count" id="bookCount">총 1권</span>
       </div>
+    </section>
 
-      <div class="reading-stats">
-        <div class="reading-stats-row">
-          <span>완독률</span>
-          <strong id="completionText">0%</strong>
-        </div>
-        <div class="mini-bar"><div class="mini-bar-fill" id="completionBar"></div></div>
-      </div>
+    <section class="shelf-section" aria-label="웹북 목록">
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+  </main>
 
-      <nav class="toc-list" id="tocList"></nav>
+  <footer class="lib-footer">
+    <p>
+      Hosted on <strong>Cloudflare Pages</strong> · Source on
+      <a href="https://github.com/Seong-Park/web-book" target="_blank" rel="noopener noreferrer">GitHub (Seong-Park/web-book)</a>
+    </p>
+  </footer>
 
-      <div class="sidebar-footer">
-        <p>개념 일러스트: <strong>Nano Banana 3</strong></p>
-        <p class="sidebar-note">누구나 쉽게 읽도록 구어체로 재구성한 요약·해설 웹북입니다.</p>
-      </div>
-    </aside>
+  <script src="books.js"></script>
+  <script>
+    (function () {
+      const books = window.LIBRARY_BOOKS || [];
+      const grid = document.getElementById('bookGrid');
+      const searchInput = document.getElementById('bookSearch');
+      const bookCount = document.getElementById('bookCount');
+      const themeToggle = document.getElementById('themeToggle');
 
-    <!-- Main Reading Area -->
-    <main class="reader" id="reader">
-      <article class="chapter-container" id="chapterContainer">
-        <!-- Rendered dynamically by app.js -->
-      </article>
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('webbook_theme', theme);
+        themeToggle.textContent = theme === 'dark' ? '☀️ 라이트 모드' : '🌙 다크 모드';
+      }
 
-      <nav class="chapter-nav" id="chapterNav" aria-label="이전/다음 챕터 이동">
-        <!-- Rendered dynamically by app.js -->
-      </nav>
+      const savedTheme = localStorage.getItem('webbook_theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(savedTheme);
 
-      <footer class="book-footer">
-        <p>
-          원작: Ray Kurzweil, <em>The Singularity Is Nearer: When We Merge with AI</em> (2024, Viking / Penguin Books)<br />
-          이 웹북은 원작의 핵심 아이디어를 쉬운 한국어 구어체로 해설·요약한 교육용 디지털 북입니다.
-        </p>
-      </footer>
-    </main>
-  </div>
+      themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
 
-  <!-- Lightbox for full-screen illustration zoom -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
-    <button class="lightbox-close" id="lightboxClose" aria-label="닫기">&times;</button>
-    <img id="lightboxImg" src="" alt="" />
-    <p id="lightboxCaption"></p>
-  </div>
+      function render(query) {
+        const q = (query || '').trim().toLowerCase();
+        const filtered = books.filter((b) => {
+          if (!q) return true;
+          const hay = [b.title, b.subtitle, b.author, b.category, b.summary, ...(b.tags || [])].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
 
-  <script src="content.js"></script>
-  <script src="app.js"></script>
+        bookCount.textContent = `총 ${filtered.length}권`;
+
+        const cardsHtml = filtered
+          .map(
+            (b) => `
+            <a class="book-card" href="${b.path}">
+              <div class="book-cover">
+                <img src="${b.cover}" alt="${b.title} 표지" loading="lazy" />
+                <span class="book-num">BOOK ${b.number}</span>
+                <span class="book-cat">${b.category}</span>
+              </div>
+              <div class="book-body">
+                <p class="book-author">${b.author}</p>
+                <h2 class="book-title">${b.title}</h2>
+                <p class="book-sub">${b.subtitle}</p>
+                <p class="book-summary">${b.summary}</p>
+                <div class="book-tags">
+                  ${(b.tags || []).map((t) => `<span class="tag">#${t}</span>`).join('')}
+                </div>
+                <div class="book-foot">
+                  <span class="book-time">⏱ ${b.readTime}</span>
+                  <span class="book-cta">읽기 시작 →</span>
+                </div>
+              </div>
+            </a>
+          `
+          )
+          .join('');
+
+        const nextSlotHtml = !q
+          ? `
+            <div class="book-card placeholder-card">
+              <div class="placeholder-inner">
+                <span class="placeholder-icon">📚</span>
+                <h3>다음 웹북이 들어올 자리</h3>
+                <p>
+                  저장소에 새 폴더(예: <code>/book-2/</code>)를 만들고 <code>books.js</code>에 한 줄만 추가하면
+                  이 서재에 자동으로 다음 책이 꽂혀요!
+                </p>
+                <span class="placeholder-path">현재 경로 예시: /singularity/</span>
+              </div>
+            </div>
+          `
+          : '';
+
+        grid.innerHTML = cardsHtml + nextSlotHtml;
+      }
+
+      searchInput.addEventListener('input', (e) => render(e.target.value));
+      render('');
+    })();
+  </script>
 </body>
 </html>

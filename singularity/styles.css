@@ -198,6 +198,26 @@ img {
   font-size: 0.95rem;
 }
 
+.library-back-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: all 0.16s ease;
+}
+
+.library-back-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .icon-btn,
 .text-btn {
   display: inline-flex;
