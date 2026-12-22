@@ -1,0 +1,137 @@
+# 일일 10권+ 지식 웹북 자동 제작 파이프라인 가이드 (`docs/BOOK_PIPELINE.md`)
+
+이 문서는 `Seong-Park/web-book` 서재에 매일 오전 5시(KST) **10대 정보전달 분야별 최소 1권씩(총 10권+)** 신규 웹북을 제작·검증·배포할 때 반드시 따라야 하는 표준 규칙입니다.
+
+---
+
+## 1. 10대 정보전달 카테고리 (`categoryId`)
+
+매일 실행 시 아래 **10개 카테고리 각각 최소 1권 이상**을 균형 있게 추가합니다(이미 `books.js`에 등록된 책과 중복 금지).
+
+| `categoryId` | `category` (표기명) | 대표 주제 |
+|---|---|---|
+| `tech-ai` | `AI · 테크 · 미래학` | AI, 컴퓨터과학, 기술사, 디지털 문명 |
+| `science` | `자연과학 · 우주 · 뇌` | 물리, 천문, 진화생물학, 뇌과학, 기후·환경 |
+| `psychology` | `심리 · 인지 · 행동` | 인지편향, 의사결정, 습관, 학습과학, 행동심리 |
+| `economics` | `경제 · 금융 · 자본` | 거시경제, 투자 원리, 행동경제학, 화폐·금융사 |
+| `business` | `비즈니스 · 전략 · 혁신` | 경영 전략, 창업, 조직문화, 협상·마케팅 |
+| `history` | `역사 · 지정학 · 문명` | 세계사, 지정학, 제국·무역, 인류학 |
+| `philosophy` | `철학 · 사상 · 사회` | 고전 철학, 윤리학, 사회학, 논리·비판적 사고 |
+| `health` | `건강 · 의학 · 생명` | 수면, 영양, 운동생리학, 노화, 의학사 |
+| `engineering` | `소프트웨어 · 시스템 · 수학` | 시스템 사고, 알고리즘·CS, 통계·확률, 아키텍처 |
+| `culture-design` | `디자인 · 건축 · 미디어` | UX/제품 디자인, 건축·도시학, 글쓰기·미디어 이론 |
+
+---
+
+## 2. 원문 우선 → 오픈소스 교차 검증 (3단계 소스 원칙)
+
+정보전달이 목적이므로 정확성과 근거가 최우선입니다.
+
+1. **1순위 — 합법적 원문 직접 확보 (`sourceTier: 'original'`)**
+   - 퍼블릭 도메인·오픈 액세스·저자 무료 공개 도서를 우선 탐색합니다.
+   - 주요 소스: Project Gutenberg (`gutenberg.org`), Standard Ebooks, OpenStax / LibreTexts, MIT Press Open, 저자 공식 무료 공개 웹북/GitHub 원서(예: *Think Stats*, *Crafting Interpreters*, *The Wealth of Nations*, *On the Origin of Species*, *The Art of War*, *Meditations*, *How to Solve It* 공개본 등).
+   - 원문을 직접 조회·분석하여 실제 장 구성, 핵심 논지, 인용과 사례를 충실히 반영합니다.
+2. **2순위 — 오픈소스 요약 저장소 + 공개 자료 교차 검증 (`sourceTier: 'oss'`)**
+   - 저작권이 있는 현대 명저·베스트셀러는 **원문 전문을 복제하지 않고**, 아래 공개 자료 중 **최소 3개 이상의 독립 출처**를 교차 검증합니다.
+   - GitHub 오픈소스 도서 요약/스터디 리포지토리(`gh search repos "<book title>"`), 위키피디아, 저자 공식 강연(TED, Authors@Google), 공개 목차·심층 서평.
+3. **3순위 — 검증 불가 시 탈락 및 교체**
+   - 원문도 없고 신뢰할 만한 오픈소스/공개 챕터 자료도 부족한 책은 즉시 건너뛰고 검증 가능한 다른 도서를 선정합니다.
+
+---
+
+## 3. 제로 이미지(Zero-Image) 정책 & 대체 시각화 규칙
+
+저장 용량과 대역폭 비용을 최소화하기 위해 **신규 웹북에는 래스터 이미지(`.jpg`, `.png`, `.webp` 등)를 일절 생성·추가하지 않습니다.**
+
+대신 공용 엔진(`/reader/visuals.js`, `/reader/widgets.js`)의 **코드 기반 시각화**를 적극 활용합니다:
+- **표지**: `books.js`에서 `cover` 속성을 생략하면 `reader/visuals.js`가 카테고리 색상 + `slug` 해시 기반의 고유 SVG 에디토리얼 표지를 자동 렌더링합니다.
+- **본문 시각화 (권당 최소 4개 이상, 최소 3종 이상의 서로 다른 위젯 타입 사용 권장)**:
+  1. `flow`: 인과관계·단계·피드백 루프 개념 도식 (`layout: 'horizontal' | 'vertical'`, `cycleNote`)
+  2. `chart`: 책의 핵심 통계·실험 수치를 보여주는 가로 막대 데이터 차트 (`items: [{ label, value, display, tone, note }]`, `caption`)
+  3. `quadrant`: 2×2 전략·개념 사분면 매트릭스 (`yTop`, `yBottom`, `xLeft`, `xRight`, `cells` 4개)
+  4. `stepper`: 단계·시대·모델을 탭으로 탐색하는 인터랙티브 스텝퍼 (`steps: [{ tab, title, desc }]`)
+  5. `myth-fact`: 흔한 오해 vs 과학적/역사적 근거 플립 카드 (`cards: [{ myth, fact }]`)
+  6. `slider-sim`: 수치 변화(복리·기하급수·비율·구간 데이터)를 직접 만져보는 시뮬레이터 (`preset: 'compound'|'exponential'|'habit1pct'|'ratio'` 또는 `points` 배열)
+  7. `compare`: 핵심 이론·개념·사례 비교표 (`columns`, `rows`)
+  8. `checklist`: 실전 적용 자가진단 체크리스트 (`id`, `items: [{ title, desc }]`, `feedbackLow/Mid/High`)
+  9. `dialogue`: 저자 vs 비평가/반론 Q&A 토론 카드 (`turns: [{ role: 'critic'|'author', speaker, text }]`)
+  10. `quiz`: 부록 1분 이해도 자가진단 퀴즈 (4~5문항, `appendix.quiz`에 자동 생성)
+
+본문 `html` 문자열 안에서 원하는 위치에 `{{WIDGET_0}}`, `{{WIDGET_1}}` 플레이스홀더를 넣으면 해당 위치에 위젯이 정확히 삽입됩니다.
+
+---
+
+## 4. 파일 구성 (권당 단 2개 파일!)
+
+### 4-1. `/<slug>/index.html` (경량 셸 템플릿)
+```html
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>책 제목 — 누구나 쉽게 읽는 웹북</title>
+  <meta name="description" content="한 줄 소개" />
+  <meta property="og:title" content="책 제목 — 누구나 쉽게 읽는 웹북" />
+  <meta property="og:description" content="한 줄 소개" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M18 18h20a8 8 0 0 1 8 8v20H26a8 8 0 0 0-8 8V18z' fill='%23faf8f4'/%3E%3Ccircle cx='34' cy='31' r='5' fill='%23d97706'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../reader/reader.css" />
+</head>
+<body>
+  <script src="content.js"></script>
+  <script src="../reader/visuals.js"></script>
+  <script src="../reader/widgets.js"></script>
+  <script src="../reader/reader.js"></script>
+</body>
+</html>
+```
+
+### 4-2. `/<slug>/content.js` (`window.BOOK_DATA` 스키마)
+- **문체**: 친근하고 명쾌한 한국어 구어체(`~해요`체), 전문 용어는 일상 비유로 바로 풀이.
+- **필수 섹션**:
+  - `cover`: `thesis` (한 문장 핵심 테제), `takeaways` (3가지 인사이트), `highlights` (4개 핵심 프레임워크/타임라인 카드)
+  - `chapters` (최소 6개 이상):
+    - `prologue`: 왜 이 책이 중요한가
+    - `ch-1` ~ `ch-5` (또는 `ch-6`): 책의 실제 핵심 논지 + 구체적 실험·통계·역사적 사례 + 비판적 시각/한계 콜아웃
+    - `playbook`: 오늘 바로 써먹는 실전 적용 가이드 (`checklist` 위젯 포함)
+  - `appendix`:
+    - `glossary`: 핵심 용어 8~10개
+    - `quiz`: 이해도 점검 4~5문항
+    - `copyrightNote`: 원문/오픈소스 활용 및 저작권 안내
+    - `references`: 실제 조사한 원문·오픈소스·공개 자료 출처 최소 3건 이상 (URL 포함)
+
+### 4-3. 루트 `books.js` 등록 형식
+```js
+{
+  slug: 'book-slug',
+  path: './book-slug/',
+  number: '002', // 직전 최대 번호 + 1 (3자리 0패딩)
+  title: '한국어 제목',
+  subtitle: 'Original English Title',
+  author: '저자명 (Original Name)',
+  year: '출간연도',
+  categoryId: 'psychology', // 10대 카테고리 ID 중 하나
+  category: '심리 · 인지 · 행동',
+  readTime: '약 30분 (전 6장 + 실전·부록)',
+  addedDate: 'YYYY-MM-DD', // KST 기준 오늘 날짜
+  sourceTier: 'original', // 'original' 또는 'oss'
+  badge: '데이터 시각화 · 인터랙티브',
+  summary: '독자의 호기심을 끄는 2~3문장 핵심 요약',
+  tags: ['태그1', '태그2', '태그3', '태그4']
+}
+```
+
+---
+
+## 5. 배포 전 필수 검증
+
+```bash
+node scripts/validate.mjs
+```
+모든 검증을 통과한 뒤에만 `main` 브랜치에 커밋·푸시합니다.

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>웹북 서재 — 누구나 쉽게 읽는 디지털 북 라이브러리</title>
-  <meta name="description" content="어려운 명저를 쉬운 단어와 구어체, 나노바나나3 개념 일러스트, 인터랙티브 위젯으로 풀어내는 오픈 웹북 서재입니다." />
-  <meta property="og:title" content="웹북 서재 — 누구나 쉽게 읽는 디지털 북 라이브러리" />
-  <meta property="og:description" content="폴더별로 수백 권까지 확장할 수 있는 나만의 Cloudflare Pages 웹북 서재" />
-  <meta property="og:image" content="singularity/assets/images/cover.jpg" />
+  <title>웹북 서재 — 매일 업데이트되는 10대 분야 지식 요약 라이브러리</title>
+  <meta name="description" content="원문과 오픈소스 자료를 바탕으로 10대 정보전달 분야의 핵심 명저를 쉬운 구어체와 데이터 시각화·인터랙티브 위젯으로 풀어내는 경량 오픈 웹북 서재입니다." />
+  <meta property="og:title" content="웹북 서재 — 10대 분야 지식 요약 디지털 라이브러리" />
+  <meta property="og:description" content="매일 10개 분야의 핵심 논픽션을 데이터 도식·시뮬레이터·체크리스트로 쉽게 읽는 웹북 서재" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M18 18h20a8 8 0 0 1 8 8v20H26a8 8 0 0 0-8 8V18z' fill='%23faf8f4'/%3E%3Ccircle cx='34' cy='31' r='5' fill='%23d97706'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,6 +25,7 @@
         <span class="lib-name">내 웹북 서재</span>
       </div>
       <div class="lib-actions">
+        <span class="lib-stat-pill" id="headerStats">장서 0권 · 완독 0권</span>
         <button class="theme-toggle" id="themeToggle" aria-label="테마 전환">🌙 다크 모드</button>
       </div>
     </div>
@@ -32,21 +33,33 @@
 
   <main class="lib-main">
     <section class="lib-hero">
-      <p class="hero-kicker">EASY TO READ · INTERACTIVE WEB BOOKS</p>
-      <h1 class="hero-title">세상의 어려운 책들을,<br />누구나 쉽게 읽는 웹북으로.</h1>
+      <p class="hero-kicker">10 DOMAINS · ZERO-BLOAT DATA VISUALIZATION WEB BOOKS</p>
+      <h1 class="hero-title">세상의 핵심 지식서들을,<br />누구나 쉽게 읽는 웹북으로.</h1>
       <p class="hero-desc">
-        전문 용어는 쉬운 구어체로 풀어내고, 핵심 개념은 <strong>Nano Banana 3 일러스트</strong>와 <strong>직접 만져보는 시뮬레이터</strong>로 정리한 디지털 서재예요.
-        하나의 Cloudflare Pages 프로젝트 안에서 폴더별로 수백 권까지 계속 확장할 수 있습니다.
+        원문(Public Domain · Open Access)과 검증된 오픈소스 자료를 바탕으로, <strong>10대 정보전달 분야</strong>의 명저를 쉬운 구어체와
+        <strong>개념 도식·데이터 차트·2×2 매트릭스·오해 vs 근거 카드·실전 체크리스트</strong>로 정리합니다.
       </p>
 
-      <div class="search-bar">
-        <input type="search" id="bookSearch" placeholder="책 제목, 저자, 키워드로 검색 (예: AI, 특이점, 레이 커즈와일)..." aria-label="웹북 검색" />
-        <span class="book-count" id="bookCount">총 1권</span>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input type="search" id="bookSearch" placeholder="책 제목, 저자, 키워드로 검색 (예: AI, 행동경제학, 수면, 시스템)..." aria-label="웹북 검색" />
+        </div>
+        <select id="sortSelect" class="filter-select" aria-label="정렬 기준">
+          <option value="newest">최신 등록순</option>
+          <option value="number">번호순</option>
+          <option value="unread">안 읽은 책 우선</option>
+        </select>
+        <span class="book-count" id="bookCount">총 0권</span>
       </div>
     </section>
 
+    <nav class="category-bar" id="categoryBar" aria-label="주제별 필터"></nav>
+
     <section class="shelf-section" aria-label="웹북 목록">
       <div class="book-grid" id="bookGrid"></div>
+      <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+        <button class="load-more-btn" id="loadMoreBtn">더 많은 책 보기</button>
+      </div>
     </section>
   </main>
 
@@ -57,14 +70,56 @@
     </p>
   </footer>
 
+  <script src="reader/visuals.js"></script>
   <script src="books.js"></script>
   <script>
     (function () {
       const books = window.LIBRARY_BOOKS || [];
+      const categories = window.LIBRARY_CATEGORIES || [];
       const grid = document.getElementById('bookGrid');
+      const categoryBar = document.getElementById('categoryBar');
       const searchInput = document.getElementById('bookSearch');
+      const sortSelect = document.getElementById('sortSelect');
       const bookCount = document.getElementById('bookCount');
+      const headerStats = document.getElementById('headerStats');
       const themeToggle = document.getElementById('themeToggle');
+      const loadMoreWrap = document.getElementById('loadMoreWrap');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+      const PAGE_SIZE = 24;
+      let activeCategory = 'all';
+      let visibleLimit = PAGE_SIZE;
+
+      const latestDate = books
+        .map((b) => b.addedDate || '')
+        .filter(Boolean)
+        .sort()
+        .pop() || '';
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getProgressPct(slug) {
+        try {
+          const read = JSON.parse(localStorage.getItem('webbook_read_chapters_' + slug) || '[]');
+          const total = parseInt(localStorage.getItem('webbook_total_chapters_' + slug) || '0', 10);
+          if (!read.length) return 0;
+          if (!total) return Math.min(95, read.length * 10);
+          return Math.min(100, Math.round((read.length / total) * 100));
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      function updateHeaderStats() {
+        const completed = books.filter((b) => getProgressPct(b.slug) >= 100).length;
+        headerStats.textContent = `장서 ${books.length}권 · 완독 ${completed}권`;
+      }
 
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
@@ -72,72 +127,163 @@
         themeToggle.textContent = theme === 'dark' ? '☀️ 라이트 모드' : '🌙 다크 모드';
       }
 
-      const savedTheme = localStorage.getItem('webbook_theme') === 'dark' ? 'dark' : 'light';
-      applyTheme(savedTheme);
-
+      applyTheme(localStorage.getItem('webbook_theme') === 'dark' ? 'dark' : 'light');
       themeToggle.addEventListener('click', () => {
         const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         applyTheme(next);
       });
 
-      function render(query) {
-        const q = (query || '').trim().toLowerCase();
-        const filtered = books.filter((b) => {
+      function renderCategoryBar() {
+        const counts = {};
+        books.forEach((b) => {
+          counts[b.categoryId] = (counts[b.categoryId] || 0) + 1;
+        });
+
+        const allPill = `
+          <button class="cat-pill ${activeCategory === 'all' ? 'active' : ''}" data-cat="all">
+            전체 <span class="cat-pill-count">${books.length}</span>
+          </button>
+        `;
+
+        const catPills = categories
+          .map(
+            (c) => `
+            <button class="cat-pill ${activeCategory === c.id ? 'active' : ''}" data-cat="${esc(c.id)}">
+              ${esc(c.short)} <span class="cat-pill-count">${counts[c.id] || 0}</span>
+            </button>`
+          )
+          .join('');
+
+        categoryBar.innerHTML = allPill + catPills;
+        categoryBar.querySelectorAll('.cat-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.cat;
+            visibleLimit = PAGE_SIZE;
+            renderCategoryBar();
+            render();
+          });
+        });
+      }
+
+      function renderCover(b) {
+        if (b.cover) {
+          return `<img src="${esc(b.cover)}" alt="${esc(b.title)} 표지" loading="lazy" />`;
+        }
+        if (window.WebBookVisuals) {
+          return window.WebBookVisuals.renderCoverSVG(b, { showText: true });
+        }
+        return '';
+      }
+
+      function render() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const sortBy = sortSelect.value;
+
+        let filtered = books.filter((b) => {
+          if (activeCategory !== 'all' && b.categoryId !== activeCategory) return false;
           if (!q) return true;
-          const hay = [b.title, b.subtitle, b.author, b.category, b.summary, ...(b.tags || [])].join(' ').toLowerCase();
+          const hay = [b.title, b.subtitle, b.author, b.category, b.summary, ...(b.tags || [])]
+            .join(' ')
+            .toLowerCase();
           return hay.includes(q);
+        });
+
+        filtered = [...filtered].sort((a, b) => {
+          if (sortBy === 'number') {
+            return parseInt(a.number, 10) - parseInt(b.number, 10);
+          }
+          if (sortBy === 'unread') {
+            const pa = getProgressPct(a.slug);
+            const pb = getProgressPct(b.slug);
+            if (pa !== pb) return pa - pb;
+          }
+          // newest first
+          const da = a.addedDate || '';
+          const db = b.addedDate || '';
+          if (da !== db) return db.localeCompare(da);
+          return parseInt(b.number, 10) - parseInt(a.number, 10);
         });
 
         bookCount.textContent = `총 ${filtered.length}권`;
 
-        const cardsHtml = filtered
-          .map(
-            (b) => `
-            <a class="book-card" href="${b.path}">
-              <div class="book-cover">
-                <img src="${b.cover}" alt="${b.title} 표지" loading="lazy" />
-                <span class="book-num">BOOK ${b.number}</span>
-                <span class="book-cat">${b.category}</span>
-              </div>
-              <div class="book-body">
-                <p class="book-author">${b.author}</p>
-                <h2 class="book-title">${b.title}</h2>
-                <p class="book-sub">${b.subtitle}</p>
-                <p class="book-summary">${b.summary}</p>
-                <div class="book-tags">
-                  ${(b.tags || []).map((t) => `<span class="tag">#${t}</span>`).join('')}
+        if (!filtered.length) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <p><strong>조건에 맞는 웹북이 아직 없습니다.</strong></p>
+              <p>매일 오전 5시(KST)에 10대 분야의 새로운 지식 요약 웹북이 자동으로 추가됩니다.</p>
+            </div>
+          `;
+          loadMoreWrap.style.display = 'none';
+          return;
+        }
+
+        const slice = filtered.slice(0, visibleLimit);
+        grid.innerHTML = slice
+          .map((b) => {
+            const pct = getProgressPct(b.slug);
+            const isOriginal = b.sourceTier === 'original';
+            const tierText = isOriginal ? '원문 기반' : '오픈소스 검증';
+            const isNew = latestDate && b.addedDate === latestDate;
+
+            return `
+              <a class="book-card" href="${esc(b.path)}">
+                <div class="book-cover">
+                  ${renderCover(b)}
+                  <span class="book-num">BOOK ${esc(b.number)}</span>
+                  <span class="book-cat">${esc(b.category)}</span>
+                  <span class="book-tier ${isOriginal ? 'original' : ''}">${tierText}</span>
                 </div>
-                <div class="book-foot">
-                  <span class="book-time">⏱ ${b.readTime}</span>
-                  <span class="book-cta">읽기 시작 →</span>
+                <div class="book-body">
+                  <div class="book-meta-top">
+                    <p class="book-author">${esc(b.author)}</p>
+                    ${b.addedDate ? `<span class="book-date ${isNew ? 'is-new' : ''}">${isNew ? 'NEW · ' : ''}${esc(b.addedDate)}</span>` : ''}
+                  </div>
+                  <h2 class="book-title">${esc(b.title)}</h2>
+                  <p class="book-sub">${esc(b.subtitle)}</p>
+                  <p class="book-summary">${esc(b.summary)}</p>
+                  <div class="book-tags">
+                    ${(b.tags || []).map((t) => `<span class="tag">#${esc(t)}</span>`).join('')}
+                  </div>
+                  ${
+                    pct > 0
+                      ? `
+                    <div class="card-progress">
+                      <div class="card-progress-row"><span>읽기 진행률</span><span>${pct}%</span></div>
+                      <div class="card-progress-bar"><div class="card-progress-fill" style="width:${pct}%"></div></div>
+                    </div>`
+                      : ''
+                  }
+                  <div class="book-foot">
+                    <span class="book-time">⏱ ${esc(b.readTime)}</span>
+                    <span class="book-cta">${pct >= 100 ? '다시 읽기 →' : pct > 0 ? '이어 읽기 →' : '읽기 시작 →'}</span>
+                  </div>
                 </div>
-              </div>
-            </a>
-          `
-          )
+              </a>
+            `;
+          })
           .join('');
 
-        const nextSlotHtml = !q
-          ? `
-            <div class="book-card placeholder-card">
-              <div class="placeholder-inner">
-                <span class="placeholder-icon">📚</span>
-                <h3>다음 웹북이 들어올 자리</h3>
-                <p>
-                  저장소에 새 폴더(예: <code>/book-2/</code>)를 만들고 <code>books.js</code>에 한 줄만 추가하면
-                  이 서재에 자동으로 다음 책이 꽂혀요!
-                </p>
-                <span class="placeholder-path">현재 경로 예시: /singularity/</span>
-              </div>
-            </div>
-          `
-          : '';
-
-        grid.innerHTML = cardsHtml + nextSlotHtml;
+        if (filtered.length > visibleLimit) {
+          loadMoreWrap.style.display = 'block';
+          loadMoreBtn.textContent = `더 많은 책 보기 (${filtered.length - visibleLimit}권 남음)`;
+        } else {
+          loadMoreWrap.style.display = 'none';
+        }
       }
 
-      searchInput.addEventListener('input', (e) => render(e.target.value));
-      render('');
+      searchInput.addEventListener('input', () => {
+        visibleLimit = PAGE_SIZE;
+        render();
+      });
+      sortSelect.addEventListener('change', render);
+      loadMoreBtn.addEventListener('click', () => {
+        visibleLimit += PAGE_SIZE;
+        render();
+      });
+
+      updateHeaderStats();
+      renderCategoryBar();
+      render();
     })();
   </script>
 </body>

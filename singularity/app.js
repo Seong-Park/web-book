@@ -7,7 +7,8 @@
   const STORAGE_KEYS = {
     theme: 'webbook_theme',
     fontSize: 'webbook_font_size',
-    readChapters: 'webbook_read_chapters'
+    readChapters: 'webbook_read_chapters_singularity',
+    legacyReadChapters: 'webbook_read_chapters'
   };
 
   // DOM Elements
@@ -35,7 +36,13 @@
   let currentIndex = 0;
   const defaultFontSize = window.innerWidth <= 680 ? 16 : 18;
   let fontSize = parseInt(localStorage.getItem(STORAGE_KEYS.fontSize) || String(defaultFontSize), 10);
-  let readSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.readChapters) || '[]'));
+  let readSet = new Set(
+    JSON.parse(
+      localStorage.getItem(STORAGE_KEYS.readChapters) ||
+        localStorage.getItem(STORAGE_KEYS.legacyReadChapters) ||
+        '[]'
+    )
+  );
 
   // Data for Interactive Widgets
   const SIX_EPOCHS = [
@@ -105,6 +112,7 @@
   function saveReadProgress(chapterId) {
     readSet.add(chapterId);
     localStorage.setItem(STORAGE_KEYS.readChapters, JSON.stringify([...readSet]));
+    localStorage.setItem('webbook_total_chapters_singularity', String(chapters.length));
     updateCompletionUI();
   }
 
