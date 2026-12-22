@@ -1,40 +1,41 @@
 /* ==========================================================================
-   Web Book Zero-Image Editorial Cover Generator (reader/visuals.js)
-   Generates crisp, unique, deterministic inline SVG book covers per book
-   based on category palette + slug hash. Zero binary storage cost!
+   Web Book Zero-Image Editorial Book Cover Generator (reader/visuals.js)
+   Generates realistic 2:3 portrait bookstore covers (Stripe Press / Penguin /
+   RIDI inspired) with spine highlight, clean typography, and category motif.
+   Zero raster images, zero storage cost!
    ========================================================================== */
 
 (function () {
   const CATEGORY_THEMES = {
     'tech-ai': {
-      bg1: '#0b132b', bg2: '#132a4a', accent: '#2dd4bf', warm: '#fbbf24', motif: 'orbit'
+      bg1: '#0F172A', bg2: '#1E3A5F', ink: '#F8FAFC', accent: '#38BDF8', warm: '#F59E0B', motif: 'orbit', label: 'AI · 테크'
     },
     'science': {
-      bg1: '#0c1821', bg2: '#1b3a4b', accent: '#38bdf8', warm: '#a78bfa', motif: 'constellation'
+      bg1: '#0C1E2C', bg2: '#164E63', ink: '#F0F9FF', accent: '#22D3EE', warm: '#FBBF24', motif: 'constellation', label: '자연과학'
     },
     'psychology': {
-      bg1: '#1e1633', bg2: '#312352', accent: '#c084fc', warm: '#f472b6', motif: 'waves'
+      bg1: '#1C192E', bg2: '#3B2854', ink: '#FAF5FF', accent: '#F472B6', warm: '#FBBF24', motif: 'waves', label: '심리 · 인지'
     },
     'economics': {
-      bg1: '#0f201d', bg2: '#1b3b34', accent: '#34d399', warm: '#fbbf24', motif: 'strata'
+      bg1: '#0B241E', bg2: '#14532D', ink: '#F0FDF4', accent: '#34D399', warm: '#FBBF24', motif: 'strata', label: '경제 · 금융'
     },
     'business': {
-      bg1: '#1c1917', bg2: '#322b26', accent: '#f59e0b', warm: '#fb923c', motif: 'prism'
+      bg1: '#1F1A17', bg2: '#442C1E', ink: '#FFFBEB', accent: '#F59E0B', warm: '#FB923C', motif: 'prism', label: '비즈니스'
     },
     'history': {
-      bg1: '#231612', bg2: '#3e2720', accent: '#e09f3e', warm: '#e76f51', motif: 'arch'
+      bg1: '#281713', bg2: '#5B2A20', ink: '#FEF2F2', accent: '#F59E0B', warm: '#F87171', motif: 'arch', label: '역사 · 문명'
     },
     'philosophy': {
-      bg1: '#181c24', bg2: '#2a3040', accent: '#93c5fd', warm: '#fcd34d', motif: 'compass'
+      bg1: '#171C26', bg2: '#2B364B', ink: '#F8FAFC', accent: '#93C5FD', warm: '#FCD34D', motif: 'compass', label: '철학 · 사회'
     },
     'health': {
-      bg1: '#0f2421', bg2: '#16423c', accent: '#4ade80', warm: '#38bdf8', motif: 'helix'
+      bg1: '#0E2924', bg2: '#115E59', ink: '#F0FDFA', accent: '#4ADE80', warm: '#38BDF8', motif: 'helix', label: '건강 · 의학'
     },
     'engineering': {
-      bg1: '#111827', bg2: '#1f2937', accent: '#60a5fa', warm: '#34d399', motif: 'grid'
+      bg1: '#111827', bg2: '#1F2937', ink: '#F9FAFB', accent: '#60A5FA', warm: '#34D399', motif: 'grid', label: '시스템 · 수학'
     },
     'culture-design': {
-      bg1: '#271426', bg2: '#431d3d', accent: '#fb7185', warm: '#fbbf24', motif: 'bauhaus'
+      bg1: '#2A1420', bg2: '#6B1D3A', ink: '#FFF1F2', accent: '#FB7185', warm: '#FBBF24', motif: 'bauhaus', label: '디자인 · 미디어'
     }
   };
 
@@ -48,7 +49,7 @@
     return Math.abs(h);
   }
 
-  function escapeXml(str) {
+  function esc(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -56,114 +57,130 @@
       .replace(/"/g, '&quot;');
   }
 
-  function buildMotif(motif, seed, accent, warm) {
-    const shiftX = (seed % 70) - 35;
-    const shiftY = ((seed >> 4) % 40) - 20;
+  function wrapLines(text, maxChars) {
+    const clean = String(text || '').trim();
+    if (!clean) return [];
+    const words = clean.split(/\s+/);
+    const lines = [];
+    let current = '';
+    for (const w of words) {
+      const next = current ? current + ' ' + w : w;
+      if (next.length > maxChars && current) {
+        lines.push(current);
+        current = w;
+      } else {
+        current = next;
+      }
+      if (lines.length >= 2) break;
+    }
+    if (current && lines.length < 3) lines.push(current);
+    return lines.slice(0, 3);
+  }
+
+  function buildPortraitMotif(motif, seed, accent, warm) {
+    const dx = (seed % 34) - 17;
+    const dy = ((seed >> 4) % 26) - 13;
 
     switch (motif) {
       case 'orbit':
         return `
-          <g opacity="0.9">
-            <circle cx="${480 + shiftX}" cy="${180 + shiftY}" r="135" fill="none" stroke="${accent}" stroke-width="1.2" stroke-opacity="0.35"/>
-            <circle cx="${480 + shiftX}" cy="${180 + shiftY}" r="92" fill="none" stroke="${warm}" stroke-width="1.4" stroke-dasharray="6 6" stroke-opacity="0.55"/>
-            <circle cx="${480 + shiftX}" cy="${180 + shiftY}" r="48" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-width="1.6"/>
-            <circle cx="${480 + shiftX}" cy="${180 + shiftY}" r="10" fill="${warm}"/>
-            <circle cx="${572 + shiftX}" cy="${180 + shiftY}" r="6" fill="${accent}"/>
-            <circle cx="${412 + shiftX}" cy="${270 + shiftY}" r="5" fill="${warm}" fill-opacity="0.8"/>
-            <path d="M 80 280 Q 260 120, ${480 + shiftX} ${180 + shiftY}" fill="none" stroke="${accent}" stroke-width="1.2" stroke-opacity="0.45"/>
+          <g transform="translate(${200 + dx}, ${345 + dy})">
+            <circle r="112" fill="none" stroke="${accent}" stroke-width="1.2" stroke-opacity="0.34"/>
+            <circle r="76" fill="none" stroke="${warm}" stroke-width="1.3" stroke-dasharray="5 5" stroke-opacity="0.58"/>
+            <circle r="40" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="8" fill="${warm}"/>
+            <circle cx="76" cy="0" r="5" fill="${accent}"/>
+            <circle cx="-54" cy="96" r="4" fill="${warm}"/>
           </g>`;
       case 'constellation':
         return `
-          <g stroke="${accent}" stroke-opacity="0.42" stroke-width="1.2">
-            <line x1="360" y1="80" x2="${440 + shiftX}" y2="${130 + shiftY}"/>
-            <line x1="${440 + shiftX}" y1="${130 + shiftY}" x2="540" y2="95"/>
-            <line x1="${440 + shiftX}" y1="${130 + shiftY}" x2="490" y2="235"/>
-            <line x1="490" y1="235" x2="585" y2="195"/>
-            <line x1="360" y1="80" x2="395" y2="220"/>
-            <line x1="395" y1="220" x2="490" y2="235"/>
-            <circle cx="360" cy="80" r="4" fill="${warm}"/>
-            <circle cx="${440 + shiftX}" cy="${130 + shiftY}" r="7" fill="${accent}"/>
-            <circle cx="540" cy="95" r="5" fill="${accent}"/>
-            <circle cx="490" cy="235" r="6" fill="${warm}"/>
-            <circle cx="585" cy="195" r="4" fill="${accent}"/>
-            <circle cx="395" cy="220" r="4.5" fill="${accent}" fill-opacity="0.8"/>
+          <g stroke="${accent}" stroke-opacity="0.48" stroke-width="1.2">
+            <line x1="95" y1="290" x2="${185 + dx}" y2="${330 + dy}"/>
+            <line x1="${185 + dx}" y1="${330 + dy}" x2="295" y2="285"/>
+            <line x1="${185 + dx}" y1="${330 + dy}" x2="245" y2="420"/>
+            <line x1="95" y1="290" x2="128" y2="415"/>
+            <line x1="128" y1="415" x2="245" y2="420"/>
+            <line x1="245" y1="420" x2="325" y2="380"/>
+            <circle cx="95" cy="290" r="4.5" fill="${warm}"/>
+            <circle cx="${185 + dx}" cy="${330 + dy}" r="7.5" fill="${accent}"/>
+            <circle cx="295" cy="285" r="5" fill="${accent}"/>
+            <circle cx="245" cy="420" r="6" fill="${warm}"/>
+            <circle cx="128" cy="415" r="4" fill="${accent}"/>
+            <circle cx="325" cy="380" r="4" fill="${warm}"/>
           </g>`;
       case 'waves':
         return `
           <g fill="none">
-            <path d="M 0 ${210 + shiftY} C 160 ${130 + shiftY}, 310 ${280 + shiftY}, 640 ${160 + shiftY}" stroke="${accent}" stroke-width="2" stroke-opacity="0.55"/>
-            <path d="M 0 ${245 + shiftY} C 190 ${165 + shiftY}, 360 ${305 + shiftY}, 640 ${195 + shiftY}" stroke="${warm}" stroke-width="1.6" stroke-opacity="0.5"/>
-            <path d="M 0 ${175 + shiftY} C 180 ${105 + shiftY}, 340 ${240 + shiftY}, 640 ${125 + shiftY}" stroke="${accent}" stroke-width="1" stroke-opacity="0.3"/>
-            <circle cx="${490 + shiftX}" cy="${165 + shiftY}" r="42" fill="${warm}" fill-opacity="0.14" stroke="${warm}" stroke-opacity="0.5"/>
+            <path d="M 32 ${340 + dy} C 120 ${265 + dy}, 240 ${415 + dy}, 385 ${315 + dy}" stroke="${accent}" stroke-width="2.2" stroke-opacity="0.65"/>
+            <path d="M 32 ${378 + dy} C 135 ${305 + dy}, 260 ${445 + dy}, 385 ${352 + dy}" stroke="${warm}" stroke-width="1.7" stroke-opacity="0.58"/>
+            <path d="M 32 ${305 + dy} C 125 ${240 + dy}, 235 ${375 + dy}, 385 ${282 + dy}" stroke="${accent}" stroke-width="1.1" stroke-opacity="0.34"/>
+            <circle cx="${265 + dx}" cy="${342 + dy}" r="38" fill="${warm}" fill-opacity="0.14" stroke="${warm}" stroke-opacity="0.55"/>
           </g>`;
       case 'strata':
         return `
           <g>
-            <rect x="370" y="${210 + shiftY}" width="28" height="100" rx="4" fill="${accent}" fill-opacity="0.28"/>
-            <rect x="412" y="${175 + shiftY}" width="28" height="135" rx="4" fill="${accent}" fill-opacity="0.45"/>
-            <rect x="454" y="${135 + shiftY}" width="28" height="175" rx="4" fill="${accent}" fill-opacity="0.65"/>
-            <rect x="496" y="${95 + shiftY}" width="28" height="215" rx="4" fill="${warm}" fill-opacity="0.78"/>
-            <rect x="538" y="${65 + shiftY}" width="28" height="245" rx="4" fill="${accent}" fill-opacity="0.9"/>
-            <path d="M 355 245 L 426 182 L 468 142 L 510 100 L 568 62" fill="none" stroke="${warm}" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="82" y="388" width="34" height="92" rx="4" fill="${accent}" fill-opacity="0.28"/>
+            <rect x="132" y="352" width="34" height="128" rx="4" fill="${accent}" fill-opacity="0.46"/>
+            <rect x="182" y="314" width="34" height="166" rx="4" fill="${accent}" fill-opacity="0.65"/>
+            <rect x="232" y="276" width="34" height="204" rx="4" fill="${warm}" fill-opacity="0.78"/>
+            <rect x="282" y="242" width="34" height="238" rx="4" fill="${accent}" fill-opacity="0.92"/>
+            <path d="M 80 398 L 148 350 L 198 312 L 248 274 L 308 236" fill="none" stroke="${warm}" stroke-width="2.2" stroke-linecap="round"/>
           </g>`;
       case 'prism':
         return `
           <g>
-            <polygon points="${470 + shiftX},55 585,255 355,255" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="1.8"/>
-            <polygon points="${470 + shiftX},100 545,235 395,235" fill="${warm}" fill-opacity="0.16" stroke="${warm}" stroke-width="1.4"/>
-            <line x1="250" y1="185" x2="${470 + shiftX}" y2="155" stroke="#fff" stroke-opacity="0.35" stroke-width="1.6"/>
-            <line x1="${470 + shiftX}" y1="155" x2="620" y2="120" stroke="${warm}" stroke-width="2"/>
-            <line x1="${470 + shiftX}" y1="155" x2="620" y2="170" stroke="${accent}" stroke-width="2"/>
+            <polygon points="${200 + dx},238 320,446 80,446" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="1.8"/>
+            <polygon points="${200 + dx},288 282,428 118,428" fill="${warm}" fill-opacity="0.16" stroke="${warm}" stroke-width="1.4"/>
+            <line x1="48" y1="364" x2="${200 + dx}" y2="338" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.5"/>
+            <line x1="${200 + dx}" y1="338" x2="365" y2="306" stroke="${warm}" stroke-width="2"/>
+            <line x1="${200 + dx}" y1="338" x2="365" y2="358" stroke="${accent}" stroke-width="2"/>
           </g>`;
       case 'arch':
         return `
           <g fill="none">
-            <path d="M 375 310 L 375 165 A 105 105 0 0 1 585 165 L 585 310" stroke="${accent}" stroke-width="2" stroke-opacity="0.6"/>
-            <path d="M 410 310 L 410 170 A 70 70 0 0 1 550 170 L 550 310" stroke="${warm}" stroke-width="1.6" stroke-opacity="0.65"/>
-            <path d="M 445 310 L 445 175 A 35 35 0 0 1 515 175 L 515 310" fill="${accent}" fill-opacity="0.15" stroke="${accent}" stroke-width="1.2"/>
-            <line x1="330" y1="275" x2="610" y2="275" stroke="${warm}" stroke-opacity="0.35"/>
+            <path d="M 96 472 L 96 348 A 104 104 0 0 1 304 348 L 304 472" stroke="${accent}" stroke-width="2" stroke-opacity="0.64"/>
+            <path d="M 130 472 L 130 352 A 70 70 0 0 1 270 352 L 270 472" stroke="${warm}" stroke-width="1.6" stroke-opacity="0.68"/>
+            <path d="M 164 472 L 164 358 A 36 36 0 0 1 236 358 L 236 472" fill="${accent}" fill-opacity="0.16" stroke="${accent}" stroke-width="1.2"/>
           </g>`;
       case 'compass':
         return `
-          <g transform="translate(${480 + shiftX}, ${175 + shiftY})">
-            <circle r="105" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="1.4"/>
-            <circle r="68" fill="none" stroke="${warm}" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 5"/>
-            <polygon points="0,-82 14,0 0,82 -14,0" fill="${accent}" fill-opacity="0.4" stroke="${accent}" stroke-width="1.2"/>
-            <polygon points="-82,0 0,-14 82,0 0,14" fill="${warm}" fill-opacity="0.35" stroke="${warm}" stroke-width="1.2"/>
+          <g transform="translate(${200 + dx}, ${352 + dy})">
+            <circle r="102" fill="none" stroke="${accent}" stroke-opacity="0.38" stroke-width="1.4"/>
+            <circle r="66" fill="none" stroke="${warm}" stroke-opacity="0.48" stroke-width="1.2" stroke-dasharray="4 5"/>
+            <polygon points="0,-82 14,0 0,82 -14,0" fill="${accent}" fill-opacity="0.42" stroke="${accent}" stroke-width="1.2"/>
+            <polygon points="-82,0 0,-14 82,0 0,14" fill="${warm}" fill-opacity="0.36" stroke="${warm}" stroke-width="1.2"/>
             <circle r="7" fill="${warm}"/>
           </g>`;
       case 'helix':
         return `
-          <g fill="none" stroke-width="2">
-            <path d="M 365 55 C 455 110, 455 215, 565 280" stroke="${accent}" stroke-opacity="0.8"/>
-            <path d="M 565 55 C 455 110, 455 215, 365 280" stroke="${warm}" stroke-opacity="0.75"/>
-            <line x1="408" y1="90" x2="522" y2="90" stroke="#fff" stroke-opacity="0.28" stroke-width="1.4"/>
-            <line x1="435" y1="130" x2="495" y2="130" stroke="#fff" stroke-opacity="0.35" stroke-width="1.4"/>
-            <line x1="435" y1="205" x2="495" y2="205" stroke="#fff" stroke-opacity="0.35" stroke-width="1.4"/>
-            <line x1="408" y1="245" x2="522" y2="245" stroke="#fff" stroke-opacity="0.28" stroke-width="1.4"/>
+          <g fill="none" stroke-width="2.2">
+            <path d="M 105 245 C 195 305, 195 405, 295 468" stroke="${accent}" stroke-opacity="0.82"/>
+            <path d="M 295 245 C 195 305, 195 405, 105 468" stroke="${warm}" stroke-opacity="0.78"/>
+            <line x1="142" y1="285" x2="258" y2="285" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.4"/>
+            <line x1="168" y1="326" x2="232" y2="326" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.4"/>
+            <line x1="168" y1="388" x2="232" y2="388" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.4"/>
+            <line x1="142" y1="428" x2="258" y2="428" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.4"/>
           </g>`;
       case 'grid':
         return `
           <g>
-            <g stroke="${accent}" stroke-opacity="0.22" stroke-width="1">
-              <line x1="360" y1="70" x2="580" y2="70"/><line x1="360" y1="125" x2="580" y2="125"/>
-              <line x1="360" y1="180" x2="580" y2="180"/><line x1="360" y1="235" x2="580" y2="235"/>
-              <line x1="360" y1="70" x2="360" y2="275"/><line x1="415" y1="70" x2="415" y2="275"/>
-              <line x1="470" y1="70" x2="470" y2="275"/><line x1="525" y1="70" x2="525" y2="275"/>
+            <g stroke="${accent}" stroke-opacity="0.24" stroke-width="1">
+              <line x1="88" y1="252" x2="312" y2="252"/><line x1="88" y1="308" x2="312" y2="308"/>
+              <line x1="88" y1="364" x2="312" y2="364"/><line x1="88" y1="420" x2="312" y2="420"/>
+              <line x1="88" y1="252" x2="88" y2="476"/><line x1="144" y1="252" x2="144" y2="476"/>
+              <line x1="200" y1="252" x2="200" y2="476"/><line x1="256" y1="252" x2="256" y2="476"/>
             </g>
-            <rect x="415" y="125" width="55" height="55" fill="${accent}" fill-opacity="0.35"/>
-            <rect x="470" y="180" width="55" height="55" fill="${warm}" fill-opacity="0.45"/>
-            <rect x="525" y="70" width="55" height="55" fill="${accent}" fill-opacity="0.22"/>
-            <circle cx="470" cy="180" r="6" fill="${warm}"/>
+            <rect x="144" y="308" width="56" height="56" fill="${accent}" fill-opacity="0.36"/>
+            <rect x="200" y="364" width="56" height="56" fill="${warm}" fill-opacity="0.48"/>
+            <rect x="256" y="252" width="56" height="56" fill="${accent}" fill-opacity="0.24"/>
           </g>`;
       case 'bauhaus':
       default:
         return `
           <g>
-            <circle cx="${470 + shiftX}" cy="${165 + shiftY}" r="82" fill="${accent}" fill-opacity="0.28"/>
-            <rect x="455" y="95" width="110" height="110" rx="12" fill="${warm}" fill-opacity="0.32" transform="rotate(14 510 150)"/>
-            <circle cx="520" cy="215" r="38" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="2"/>
-            <line x1="360" y1="245" x2="590" y2="105" stroke="${warm}" stroke-width="2" stroke-opacity="0.65"/>
+            <circle cx="${175 + dx}" cy="${345 + dy}" r="74" fill="${accent}" fill-opacity="0.30"/>
+            <rect x="175" y="295" width="102" height="102" rx="10" fill="${warm}" fill-opacity="0.34" transform="rotate(14 226 346)"/>
+            <circle cx="242" cy="408" r="34" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2"/>
           </g>`;
     }
   }
@@ -173,35 +190,39 @@
     const theme = CATEGORY_THEMES[book.categoryId] || CATEGORY_THEMES['tech-ai'];
     const seed = hashString(book.slug || book.title);
     const motif = book.visualMotif || theme.motif;
-    const gradId = 'g_' + seed;
-    const shortTitle = (book.title || '').length > 22 ? book.title.slice(0, 22) + '…' : (book.title || '');
-    const engSub = (book.subtitle || '').length > 48 ? book.subtitle.slice(0, 48) + '…' : (book.subtitle || '');
-    const showText = opts.showText !== false;
+    const gradId = 'bk_' + seed + '_' + (opts.compact ? 'c' : 'f');
+    const titleLines = wrapLines(book.title, 11);
+    const subText = (book.subtitle || '').length > 34 ? book.subtitle.slice(0, 34) + '…' : (book.subtitle || '');
+    const authorText = (book.author || '').replace(/\s*\([^)]*\)/g, '');
 
     return `
-      <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeXml(book.title)} 표지 그래픽">
+      <svg viewBox="0 0 400 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(book.title)} 책 표지">
         <defs>
           <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="${theme.bg1}"/>
             <stop offset="100%" stop-color="${theme.bg2}"/>
           </linearGradient>
         </defs>
-        <rect width="640" height="340" fill="url(#${gradId})"/>
-        <circle cx="580" cy="40" r="170" fill="${theme.accent}" fill-opacity="0.08"/>
-        <circle cx="80" cy="320" r="140" fill="${theme.warm}" fill-opacity="0.06"/>
-        ${buildMotif(motif, seed, theme.accent, theme.warm)}
-        ${
-          showText
-            ? `
-          <g font-family="'Pretendard Variable', Pretendard, -apple-system, sans-serif">
-            <rect x="36" y="138" width="38" height="3.5" rx="2" fill="${theme.warm}"/>
-            <text x="36" y="182" fill="#f8fafc" font-size="28" font-weight="800" letter-spacing="-0.5">${escapeXml(shortTitle)}</text>
-            <text x="36" y="212" fill="#cbd5e1" font-size="13.5" font-weight="500" opacity="0.88">${escapeXml(engSub)}</text>
-            <text x="36" y="286" fill="${theme.accent}" font-size="13" font-weight="700">${escapeXml(book.author || '')}</text>
-          </g>
-        `
-            : ''
-        }
+        <rect width="400" height="580" fill="url(#${gradId})"/>
+        <!-- Subtle book spine crease -->
+        <rect x="0" y="0" width="18" height="580" fill="#000000" fill-opacity="0.26"/>
+        <line x1="19" y1="0" x2="19" y2="580" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+        <!-- Editorial top rule & edition label -->
+        <rect x="42" y="38" width="320" height="1" fill="#FFFFFF" fill-opacity="0.18"/>
+        <text x="42" y="64" fill="${theme.accent}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="13" font-weight="700">${esc(theme.label)}  <tspan fill="#FFFFFF" fill-opacity="0.58" font-family="ui-monospace, monospace" font-size="11.5">No.${esc(book.number || '001')}</tspan></text>
+        <!-- Book title typography -->
+        <g font-family="'Noto Serif KR', Georgia, serif" fill="${theme.ink}" font-weight="700">
+          ${titleLines
+            .map((line, i) => `<text x="42" y="${118 + i * 44}" font-size="${titleLines.length > 2 ? 30 : 34}" letter-spacing="-0.8">${esc(line)}</text>`)
+            .join('')}
+        </g>
+        <text x="42" y="${130 + titleLines.length * 40}" fill="#CBD5E1" fill-opacity="0.82" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="13.5">${esc(subText)}</text>
+        <!-- Geometric motif art -->
+        ${buildPortraitMotif(motif, seed, theme.accent, theme.warm)}
+        <!-- Bottom author band -->
+        <rect x="42" y="514" width="320" height="1" fill="#FFFFFF" fill-opacity="0.18"/>
+        <text x="42" y="544" fill="${theme.ink}" fill-opacity="0.92" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="15" font-weight="600">${esc(authorText)}</text>
+        <text x="362" y="544" text-anchor="end" fill="${theme.warm}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12" font-weight="700">${book.sourceTier === 'original' ? '원문 기반' : '오픈소스 검증'}</text>
       </svg>
     `;
   }

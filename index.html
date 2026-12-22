@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>웹북 서재 — 매일 업데이트되는 10대 분야 지식 요약 라이브러리</title>
-  <meta name="description" content="원문과 오픈소스 자료를 바탕으로 10대 정보전달 분야의 핵심 명저를 쉬운 구어체와 데이터 시각화·인터랙티브 위젯으로 풀어내는 경량 오픈 웹북 서재입니다." />
-  <meta property="og:title" content="웹북 서재 — 10대 분야 지식 요약 디지털 라이브러리" />
-  <meta property="og:description" content="매일 10개 분야의 핵심 논픽션을 데이터 도식·시뮬레이터·체크리스트로 쉽게 읽는 웹북 서재" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M18 18h20a8 8 0 0 1 8 8v20H26a8 8 0 0 0-8 8V18z' fill='%23faf8f4'/%3E%3Ccircle cx='34' cy='31' r='5' fill='%23d97706'/%3E%3C/svg%3E" />
+  <title>북피드 서재 — 매일 업데이트되는 10대 분야 지식 웹북</title>
+  <meta name="description" content="서점의 깊이 있는 탐색과 SNS의 빠른 발견을 결합한 10대 정보전달 분야 오픈 웹북 서재입니다." />
+  <meta property="og:title" content="북피드 서재 — 10대 분야 지식 요약 웹북" />
+  <meta property="og:description" content="원문과 오픈소스 자료를 바탕으로 핵심 논픽션을 데이터 도식과 인터랙티브 시뮬레이터로 읽는 서재" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e40af'/%3E%3Cpath d='M18 18h20a8 8 0 0 1 8 8v20H26a8 8 0 0 0-8 8V18z' fill='%23ffffff'/%3E%3Ccircle cx='34' cy='31' r='5' fill='%23f59e0b'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,57 +18,124 @@
   <link rel="stylesheet" href="library.css" />
 </head>
 <body>
-  <header class="lib-header">
-    <div class="lib-header-inner">
-      <div class="lib-brand">
-        <span class="lib-badge">WEB BOOK LIBRARY</span>
-        <span class="lib-name">내 웹북 서재</span>
+  <header class="top-header">
+    <div class="top-header-inner">
+      <a href="./" class="brand-mark" id="logoLink">
+        <span class="brand-logo-box" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </span>
+        <span class="brand-text">북피드 서재</span>
+      </a>
+
+      <div class="global-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="bookSearch" placeholder="책 제목, 저자, 핵심 개념, 인용구 검색" aria-label="웹북 검색" />
       </div>
-      <div class="lib-actions">
-        <span class="lib-stat-pill" id="headerStats">장서 0권 · 완독 0권</span>
-        <button class="theme-toggle" id="themeToggle" aria-label="테마 전환">🌙 다크 모드</button>
+
+      <div class="header-right">
+        <button class="icon-action-btn" id="themeToggle" type="button" aria-label="화면 테마 전환"></button>
       </div>
     </div>
   </header>
 
-  <main class="lib-main">
-    <section class="lib-hero">
-      <p class="hero-kicker">10 DOMAINS · ZERO-BLOAT DATA VISUALIZATION WEB BOOKS</p>
-      <h1 class="hero-title">세상의 핵심 지식서들을,<br />누구나 쉽게 읽는 웹북으로.</h1>
-      <p class="hero-desc">
-        원문(Public Domain · Open Access)과 검증된 오픈소스 자료를 바탕으로, <strong>10대 정보전달 분야</strong>의 명저를 쉬운 구어체와
-        <strong>개념 도식·데이터 차트·2×2 매트릭스·오해 vs 근거 카드·실전 체크리스트</strong>로 정리합니다.
-      </p>
+  <div class="app-shell">
+    <!-- Left SNS Navigation Rail -->
+    <aside class="left-rail" aria-label="주요 메뉴">
+      <button class="nav-rail-btn active" data-tab="home" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>홈</span>
+      </button>
+      <button class="nav-rail-btn" data-tab="bookstore" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>서점 책장</span>
+        <span class="nav-rail-badge" id="railTotalCount">0</span>
+      </button>
+      <button class="nav-rail-btn" data-tab="feed" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>SNS 인용 피드</span>
+      </button>
+      <button class="nav-rail-btn" data-tab="saved" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span>내 서재</span>
+        <span class="nav-rail-badge" id="railSavedCount">0</span>
+      </button>
 
-      <div class="toolbar">
-        <div class="search-wrap">
-          <input type="search" id="bookSearch" placeholder="책 제목, 저자, 키워드로 검색 (예: AI, 행동경제학, 수면, 시스템)..." aria-label="웹북 검색" />
+      <div class="rail-divider"></div>
+
+      <div class="rail-meta-box">
+        <strong>매일 오전 5시 자동 업데이트</strong>
+        10대 정보전달 분야의 원문·오픈소스 기반 지식 요약 웹북이 매일 새로 추가됩니다.
+      </div>
+    </aside>
+
+    <!-- Center Main Feed & Bookstore Column -->
+    <main class="main-col">
+      <nav class="category-strip" id="categoryStrip" aria-label="10대 분야 필터"></nav>
+
+      <section id="spotlightSlot" aria-label="오늘의 추천 도서"></section>
+
+      <div class="section-bar">
+        <h1 class="section-heading" id="sectionHeading">전체 도서 <span class="section-count" id="bookCount">0권</span></h1>
+        <div class="section-controls">
+          <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
+            <option value="newest">최신 등록순</option>
+            <option value="number">번호순</option>
+            <option value="unread">안 읽은 책 우선</option>
+          </select>
+          <div class="view-toggle" id="viewToggle" role="group" aria-label="보기 방식 전환">
+            <button class="view-btn active" data-view="shelf" type="button" title="서점 책장 보기">책장</button>
+            <button class="view-btn" data-view="feed" type="button" title="SNS 피드 보기">피드</button>
+          </div>
         </div>
-        <select id="sortSelect" class="filter-select" aria-label="정렬 기준">
-          <option value="newest">최신 등록순</option>
-          <option value="number">번호순</option>
-          <option value="unread">안 읽은 책 우선</option>
-        </select>
-        <span class="book-count" id="bookCount">총 0권</span>
       </div>
-    </section>
 
-    <nav class="category-bar" id="categoryBar" aria-label="주제별 필터"></nav>
+      <section id="contentSlot" aria-label="웹북 목록"></section>
 
-    <section class="shelf-section" aria-label="웹북 목록">
-      <div class="book-grid" id="bookGrid"></div>
       <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
-        <button class="load-more-btn" id="loadMoreBtn">더 많은 책 보기</button>
+        <button class="load-more-btn" id="loadMoreBtn" type="button">더 많은 책 보기</button>
       </div>
-    </section>
-  </main>
+    </main>
 
-  <footer class="lib-footer">
-    <p>
-      Hosted on <strong>Cloudflare Pages</strong> · Source on
-      <a href="https://github.com/Seong-Park/web-book" target="_blank" rel="noopener noreferrer">GitHub (Seong-Park/web-book)</a>
-    </p>
-  </footer>
+    <!-- Right Discovery Rail (Desktop) -->
+    <aside class="right-rail" aria-label="발견 및 독서 통계">
+      <div class="rail-panel" id="dailyQuotePanel"></div>
+
+      <div class="rail-panel">
+        <h2 class="rail-panel-title">내 독서 현황</h2>
+        <div class="stats-grid">
+          <div class="stat-cell"><span class="stat-num" id="statTotal">0</span><span class="stat-label">전체 장서</span></div>
+          <div class="stat-cell"><span class="stat-num" id="statSaved">0</span><span class="stat-label">담은 책</span></div>
+          <div class="stat-cell"><span class="stat-num" id="statReading">0</span><span class="stat-label">읽는 중</span></div>
+          <div class="stat-cell"><span class="stat-num" id="statDone">0</span><span class="stat-label">완독</span></div>
+        </div>
+      </div>
+
+      <div class="rail-panel">
+        <h2 class="rail-panel-title">10대 분야별 장서</h2>
+        <div class="domain-mini-list" id="domainMiniList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="mobile-bottom-nav" aria-label="모바일 하단 메뉴">
+    <button class="mobile-tab-btn active" data-tab="home" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>홈</span>
+    </button>
+    <button class="mobile-tab-btn" data-tab="bookstore" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>책장</span>
+    </button>
+    <button class="mobile-tab-btn" data-tab="feed" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>피드</span>
+    </button>
+    <button class="mobile-tab-btn" data-tab="saved" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>내 서재</span>
+    </button>
+  </nav>
 
   <script src="reader/visuals.js"></script>
   <script src="books.js"></script>
@@ -76,32 +143,51 @@
     (function () {
       const books = window.LIBRARY_BOOKS || [];
       const categories = window.LIBRARY_CATEGORIES || [];
-      const grid = document.getElementById('bookGrid');
-      const categoryBar = document.getElementById('categoryBar');
+
+      const categoryStrip = document.getElementById('categoryStrip');
+      const spotlightSlot = document.getElementById('spotlightSlot');
+      const contentSlot = document.getElementById('contentSlot');
+      const sectionHeading = document.getElementById('sectionHeading');
       const searchInput = document.getElementById('bookSearch');
       const sortSelect = document.getElementById('sortSelect');
-      const bookCount = document.getElementById('bookCount');
-      const headerStats = document.getElementById('headerStats');
+      const viewToggle = document.getElementById('viewToggle');
       const themeToggle = document.getElementById('themeToggle');
       const loadMoreWrap = document.getElementById('loadMoreWrap');
       const loadMoreBtn = document.getElementById('loadMoreBtn');
+      const dailyQuotePanel = document.getElementById('dailyQuotePanel');
+      const domainMiniList = document.getElementById('domainMiniList');
 
       const PAGE_SIZE = 24;
+      let activeTab = 'home'; // home | bookstore | feed | saved
+      let viewMode = 'shelf'; // shelf | feed
       let activeCategory = 'all';
       let visibleLimit = PAGE_SIZE;
 
-      const latestDate = books
-        .map((b) => b.addedDate || '')
-        .filter(Boolean)
-        .sort()
-        .pop() || '';
+      const ICONS = {
+        sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+        moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+        heart: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+        bookmark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+        share: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
+      };
 
       function esc(str) {
         return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function getSet(key) {
+        try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); }
+        catch { return new Set(); }
+      }
+
+      function toggleSet(key, val) {
+        const s = getSet(key);
+        if (s.has(val)) s.delete(val);
+        else s.add(val);
+        localStorage.setItem(key, JSON.stringify([...s]));
+        return s.has(val);
       }
 
       function getProgressPct(slug) {
@@ -111,179 +197,336 @@
           if (!read.length) return 0;
           if (!total) return Math.min(95, read.length * 10);
           return Math.min(100, Math.round((read.length / total) * 100));
-        } catch (e) {
-          return 0;
-        }
-      }
-
-      function updateHeaderStats() {
-        const completed = books.filter((b) => getProgressPct(b.slug) >= 100).length;
-        headerStats.textContent = `장서 ${books.length}권 · 완독 ${completed}권`;
+        } catch { return 0; }
       }
 
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('webbook_theme', theme);
-        themeToggle.textContent = theme === 'dark' ? '☀️ 라이트 모드' : '🌙 다크 모드';
+        themeToggle.innerHTML = theme === 'dark' ? `${ICONS.sun} <span>라이트</span>` : `${ICONS.moon} <span>다크</span>`;
       }
 
       applyTheme(localStorage.getItem('webbook_theme') === 'dark' ? 'dark' : 'light');
       themeToggle.addEventListener('click', () => {
-        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
+        applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
       });
 
-      function renderCategoryBar() {
-        const counts = {};
+      function renderBookCover(b) {
+        if (b.cover) {
+          return `<img src="${esc(b.cover)}" alt="${esc(b.title)} 표지" loading="lazy" />`;
+        }
+        return window.WebBookVisuals ? window.WebBookVisuals.renderCoverSVG(b) : '';
+      }
+
+      function updateStats() {
+        const savedSet = getSet('webbook_bookmarks');
+        let reading = 0;
+        let done = 0;
         books.forEach((b) => {
-          counts[b.categoryId] = (counts[b.categoryId] || 0) + 1;
+          const p = getProgressPct(b.slug);
+          if (p >= 100) done++;
+          else if (p > 0) reading++;
         });
+        document.getElementById('railTotalCount').textContent = books.length;
+        document.getElementById('railSavedCount').textContent = savedSet.size;
+        document.getElementById('statTotal').textContent = books.length;
+        document.getElementById('statSaved').textContent = savedSet.size;
+        document.getElementById('statReading').textContent = reading;
+        document.getElementById('statDone').textContent = done;
+      }
 
-        const allPill = `
-          <button class="cat-pill ${activeCategory === 'all' ? 'active' : ''}" data-cat="all">
-            전체 <span class="cat-pill-count">${books.length}</span>
-          </button>
-        `;
+      function renderRightRail() {
+        const newest = [...books].sort((a, b) => parseInt(b.number, 10) - parseInt(a.number, 10))[0];
+        if (newest) {
+          const quote = newest.featuredQuote || newest.summary;
+          dailyQuotePanel.innerHTML = `
+            <h2 class="rail-panel-title">오늘의 밑줄 한 문장</h2>
+            <p class="daily-quote-text">“${esc(quote)}”</p>
+            <p class="daily-quote-source">${esc(newest.author)} · 《${esc(newest.title)}》</p>
+            <div style="display:flex;gap:8px;">
+              <a class="btn-solid" style="flex:1;min-height:34px;font-size:0.8rem;" href="${esc(newest.path)}">이 책 읽기</a>
+              <button class="btn-outline" style="min-height:34px;font-size:0.8rem;" id="copyDailyQuote" type="button">복사</button>
+            </div>
+          `;
+          document.getElementById('copyDailyQuote').addEventListener('click', (e) => {
+            const btn = e.currentTarget;
+            const txt = `“${quote}” — ${newest.author}, 《${newest.title}》`;
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+            btn.textContent = '복사됨';
+            setTimeout(() => { btn.textContent = '복사'; }, 1600);
+          });
+        }
 
-        const catPills = categories
+        const counts = {};
+        books.forEach((b) => { counts[b.categoryId] = (counts[b.categoryId] || 0) + 1; });
+        domainMiniList.innerHTML = categories
           .map(
             (c) => `
-            <button class="cat-pill ${activeCategory === c.id ? 'active' : ''}" data-cat="${esc(c.id)}">
-              ${esc(c.short)} <span class="cat-pill-count">${counts[c.id] || 0}</span>
+            <button class="domain-mini-btn" data-jump-cat="${esc(c.id)}" type="button">
+              <span>${esc(c.name)}</span>
+              <span>${counts[c.id] || 0}권</span>
             </button>`
           )
           .join('');
-
-        categoryBar.innerHTML = allPill + catPills;
-        categoryBar.querySelectorAll('.cat-pill').forEach((btn) => {
+        domainMiniList.querySelectorAll('[data-jump-cat]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            activeCategory = btn.dataset.cat;
+            activeCategory = btn.dataset.jumpCat;
+            if (activeTab === 'saved') setActiveTab('home');
             visibleLimit = PAGE_SIZE;
-            renderCategoryBar();
-            render();
+            renderAll();
           });
         });
       }
 
-      function renderCover(b) {
-        if (b.cover) {
-          return `<img src="${esc(b.cover)}" alt="${esc(b.title)} 표지" loading="lazy" />`;
-        }
-        if (window.WebBookVisuals) {
-          return window.WebBookVisuals.renderCoverSVG(b, { showText: true });
-        }
-        return '';
+      function renderCategoryStrip() {
+        const counts = {};
+        books.forEach((b) => { counts[b.categoryId] = (counts[b.categoryId] || 0) + 1; });
+
+        const allHtml = `
+          <button class="cat-chip ${activeCategory === 'all' ? 'active' : ''}" data-cat="all" type="button">
+            전체 <span class="cat-chip-n">${books.length}</span>
+          </button>`;
+        const catHtml = categories
+          .map(
+            (c) => `
+            <button class="cat-chip ${activeCategory === c.id ? 'active' : ''}" data-cat="${esc(c.id)}" type="button">
+              ${esc(c.short)} <span class="cat-chip-n">${counts[c.id] || 0}</span>
+            </button>`
+          )
+          .join('');
+
+        categoryStrip.innerHTML = allHtml + catHtml;
+        categoryStrip.querySelectorAll('.cat-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.cat;
+            visibleLimit = PAGE_SIZE;
+            renderAll();
+          });
+        });
       }
 
-      function render() {
-        const q = (searchInput.value || '').trim().toLowerCase();
-        const sortBy = sortSelect.value;
+      function renderSpotlight(q) {
+        if (activeTab !== 'home' || activeCategory !== 'all' || q || !books.length) {
+          spotlightSlot.innerHTML = '';
+          return;
+        }
+        const featured = [...books].sort((a, b) => parseInt(b.number, 10) - parseInt(a.number, 10))[0];
+        const saved = getSet('webbook_bookmarks').has(featured.slug);
+        spotlightSlot.innerHTML = `
+          <div class="spotlight-card">
+            <a class="spotlight-cover" href="${esc(featured.path)}">${renderBookCover(featured)}</a>
+            <div>
+              <span class="spotlight-kicker">오늘의 추천 신간 · ${esc(featured.category)}</span>
+              <h2 class="spotlight-title"><a href="${esc(featured.path)}">${esc(featured.title)}</a></h2>
+              <p class="spotlight-author">${esc(featured.author)} · ${esc(featured.readTime)}</p>
+              <p class="spotlight-quote">${esc(featured.featuredQuote || featured.summary)}</p>
+              <div class="spotlight-actions">
+                <a class="btn-solid" href="${esc(featured.path)}">지금 바로 읽기</a>
+                <button class="btn-outline" id="spotlightSaveBtn" type="button">${ICONS.bookmark} <span>${saved ? '내 서재에 담김' : '서재에 담기'}</span></button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('spotlightSaveBtn').addEventListener('click', () => {
+          toggleSet('webbook_bookmarks', featured.slug);
+          renderAll();
+        });
+      }
 
-        let filtered = books.filter((b) => {
+      function renderShelfView(slice) {
+        const savedSet = getSet('webbook_bookmarks');
+        contentSlot.innerHTML = `
+          <div class="shelf-grid">
+            ${slice
+              .map((b) => {
+                const pct = getProgressPct(b.slug);
+                const saved = savedSet.has(b.slug);
+                const shortAuthor = (b.author || '').replace(/\s*\([^)]*\)/g, '');
+                return `
+                  <article class="shelf-item">
+                    <div class="shelf-cover-wrap">
+                      <a class="shelf-cover-link" href="${esc(b.path)}">
+                        ${renderBookCover(b)}
+                        ${pct > 0 ? `<div class="shelf-progress-strip"><span style="width:${pct}%"></span></div>` : ''}
+                      </a>
+                      <button class="shelf-quick-save ${saved ? 'saved' : ''}" data-save-slug="${esc(b.slug)}" type="button" aria-label="${saved ? '내 서재에서 빼기' : '내 서재에 담기'}" title="${saved ? '내 서재에 담김' : '서재에 담기'}">
+                        ${ICONS.bookmark}
+                      </button>
+                    </div>
+                    <div class="shelf-cat-label">${esc(b.category)}</div>
+                    <h2 class="shelf-title"><a href="${esc(b.path)}">${esc(b.title)}</a></h2>
+                    <p class="shelf-author">${esc(shortAuthor)}</p>
+                    <div class="shelf-meta-foot">
+                      <span>${b.sourceTier === 'original' ? '원문 기반' : '오픈소스 검증'}</span>
+                      <span>${pct > 0 ? `${pct}% 읽음` : esc(b.readTime.split('(')[0].trim())}</span>
+                    </div>
+                  </article>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        contentSlot.querySelectorAll('[data-save-slug]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleSet('webbook_bookmarks', btn.dataset.saveSlug);
+            renderAll();
+          });
+        });
+      }
+
+      function renderFeedView(slice) {
+        const savedSet = getSet('webbook_bookmarks');
+        const likeSet = getSet('webbook_likes');
+
+        contentSlot.innerHTML = `
+          <div class="feed-list">
+            ${slice
+              .map((b) => {
+                const saved = savedSet.has(b.slug);
+                const liked = likeSet.has(b.slug);
+                const quote = b.featuredQuote || b.summary;
+                return `
+                  <article class="feed-card">
+                    <div>
+                      <div class="feed-header">
+                        <span class="feed-cat-pill">${esc(b.category)}</span>
+                        <span class="feed-author">${esc(b.author)}</span>
+                        <span class="feed-date">${esc(b.addedDate || '')}</span>
+                      </div>
+                      <a class="feed-title-link" href="${esc(b.path)}">${esc(b.title)}</a>
+                      <blockquote class="feed-quote">“${esc(quote)}”</blockquote>
+                      <p class="feed-summary">${esc(b.summary)}</p>
+                      <div class="feed-tags">
+                        ${(b.tags || []).map((t) => `<span class="feed-tag">#${esc(t)}</span>`).join('')}
+                      </div>
+                      <div class="feed-actions">
+                        <button class="social-btn ${liked ? 'liked' : ''}" data-like-slug="${esc(b.slug)}" type="button">${ICONS.heart} <span>${liked ? '추천함' : '추천'}</span></button>
+                        <button class="social-btn ${saved ? 'saved' : ''}" data-save-slug="${esc(b.slug)}" type="button">${ICONS.bookmark} <span>${saved ? '담김' : '담기'}</span></button>
+                        <button class="social-btn" data-copy-slug="${esc(b.slug)}" type="button">${ICONS.share} <span>인용 복사</span></button>
+                        <a class="feed-read-link" href="${esc(b.path)}">전문 요약 읽기</a>
+                      </div>
+                    </div>
+                    <a class="feed-thumb" href="${esc(b.path)}">${renderBookCover(b)}</a>
+                  </article>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        contentSlot.querySelectorAll('[data-like-slug]').forEach((btn) => {
+          btn.addEventListener('click', () => { toggleSet('webbook_likes', btn.dataset.likeSlug); renderAll(); });
+        });
+        contentSlot.querySelectorAll('[data-save-slug]').forEach((btn) => {
+          btn.addEventListener('click', () => { toggleSet('webbook_bookmarks', btn.dataset.saveSlug); renderAll(); });
+        });
+        contentSlot.querySelectorAll('[data-copy-slug]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const b = books.find((x) => x.slug === btn.dataset.copySlug);
+            if (!b) return;
+            const txt = `“${b.featuredQuote || b.summary}” — ${b.author}, 《${b.title}》`;
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+            const sp = btn.querySelector('span');
+            sp.textContent = '복사됨';
+            setTimeout(() => { sp.textContent = '인용 복사'; }, 1600);
+          });
+        });
+      }
+
+      function setActiveTab(tab) {
+        activeTab = tab;
+        if (tab === 'feed') viewMode = 'feed';
+        else if (tab === 'bookstore') viewMode = 'shelf';
+        document.querySelectorAll('[data-tab]').forEach((el) => {
+          el.classList.toggle('active', el.dataset.tab === tab);
+        });
+        document.querySelectorAll('[data-view]').forEach((el) => {
+          el.classList.toggle('active', el.dataset.view === viewMode);
+        });
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+      }
+
+      function renderAll() {
+        updateStats();
+        renderCategoryStrip();
+        const q = (searchInput.value || '').trim().toLowerCase();
+        renderSpotlight(q);
+
+        const savedSet = getSet('webbook_bookmarks');
+        let list = books.filter((b) => {
+          if (activeTab === 'saved') {
+            if (!savedSet.has(b.slug) && getProgressPct(b.slug) === 0) return false;
+          }
           if (activeCategory !== 'all' && b.categoryId !== activeCategory) return false;
           if (!q) return true;
-          const hay = [b.title, b.subtitle, b.author, b.category, b.summary, ...(b.tags || [])]
-            .join(' ')
-            .toLowerCase();
+          const hay = [b.title, b.subtitle, b.author, b.category, b.summary, b.featuredQuote || '', ...(b.tags || [])].join(' ').toLowerCase();
           return hay.includes(q);
         });
 
-        filtered = [...filtered].sort((a, b) => {
-          if (sortBy === 'number') {
-            return parseInt(a.number, 10) - parseInt(b.number, 10);
-          }
+        const sortBy = sortSelect.value;
+        list = [...list].sort((a, b) => {
+          if (sortBy === 'number') return parseInt(a.number, 10) - parseInt(b.number, 10);
           if (sortBy === 'unread') {
             const pa = getProgressPct(a.slug);
             const pb = getProgressPct(b.slug);
             if (pa !== pb) return pa - pb;
           }
-          // newest first
           const da = a.addedDate || '';
           const db = b.addedDate || '';
           if (da !== db) return db.localeCompare(da);
           return parseInt(b.number, 10) - parseInt(a.number, 10);
         });
 
-        bookCount.textContent = `총 ${filtered.length}권`;
+        const tabTitleMap = {
+          home: activeCategory === 'all' ? '전체 도서' : (categories.find((c) => c.id === activeCategory)?.name || '도서'),
+          bookstore: '서점 책장',
+          feed: 'SNS 인용 피드',
+          saved: '내 서재 (담은 책 · 읽는 중)'
+        };
+        sectionHeading.innerHTML = `${esc(tabTitleMap[activeTab])} <span class="section-count" id="bookCount">${list.length}권</span>`;
 
-        if (!filtered.length) {
-          grid.innerHTML = `
+        if (!list.length) {
+          contentSlot.innerHTML = `
             <div class="empty-state">
-              <p><strong>조건에 맞는 웹북이 아직 없습니다.</strong></p>
-              <p>매일 오전 5시(KST)에 10대 분야의 새로운 지식 요약 웹북이 자동으로 추가됩니다.</p>
+              <p><strong>${activeTab === 'saved' ? '아직 내 서재에 담긴 책이 없습니다.' : '해당 분야에 등록된 웹북이 아직 없습니다.'}</strong></p>
+              <p>${activeTab === 'saved' ? '마음에 드는 책의 북마크 버튼을 누르거나 읽기를 시작하면 이곳에 자동으로 모입니다.' : '매일 오전 5시(KST) 10대 분야의 새로운 지식 웹북이 자동 업데이트됩니다.'}</p>
             </div>
           `;
           loadMoreWrap.style.display = 'none';
           return;
         }
 
-        const slice = filtered.slice(0, visibleLimit);
-        grid.innerHTML = slice
-          .map((b) => {
-            const pct = getProgressPct(b.slug);
-            const isOriginal = b.sourceTier === 'original';
-            const tierText = isOriginal ? '원문 기반' : '오픈소스 검증';
-            const isNew = latestDate && b.addedDate === latestDate;
+        const slice = list.slice(0, visibleLimit);
+        if (viewMode === 'feed') renderFeedView(slice);
+        else renderShelfView(slice);
 
-            return `
-              <a class="book-card" href="${esc(b.path)}">
-                <div class="book-cover">
-                  ${renderCover(b)}
-                  <span class="book-num">BOOK ${esc(b.number)}</span>
-                  <span class="book-cat">${esc(b.category)}</span>
-                  <span class="book-tier ${isOriginal ? 'original' : ''}">${tierText}</span>
-                </div>
-                <div class="book-body">
-                  <div class="book-meta-top">
-                    <p class="book-author">${esc(b.author)}</p>
-                    ${b.addedDate ? `<span class="book-date ${isNew ? 'is-new' : ''}">${isNew ? 'NEW · ' : ''}${esc(b.addedDate)}</span>` : ''}
-                  </div>
-                  <h2 class="book-title">${esc(b.title)}</h2>
-                  <p class="book-sub">${esc(b.subtitle)}</p>
-                  <p class="book-summary">${esc(b.summary)}</p>
-                  <div class="book-tags">
-                    ${(b.tags || []).map((t) => `<span class="tag">#${esc(t)}</span>`).join('')}
-                  </div>
-                  ${
-                    pct > 0
-                      ? `
-                    <div class="card-progress">
-                      <div class="card-progress-row"><span>읽기 진행률</span><span>${pct}%</span></div>
-                      <div class="card-progress-bar"><div class="card-progress-fill" style="width:${pct}%"></div></div>
-                    </div>`
-                      : ''
-                  }
-                  <div class="book-foot">
-                    <span class="book-time">⏱ ${esc(b.readTime)}</span>
-                    <span class="book-cta">${pct >= 100 ? '다시 읽기 →' : pct > 0 ? '이어 읽기 →' : '읽기 시작 →'}</span>
-                  </div>
-                </div>
-              </a>
-            `;
-          })
-          .join('');
-
-        if (filtered.length > visibleLimit) {
+        if (list.length > visibleLimit) {
           loadMoreWrap.style.display = 'block';
-          loadMoreBtn.textContent = `더 많은 책 보기 (${filtered.length - visibleLimit}권 남음)`;
+          loadMoreBtn.textContent = `더 많은 책 보기 (${list.length - visibleLimit}권 남음)`;
         } else {
           loadMoreWrap.style.display = 'none';
         }
       }
 
-      searchInput.addEventListener('input', () => {
-        visibleLimit = PAGE_SIZE;
-        render();
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
       });
-      sortSelect.addEventListener('change', render);
-      loadMoreBtn.addEventListener('click', () => {
-        visibleLimit += PAGE_SIZE;
-        render();
+      viewToggle.querySelectorAll('[data-view]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          viewMode = btn.dataset.view;
+          viewToggle.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === viewMode));
+          renderAll();
+        });
       });
+      searchInput.addEventListener('input', () => { visibleLimit = PAGE_SIZE; renderAll(); });
+      sortSelect.addEventListener('change', renderAll);
+      loadMoreBtn.addEventListener('click', () => { visibleLimit += PAGE_SIZE; renderAll(); });
 
-      updateHeaderStats();
-      renderCategoryBar();
-      render();
+      renderRightRail();
+      renderAll();
     })();
   </script>
 </body>

@@ -103,7 +103,7 @@ if (!fs.existsSync(booksPath)) {
 
     for (const book of books) {
       const prefix = `[books.js:${book.slug || 'unknown'}]`;
-      for (const req of ['slug', 'path', 'number', 'title', 'subtitle', 'author', 'categoryId', 'category', 'readTime', 'addedDate', 'sourceTier', 'summary']) {
+      for (const req of ['slug', 'path', 'number', 'title', 'subtitle', 'author', 'categoryId', 'category', 'readTime', 'addedDate', 'sourceTier', 'featuredQuote', 'summary']) {
         if (!book[req]) fail(`${prefix} Missing required field "${req}"`);
       }
 

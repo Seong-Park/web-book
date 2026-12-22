@@ -144,10 +144,10 @@
                 .map(
                   (c) => `
                   <button class="myth-card" type="button" aria-expanded="false">
-                    <span class="myth-badge">❌ 흔한 오해</span>
+                    <span class="myth-badge">흔한 오해</span>
                     <span class="myth-statement">${esc(c.myth)}</span>
-                    <span class="myth-hint">눌러서 근거 확인하기 →</span>
-                    <span class="myth-answer"><strong>✅ 실제 근거:</strong> ${esc(c.fact)}</span>
+                    <span class="myth-hint">눌러서 근거 확인</span>
+                    <span class="myth-answer"><strong>실제 근거:</strong> ${esc(c.fact)}</span>
                   </button>
                 `
                 )
@@ -371,7 +371,7 @@
         const revealed = card.classList.toggle('revealed');
         card.setAttribute('aria-expanded', String(revealed));
         const badge = card.querySelector('.myth-badge');
-        if (badge) badge.textContent = revealed ? '✅ 근거 확인됨' : '❌ 흔한 오해';
+        if (badge) badge.textContent = revealed ? '근거 확인됨' : '흔한 오해';
       });
     });
 

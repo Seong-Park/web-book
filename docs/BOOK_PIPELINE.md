@@ -92,13 +92,13 @@
 </html>
 ```
 
-### 4-2. `/<slug>/content.js` (`window.BOOK_DATA` 스키마)
-- **문체**: 친근하고 명쾌한 한국어 구어체(`~해요`체), 전문 용어는 일상 비유로 바로 풀이.
-- **필수 섹션**:
-  - `cover`: `thesis` (한 문장 핵심 테제), `takeaways` (3가지 인사이트), `highlights` (4개 핵심 프레임워크/타임라인 카드)
-  - `chapters` (최소 6개 이상):
-    - `prologue`: 왜 이 책이 중요한가
-    - `ch-1` ~ `ch-5` (또는 `ch-6`): 책의 실제 핵심 논지 + 구체적 실험·통계·역사적 사례 + 비판적 시각/한계 콜아웃
+### 4-2. `/<slug>/content.js` (`window.BOOK_DATA` 스키마 — 심층 서술 기준)
+- **문체 & UI 규율**: 친근하고 명쾌한 한국어 구어체(`~해요`체), 전문 용어는 일상 비유로 바로 풀이. UI 제목·배지·체크리스트에 이모지 남용 금지(깔끔한 텍스트·SVG 아이콘 유지).
+- **필수 섹션 & 분량 기준**:
+  - `cover`: `thesis` (한 문장 핵심 테제), `takeaways` (3가지 인사이트), `highlights` (4개 핵심 프레임워크/구성 카드)
+  - `chapters` (최소 7개 이상 — 깊이 있는 장문 해설):
+    - `prologue`: 저자·시대적 맥락·왜 이 책이 중요한가 (구체적 일화 포함)
+    - `ch-1` ~ `ch-5` (또는 `ch-6`): 책의 실제 핵심 논지 + **구체적 실험 수치·통계·역사적 사례·원문 인용(`<blockquote>`)** 필수 포함 + 비판적 시각/학계 반론/재현성 검증
     - `playbook`: 오늘 바로 써먹는 실전 적용 가이드 (`checklist` 위젯 포함)
   - `appendix`:
     - `glossary`: 핵심 용어 8~10개
@@ -111,17 +111,18 @@
 {
   slug: 'book-slug',
   path: './book-slug/',
-  number: '002', // 직전 최대 번호 + 1 (3자리 0패딩)
+  number: '004', // 직전 최대 번호 + 1 (3자리 0패딩)
   title: '한국어 제목',
   subtitle: 'Original English Title',
   author: '저자명 (Original Name)',
   year: '출간연도',
   categoryId: 'psychology', // 10대 카테고리 ID 중 하나
   category: '심리 · 인지 · 행동',
-  readTime: '약 30분 (전 6장 + 실전·부록)',
+  readTime: '약 35분 (전 6장 + 실전·부록)',
   addedDate: 'YYYY-MM-DD', // KST 기준 오늘 날짜
   sourceTier: 'original', // 'original' 또는 'oss'
   badge: '데이터 시각화 · 인터랙티브',
+  featuredQuote: 'SNS 인용 피드와 오늘의 문장에 노출될 이 책의 핵심 한 문장',
   summary: '독자의 호기심을 끄는 2~3문장 핵심 요약',
   tags: ['태그1', '태그2', '태그3', '태그4']
 }
