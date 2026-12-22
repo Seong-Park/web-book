@@ -381,11 +381,11 @@
 
     <!-- Floating Reader Remote Control (Side Dock on Desktop, Bottom Dock on Mobile) -->
     <aside class="reader-remote" id="readerRemote" aria-label="웹북 읽기 리모컨">
-      <button class="remote-btn" id="remoteTocBtn" type="button" title="목차 열기" aria-label="목차 열기">
+      <button class="remote-btn" id="remoteTocBtn" type="button" data-tip="목차 열기" aria-label="목차 열기">
         ${ICONS.menu}
         <span class="remote-label">목차</span>
       </button>
-      <button class="remote-btn" id="remotePrevBtn" type="button" title="이전 챕터로 이동" aria-label="이전 챕터">
+      <button class="remote-btn" id="remotePrevBtn" type="button" data-tip="이전 챕터 (←)" aria-label="이전 챕터">
         ${ICONS.up}
         <span class="remote-label">이전장</span>
       </button>
@@ -396,29 +396,29 @@
         </svg>
         <span class="remote-ring-text" id="remotePct">0%</span>
       </div>
-      <button class="remote-btn" id="remoteNextBtn" type="button" title="다음 챕터로 이동" aria-label="다음 챕터">
+      <button class="remote-btn" id="remoteNextBtn" type="button" data-tip="다음 챕터 (→)" aria-label="다음 챕터">
         ${ICONS.down}
         <span class="remote-label">다음장</span>
       </button>
       <div class="remote-sep" aria-hidden="true"></div>
-      <button class="remote-btn desktop-remote-only" data-font-action="decrease" type="button" title="글자 작게" aria-label="글자 작게">
+      <button class="remote-btn desktop-remote-only" data-font-action="decrease" type="button" data-tip="글자 작게" aria-label="글자 작게">
         <span class="remote-txt">가-</span>
       </button>
-      <button class="remote-btn desktop-remote-only" data-font-action="increase" type="button" title="글자 크게" aria-label="글자 크게">
+      <button class="remote-btn desktop-remote-only" data-font-action="increase" type="button" data-tip="글자 크게" aria-label="글자 크게">
         <span class="remote-txt">가+</span>
       </button>
-      <button class="remote-btn desktop-remote-only" id="remoteThemeBtn" type="button" title="테마 전환 (밝음/세피아/다크)" aria-label="테마 전환">
+      <button class="remote-btn desktop-remote-only" id="remoteThemeBtn" type="button" data-tip="테마 전환 (밝음·세피아·다크)" aria-label="테마 전환">
         ${ICONS.theme}
         <span class="remote-label" id="remoteThemeLabel">밝음</span>
       </button>
-      <button class="remote-btn" id="remoteAutoScrollBtn" type="button" title="자동 스크롤 켜기/끄기" aria-label="자동 스크롤">
+      <button class="remote-btn" id="remoteAutoScrollBtn" type="button" data-tip="자동 스크롤 켜기/끄기" aria-label="자동 스크롤">
         <span id="remoteAutoIcon">${ICONS.play}</span>
         <span class="remote-label" id="remoteAutoLabel">자동</span>
       </button>
-      <button class="remote-btn mobile-remote-only" id="remoteAaBtn" type="button" title="화면 설정" aria-label="화면 설정">
+      <button class="remote-btn mobile-remote-only" id="remoteAaBtn" type="button" data-tip="화면 설정" aria-label="화면 설정">
         <span class="remote-txt">Aa</span>
       </button>
-      <button class="remote-btn" id="remoteTopBtn" type="button" title="맨 위로 이동" aria-label="맨 위로">
+      <button class="remote-btn" id="remoteTopBtn" type="button" data-tip="맨 위로 이동" aria-label="맨 위로">
         ${ICONS.top}
         <span class="remote-label">위로</span>
       </button>
@@ -738,6 +738,9 @@
       const ch = chapters[currentIndex];
       topbarChapterTitle.textContent = `${ch.badge} · ${ch.shortTitle}`;
       renderTOC();
+      if (motion && scrollTop > 220) {
+        motion.showDynamicIsland(ch.badge, ch.shortTitle, pct);
+      }
     }
 
     clearTimeout(scrollSaveTimer);
@@ -763,8 +766,12 @@
   if (remoteThemeBtn) {
     remoteThemeBtn.addEventListener('click', () => {
       const next = THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length];
-      applyTheme(next);
-      if (motion) motion.showToast(`화면 테마: ${THEME_LABELS[next]} 모드`);
+      if (motion) {
+        motion.transitionTheme(() => applyTheme(next), remoteThemeBtn);
+        motion.showToast(`화면 테마: ${THEME_LABELS[next]} 모드`);
+      } else {
+        applyTheme(next);
+      }
     });
   }
 
@@ -774,7 +781,10 @@
   });
 
   document.querySelectorAll('[data-theme-set]').forEach((btn) => {
-    btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet));
+    btn.addEventListener('click', () => {
+      if (motion) motion.transitionTheme(() => applyTheme(btn.dataset.themeSet), btn);
+      else applyTheme(btn.dataset.themeSet);
+    });
   });
   document.querySelectorAll('[data-font-action="decrease"]').forEach((btn) => {
     btn.addEventListener('click', () => applyFontSize(fontSize - 1));
@@ -819,6 +829,8 @@
     motion.initReaderScrollMotion(chapterContainer);
     motion.initTiltCards(chapterContainer);
     motion.initHideOnScroll(document.getElementById('topbar'));
+    motion.initRipple();
+    motion.initMagnetic(chapterContainer);
   }
 
   const initialHash = location.hash.replace('#', '');

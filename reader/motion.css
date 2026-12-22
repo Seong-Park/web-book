@@ -310,6 +310,370 @@ button:active:not(:disabled),
   will-change: transform, opacity;
 }
 
+/* ==========================================================================
+   Wave 2 Curated Primitives from Seong-Park/ui-motion-warehouse
+   MOV-002/005, 019, 025, 026, 042, 053, 054, 058/067/087, 065, 070/096,
+   076, 081, 097, 142, 147, 150, 151
+   ========================================================================== */
+
+/* MOV-058 / MOV-067 / MOV-087: Circular Reveal Theme Transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@keyframes wbThemeIconSpin {
+  0% { transform: rotate(-90deg) scale(0.7); opacity: 0.4; }
+  100% { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+
+.wb-theme-spin svg {
+  animation: wbThemeIconSpin 0.42s var(--ease-spring);
+}
+
+/* MOV-019: Sticky Header Shrink (Library Hub) */
+.top-header {
+  transition: height 0.28s var(--ease-out-expo), box-shadow 0.24s ease, background-color 0.2s ease;
+}
+
+.top-header.is-shrunk {
+  height: 50px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] .top-header.is-shrunk {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+}
+
+/* MOV-097: Search Expand */
+.global-search {
+  transition: max-width 0.34s var(--ease-out-expo);
+}
+
+.global-search:focus-within {
+  max-width: 620px;
+}
+
+.global-search svg {
+  transition: color 0.2s ease, transform 0.28s var(--ease-spring);
+}
+
+.global-search:focus-within svg {
+  color: var(--brand);
+  transform: translateY(-50%) scale(1.12);
+}
+
+.global-search input {
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.24s ease;
+}
+
+.global-search input:focus {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 14%, transparent);
+}
+
+/* MOV-026: Live Breathing Pulse Dot */
+.wb-live-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.wb-live-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+}
+
+.wb-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #10b981;
+  opacity: 0;
+  animation: wbPulseRing 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+@keyframes wbPulseRing {
+  0% { transform: scale(0.6); opacity: 0.75; }
+  75%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* MOV-151: Badge Spring Pop */
+@keyframes wbBadgePop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.38); }
+  75% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.wb-badge-pop {
+  display: inline-block;
+  animation: wbBadgePop 0.42s var(--ease-spring);
+}
+
+/* MOV-076: Fly to My Shelf Particle */
+.wb-fly-dot {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--brand, #1e40af);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: 0 6px 16px rgba(30, 64, 175, 0.38);
+  will-change: transform, opacity;
+}
+
+/* MOV-096 & MOV-070: Segmented Control & Tab Indicator Slide */
+.wb-seg-host {
+  position: relative;
+  isolation: isolate;
+}
+
+.wb-seg-pill {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  border-radius: 6px;
+  background: var(--bg-elevated, #ffffff);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.3s var(--ease-spring), width 0.3s var(--ease-spring), height 0.25s ease;
+}
+
+.wb-seg-host > button,
+.wb-seg-host > .view-btn,
+.wb-seg-host > .stepper-tab {
+  position: relative;
+  z-index: 1;
+}
+
+.view-toggle.wb-seg-host .view-btn.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* MOV-025: Tactile Ripple */
+.wb-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.wb-ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.22;
+  transform: scale(0);
+  pointer-events: none;
+  animation: wbRippleOut 0.56s var(--ease-out-expo) forwards;
+}
+
+@keyframes wbRippleOut {
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* MOV-054: Magnetic Button */
+.wb-magnetic {
+  will-change: transform;
+  transition: transform 0.28s var(--ease-spring), background-color 0.16s ease, box-shadow 0.2s ease;
+}
+
+/* MOV-150 & MOV-142: Filter Chip Spring & Icon Fill */
+@keyframes wbChipSelect {
+  0% { transform: scale(0.94); }
+  55% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.cat-chip.active {
+  animation: wbChipSelect 0.32s var(--ease-spring);
+}
+
+.social-btn svg,
+.shelf-quick-save svg,
+.top-bookmark-btn svg {
+  transition: transform 0.32s var(--ease-spring), fill 0.22s ease;
+}
+
+.social-btn.liked svg,
+.social-btn.saved svg,
+.shelf-quick-save.saved svg,
+.top-bookmark-btn.saved svg {
+  fill: currentColor;
+  transform: scale(1.16);
+}
+
+/* MOV-053: Flip Card Perspective Reveal (Myth vs Fact Widget) */
+.myth-grid {
+  perspective: 900px;
+}
+
+.myth-card {
+  transition: transform 0.36s var(--ease-spring), border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+  transform-style: preserve-3d;
+}
+
+@keyframes wbMythFlip {
+  0% { transform: rotateX(0deg) scale(1); }
+  45% { transform: rotateX(12deg) scale(0.98); }
+  100% { transform: rotateX(0deg) scale(1); }
+}
+
+.myth-card.wb-flipping {
+  animation: wbMythFlip 0.44s var(--ease-spring);
+}
+
+/* MOV-081 & MOV-003: Determinate Bar Chart Scroll Sweep */
+.bar-fill.wb-bar-ready {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.85s var(--ease-out-expo);
+  transition-delay: calc(min(var(--bar-i, 0), 8) * 70ms);
+}
+
+.bar-fill.wb-bar-ready.is-filled {
+  transform: scaleX(1);
+}
+
+/* MOV-002 & MOV-005: Slide Up + Blur In (Stepper Panel Content) */
+@keyframes wbPanelEnter {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.wb-panel-enter {
+  animation: wbPanelEnter 0.32s var(--ease-out-expo);
+}
+
+/* MOV-147: Custom Spring Tooltip on Desktop Floating Remote */
+@media (min-width: 1061px) {
+  .reader-remote .remote-btn[data-tip] {
+    position: relative;
+  }
+
+  .reader-remote .remote-btn[data-tip]::before {
+    content: attr(data-tip);
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%) translateX(6px) scale(0.94);
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: #111827;
+    color: #f9fafb;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    transition: opacity 0.18s ease, transform 0.24s var(--ease-spring);
+    z-index: 40;
+  }
+
+  [data-theme="dark"] .reader-remote .remote-btn[data-tip]::before {
+    background: #f3f4f6;
+    color: #111827;
+  }
+
+  .reader-remote .remote-btn[data-tip]:hover::before,
+  .reader-remote .remote-btn[data-tip]:focus-visible::before {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0) scale(1);
+  }
+}
+
+/* MOV-065: Dynamic Island Floating Chapter Pill */
+.wb-island {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-18px) scale(0.84);
+  z-index: 8800;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f9fafb;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-out-expo), transform 0.42s var(--ease-spring);
+}
+
+[data-theme="dark"] .wb-island {
+  background: rgba(243, 244, 246, 0.94);
+  color: #111827;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+.wb-island.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.wb-island-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+}
+
+.wb-island-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wb-island-pct {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wb-cascade-item,
   .wb-reveal {
@@ -321,7 +685,22 @@ button:active:not(:disabled),
     background-size: 100% 100% !important;
     transition: none !important;
   }
+  .bar-fill.wb-bar-ready {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
   .topbar.topbar-hidden {
     transform: none !important;
+  }
+  .wb-live-dot::after,
+  .wb-badge-pop,
+  .wb-panel-enter,
+  .myth-card.wb-flipping,
+  .cat-chip.active,
+  .wb-theme-spin svg {
+    animation: none !important;
+  }
+  .wb-island {
+    display: none !important;
   }
 }

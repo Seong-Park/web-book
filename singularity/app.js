@@ -142,11 +142,11 @@
   remoteEl.className = 'reader-remote';
   remoteEl.setAttribute('aria-label', '웹북 읽기 리모컨');
   remoteEl.innerHTML = `
-    <button class="remote-btn" id="remoteTocBtn" type="button" title="목차 열기" aria-label="목차 열기">
+    <button class="remote-btn" id="remoteTocBtn" type="button" data-tip="목차 열기" aria-label="목차 열기">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       <span class="remote-label">목차</span>
     </button>
-    <button class="remote-btn" id="remotePrevBtn" type="button" title="이전 챕터" aria-label="이전 챕터">
+    <button class="remote-btn" id="remotePrevBtn" type="button" data-tip="이전 챕터 (←)" aria-label="이전 챕터">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
       <span class="remote-label">이전장</span>
     </button>
@@ -157,22 +157,22 @@
       </svg>
       <span class="remote-ring-text" id="remotePct">0%</span>
     </div>
-    <button class="remote-btn" id="remoteNextBtn" type="button" title="다음 챕터" aria-label="다음 챕터">
+    <button class="remote-btn" id="remoteNextBtn" type="button" data-tip="다음 챕터 (→)" aria-label="다음 챕터">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       <span class="remote-label">다음장</span>
     </button>
     <div class="remote-sep" aria-hidden="true"></div>
-    <button class="remote-btn desktop-remote-only" data-font-action="decrease" type="button" title="글자 작게" aria-label="글자 작게"><span class="remote-txt">가-</span></button>
-    <button class="remote-btn desktop-remote-only" data-font-action="increase" type="button" title="글자 크게" aria-label="글자 크게"><span class="remote-txt">가+</span></button>
-    <button class="remote-btn desktop-remote-only" id="remoteThemeBtn" type="button" title="테마 전환" aria-label="테마 전환">
+    <button class="remote-btn desktop-remote-only" data-font-action="decrease" type="button" data-tip="글자 작게" aria-label="글자 작게"><span class="remote-txt">가-</span></button>
+    <button class="remote-btn desktop-remote-only" data-font-action="increase" type="button" data-tip="글자 크게" aria-label="글자 크게"><span class="remote-txt">가+</span></button>
+    <button class="remote-btn desktop-remote-only" id="remoteThemeBtn" type="button" data-tip="테마 전환 (밝음·세피아·다크)" aria-label="테마 전환">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" fill-opacity="0.25"/></svg>
       <span class="remote-label" id="remoteThemeLabel">밝음</span>
     </button>
-    <button class="remote-btn" id="remoteAutoScrollBtn" type="button" title="자동 스크롤" aria-label="자동 스크롤">
+    <button class="remote-btn" id="remoteAutoScrollBtn" type="button" data-tip="자동 스크롤 켜기/끄기" aria-label="자동 스크롤">
       <span id="remoteAutoIcon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
       <span class="remote-label" id="remoteAutoLabel">자동</span>
     </button>
-    <button class="remote-btn" id="remoteTopBtn" type="button" title="맨 위로" aria-label="맨 위로">
+    <button class="remote-btn" id="remoteTopBtn" type="button" data-tip="맨 위로 이동" aria-label="맨 위로">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
       <span class="remote-label">위로</span>
     </button>
@@ -516,6 +516,9 @@
       const ch = chapters[currentIndex];
       topbarChapterTitle.textContent = `${ch.badge} · ${ch.shortTitle}`;
       renderTOC();
+      if (window.WebBookMotion && scrollTop > 220) {
+        window.WebBookMotion.showDynamicIsland(ch.badge, ch.shortTitle, pct);
+      }
     }
   }
 
@@ -533,12 +536,21 @@
 
   if (remoteThemeBtn) {
     remoteThemeBtn.addEventListener('click', () => {
-      applyTheme(THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length]);
+      const next = THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length];
+      if (window.WebBookMotion) {
+        window.WebBookMotion.transitionTheme(() => applyTheme(next), remoteThemeBtn);
+        window.WebBookMotion.showToast(`화면 테마: ${THEME_LABELS[next]} 모드`);
+      } else {
+        applyTheme(next);
+      }
     });
   }
 
   document.getElementById('brandLink').addEventListener('click', (e) => { e.preventDefault(); scrollToChapter(0); });
-  document.querySelectorAll('[data-theme-set]').forEach((btn) => btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet)));
+  document.querySelectorAll('[data-theme-set]').forEach((btn) => btn.addEventListener('click', () => {
+    if (window.WebBookMotion) window.WebBookMotion.transitionTheme(() => applyTheme(btn.dataset.themeSet), btn);
+    else applyTheme(btn.dataset.themeSet);
+  }));
   document.querySelectorAll('[data-font-action="decrease"]').forEach((btn) => btn.addEventListener('click', () => applyFontSize(fontSize - 1)));
   document.querySelectorAll('[data-font-action="increase"]').forEach((btn) => btn.addEventListener('click', () => applyFontSize(fontSize + 1)));
 
@@ -580,6 +592,8 @@
     window.WebBookMotion.initReaderScrollMotion(chapterContainer);
     window.WebBookMotion.initHideOnScroll(document.getElementById('topbar'));
     window.WebBookMotion.initTiltCards(chapterContainer);
+    window.WebBookMotion.initRipple();
+    window.WebBookMotion.initMagnetic(chapterContainer);
   }
 
   const initialHash = location.hash.replace('#', '');

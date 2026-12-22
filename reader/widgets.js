@@ -348,15 +348,21 @@
           tab.classList.add('active');
           const st = w.steps[i];
           panel.innerHTML = `<h4>${esc(st.title)}</h4><p>${esc(st.desc)}</p>`;
+          panel.classList.remove('wb-panel-enter');
+          void panel.offsetWidth;
+          panel.classList.add('wb-panel-enter');
         });
       });
     });
 
-    // Myth vs Fact
+    // Myth vs Fact (MOV-053 Flip Card Perspective Reveal)
     container.querySelectorAll('.myth-card').forEach((card) => {
       card.addEventListener('click', () => {
         const revealed = card.classList.toggle('revealed');
         card.setAttribute('aria-expanded', String(revealed));
+        card.classList.remove('wb-flipping');
+        void card.offsetWidth;
+        card.classList.add('wb-flipping');
         const badge = card.querySelector('.myth-badge');
         if (badge) badge.textContent = revealed ? '근거 확인됨' : '흔한 오해';
       });

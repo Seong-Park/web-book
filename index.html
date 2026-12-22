@@ -63,7 +63,7 @@
       <div class="rail-divider"></div>
 
       <div class="rail-meta-box">
-        <strong>매일 오전 5시 자동 업데이트</strong>
+        <strong class="wb-live-row"><span class="wb-live-dot" aria-hidden="true"></span><span>매일 오전 5시 자동 업데이트</span></strong>
         10대 정보전달 분야의 원문·오픈소스 기반 지식 요약 웹북이 매일 새로 추가됩니다.
       </div>
     </aside>
@@ -209,7 +209,12 @@
 
       applyTheme(localStorage.getItem('webbook_theme') === 'dark' ? 'dark' : 'light');
       themeToggle.addEventListener('click', () => {
-        applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        if (window.WebBookMotion) {
+          window.WebBookMotion.transitionTheme(() => applyTheme(next), themeToggle);
+        } else {
+          applyTheme(next);
+        }
       });
 
       function renderBookCover(b) {
@@ -219,6 +224,7 @@
         return window.WebBookVisuals ? window.WebBookVisuals.renderCoverSVG(b) : '';
       }
 
+      let prevSavedCount = null;
       function updateStats() {
         const savedSet = getSet('webbook_bookmarks');
         let reading = 0;
@@ -228,12 +234,25 @@
           if (p >= 100) done++;
           else if (p > 0) reading++;
         });
+        const railSaved = document.getElementById('railSavedCount');
         document.getElementById('railTotalCount').textContent = books.length;
-        document.getElementById('railSavedCount').textContent = savedSet.size;
-        document.getElementById('statTotal').textContent = books.length;
-        document.getElementById('statSaved').textContent = savedSet.size;
-        document.getElementById('statReading').textContent = reading;
-        document.getElementById('statDone').textContent = done;
+        railSaved.textContent = savedSet.size;
+        if (prevSavedCount !== null && prevSavedCount !== savedSet.size && window.WebBookMotion) {
+          window.WebBookMotion.popBadge(railSaved);
+        }
+        prevSavedCount = savedSet.size;
+
+        if (window.WebBookMotion) {
+          window.WebBookMotion.animateCountUp(document.getElementById('statTotal'), books.length);
+          window.WebBookMotion.animateCountUp(document.getElementById('statSaved'), savedSet.size);
+          window.WebBookMotion.animateCountUp(document.getElementById('statReading'), reading);
+          window.WebBookMotion.animateCountUp(document.getElementById('statDone'), done);
+        } else {
+          document.getElementById('statTotal').textContent = books.length;
+          document.getElementById('statSaved').textContent = savedSet.size;
+          document.getElementById('statReading').textContent = reading;
+          document.getElementById('statDone').textContent = done;
+        }
       }
 
       function renderRightRail() {
@@ -309,6 +328,9 @@
       function handleLibraryBookmark(slug, triggerEl) {
         const b = books.find((x) => x.slug === slug);
         const nowSaved = toggleSet('webbook_bookmarks', slug);
+        if (nowSaved && window.WebBookMotion) {
+          window.WebBookMotion.flyToTarget(triggerEl, document.getElementById('railSavedCount'));
+        }
         renderAll();
         if (!window.WebBookMotion || !b) return;
         if (nowSaved) {
@@ -349,7 +371,10 @@
         `;
         const spBtn = document.getElementById('spotlightSaveBtn');
         spBtn.addEventListener('click', () => handleLibraryBookmark(featured.slug, spBtn));
-        if (window.WebBookMotion) window.WebBookMotion.initTiltCards(spotlightSlot);
+        if (window.WebBookMotion) {
+          window.WebBookMotion.initTiltCards(spotlightSlot);
+          window.WebBookMotion.initMagnetic(spotlightSlot);
+        }
       }
 
       function renderShelfView(slice) {
@@ -536,6 +561,9 @@
         } else {
           loadMoreWrap.style.display = 'none';
         }
+        if (window.WebBookMotion) {
+          requestAnimationFrame(() => window.WebBookMotion.syncSegmentedControl(viewToggle, '.view-btn'));
+        }
       }
 
       document.querySelectorAll('[data-tab]').forEach((btn) => {
@@ -551,7 +579,14 @@
       searchInput.addEventListener('input', () => { visibleLimit = PAGE_SIZE; renderAll(); });
       sortSelect.addEventListener('change', renderAll);
       loadMoreBtn.addEventListener('click', () => { visibleLimit += PAGE_SIZE; renderAll(); });
+      window.addEventListener('resize', () => {
+        if (window.WebBookMotion) window.WebBookMotion.syncSegmentedControl(viewToggle, '.view-btn');
+      });
 
+      if (window.WebBookMotion) {
+        window.WebBookMotion.initStickyHeaderShrink(document.querySelector('.top-header'));
+        window.WebBookMotion.initRipple();
+      }
       renderRightRail();
       renderAll();
     })();
