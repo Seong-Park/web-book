@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Web Book Shared Reader Controller (reader/reader.js)
-   Bookstore Detail Cover + Social Bookmark/Like/Quote-Copy + Zero-Image Widgets
+   Web Book Shared Reader Controller — Continuous Infinite-Scroll Experience
+   Renders the entire book as one seamless vertical reading flow with
+   IntersectionObserver chapter tracking + Floating Reader Remote Control.
    ========================================================================== */
 
 (function () {
@@ -12,6 +13,7 @@
     theme: 'webbook_theme',
     fontSize: 'webbook_font_size',
     readChapters: `webbook_read_chapters_${slug}`,
+    scrollPos: `webbook_scroll_${slug}`,
     bookmarks: 'webbook_bookmarks',
     likes: 'webbook_likes'
   };
@@ -38,13 +40,19 @@
   }
 
   const ICONS = {
-    menu: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
+    menu: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
     back: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
-    close: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    close: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
     bookmark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
     heart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
     check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-    copy: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
+    copy: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    up: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>',
+    down: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+    top: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>',
+    theme: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" fill-opacity="0.25"/></svg>',
+    play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+    pause: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>'
   };
 
   // Build normalized chapter list
@@ -74,7 +82,7 @@
           <p class="cover-author-line">${esc(book.author)}${book.year ? ` · ${esc(book.year)}` : ''}</p>
           ${coverObj.thesis ? `<div class="cover-thesis">${esc(coverObj.thesis)}</div>` : ''}
           <div class="cover-actions">
-            <button class="btn-primary" data-goto="${esc((book.chapters && book.chapters[0] && book.chapters[0].id) || 'prologue')}">첫 장부터 읽기</button>
+            <button class="btn-primary" data-goto="${esc((book.chapters && book.chapters[0] && book.chapters[0].id) || 'prologue')}">이어서 쭉 읽기</button>
             <button class="btn-secondary" id="coverBookmarkBtn" type="button">${ICONS.bookmark} <span>서재에 담기</span></button>
             <button class="btn-secondary" id="coverLikeBtn" type="button">${ICONS.heart} <span>추천</span></button>
           </div>
@@ -111,14 +119,6 @@
         </div>`
           : ''
       }
-
-      <div class="callout tip">
-        <div class="callout-title">읽기 안내</div>
-        <p>
-          본문 곳곳의 인용문은 클릭 한 번으로 복사해 공유할 수 있으며, 키보드 방향키(← / →)로 챕터를 빠르게 넘길 수 있습니다.
-          우측 상단에서 글자 크기와 밝음·세피아·다크 모드를 조정해 보세요.
-        </p>
-      </div>
     `
   });
 
@@ -189,6 +189,59 @@
     });
   }
 
+  // Assemble ALL chapters into a continuous single-page stream with unique widget keys
+  const widgetMap = {};
+  const fullStreamHtml = chapters
+    .map((ch, chIdx) => {
+      if (ch.isCover) {
+        return `<section class="book-section is-cover" id="${esc(ch.id)}" data-chapter-idx="${chIdx}">${ch.html}</section>`;
+      }
+
+      let bodyHtml = ch.html || '';
+      const widgets = ch.widgets || [];
+      const renderedFlags = new Set();
+
+      if (window.WebBookWidgets && widgets.length) {
+        bodyHtml = bodyHtml.replace(/\{\{WIDGET_(\d+)\}\}/g, (_, numStr) => {
+          const wIdx = Number(numStr);
+          if (widgets[wIdx]) {
+            const wKey = `${chIdx}-${wIdx}`;
+            widgetMap[wKey] = widgets[wIdx];
+            renderedFlags.add(wIdx);
+            return window.WebBookWidgets.renderWidgetHTML(widgets[wIdx], wKey);
+          }
+          return '';
+        });
+
+        widgets.forEach((w, wIdx) => {
+          if (!renderedFlags.has(wIdx)) {
+            const wKey = `${chIdx}-${wIdx}`;
+            widgetMap[wKey] = w;
+            bodyHtml += window.WebBookWidgets.renderWidgetHTML(w, wKey);
+          }
+        });
+      }
+
+      return `
+        <section class="book-section" id="${esc(ch.id)}" data-chapter-idx="${chIdx}">
+          <div class="chapter-divider" aria-hidden="true"><span>${esc(ch.badge)}</span></div>
+          <header class="chapter-header">
+            <div class="chapter-eyebrow">
+              <span>${esc(ch.badge)}</span>
+              <span>읽는 시간 약 ${esc(ch.readTime || '5분')}</span>
+            </div>
+            <h2 class="chapter-title">${esc(ch.title)}</h2>
+            ${ch.engTitle ? `<p class="chapter-eng">${esc(ch.engTitle)}</p>` : ''}
+            ${ch.tldr ? `<div class="chapter-tldr"><strong>핵심 요약:</strong> ${esc(ch.tldr)}</div>` : ''}
+          </header>
+          <div class="chapter-body">
+            ${bodyHtml}
+          </div>
+        </section>
+      `;
+    })
+    .join('');
+
   document.body.innerHTML = `
     <div class="progress-track" aria-hidden="true">
       <div class="progress-fill" id="progressFill"></div>
@@ -203,21 +256,11 @@
         </a>
       </div>
 
-      <div class="topbar-center" id="topbarChapterTitle">표지</div>
+      <div class="topbar-center" id="topbarChapterTitle">표지 · 도서 소개</div>
 
       <div class="topbar-right">
+        <span class="topbar-pct" id="topbarPct">0%</span>
         <button class="icon-btn" id="topBookmarkBtn" aria-label="내 서재에 담기" title="내 서재에 담기">${ICONS.bookmark}</button>
-        <div class="desktop-controls">
-          <div class="font-controls" role="group" aria-label="글자 크기 조절">
-            <button class="text-btn" data-font-action="decrease" aria-label="글자 작게">가-</button>
-            <button class="text-btn" data-font-action="increase" aria-label="글자 크게">가+</button>
-          </div>
-          <div class="theme-controls" role="group" aria-label="화면 테마 선택">
-            <button class="theme-dot light" data-theme-set="light" title="밝은 모드" aria-label="밝은 모드"></button>
-            <button class="theme-dot sepia" data-theme-set="sepia" title="세피아 모드" aria-label="세피아 모드"></button>
-            <button class="theme-dot dark" data-theme-set="dark" title="다크 모드" aria-label="다크 모드"></button>
-          </div>
-        </div>
         <button class="aa-btn" id="settingsToggle" aria-label="글자 크기 및 화면 테마 설정" aria-expanded="false">Aa</button>
       </div>
     </header>
@@ -226,17 +269,17 @@
       <div class="settings-row">
         <span class="settings-label">글자 크기</span>
         <div class="font-controls">
-          <button class="text-btn" data-font-action="decrease">가-</button>
-          <span class="font-size-indicator" id="fontSizeIndicator">17px</span>
-          <button class="text-btn" data-font-action="increase">가+</button>
+          <button class="text-btn" data-font-action="decrease" type="button">가-</button>
+          <span class="font-size-indicator" id="fontSizeIndicator">18px</span>
+          <button class="text-btn" data-font-action="increase" type="button">가+</button>
         </div>
       </div>
       <div class="settings-row">
         <span class="settings-label">화면 테마</span>
         <div class="theme-pills">
-          <button class="theme-pill" data-theme-set="light">밝음</button>
-          <button class="theme-pill" data-theme-set="sepia">세피아</button>
-          <button class="theme-pill" data-theme-set="dark">다크</button>
+          <button class="theme-pill" data-theme-set="light" type="button">밝음</button>
+          <button class="theme-pill" data-theme-set="sepia" type="button">세피아</button>
+          <button class="theme-pill" data-theme-set="dark" type="button">다크</button>
         </div>
       </div>
     </div>
@@ -244,13 +287,13 @@
     <div class="drawer-overlay" id="drawerOverlay"></div>
 
     <div class="book-shell">
-      <aside class="sidebar" id="sidebar" aria-label="책 목차">
+      <aside class="sidebar collapsed" id="sidebar" aria-label="책 목차">
         <div class="sidebar-header">
           <div>
             <p class="sidebar-eyebrow">${esc(book.category || '웹북')}</p>
             <h2 class="sidebar-book-title">${esc(book.title)}</h2>
           </div>
-          <button class="icon-btn mobile-only" id="closeSidebar" aria-label="목차 닫기">${ICONS.close}</button>
+          <button class="icon-btn" id="closeSidebar" aria-label="목차 닫기">${ICONS.close}</button>
         </div>
 
         <div class="reading-stats">
@@ -264,13 +307,23 @@
         <nav class="toc-list" id="tocList"></nav>
 
         <div class="sidebar-footer">
-          <p>원문·오픈소스 기반 데이터 시각화 해설서</p>
+          <p>스크롤로 끊김 없이 이어 읽는 웹북 뷰어</p>
         </div>
       </aside>
 
-      <main class="reader" id="reader">
-        <article class="chapter-container" id="chapterContainer"></article>
-        <nav class="chapter-nav" id="chapterNav" aria-label="이전/다음 챕터 이동"></nav>
+      <main class="reader expanded" id="reader">
+        <article class="chapter-container continuous-stream" id="chapterContainer">
+          ${fullStreamHtml}
+          <div class="book-end-card">
+            <p class="book-end-kicker">완독을 축하합니다</p>
+            <h3>《${esc(book.title)}》을 모두 읽었습니다</h3>
+            <p>서재로 돌아가 다른 10대 분야의 지식 웹북도 이어서 읽어보세요.</p>
+            <div class="book-end-actions">
+              <a href="../" class="btn-primary">서재로 돌아가기</a>
+              <button type="button" class="btn-secondary" id="backToTopEndBtn">맨 위로 올라가기</button>
+            </div>
+          </div>
+        </article>
         <footer class="book-footer">
           <p>
             원작: ${esc(book.author)}, <em>${esc(book.subtitle || book.title)}</em>${book.year ? ` (${esc(book.year)})` : ''}<br />
@@ -279,17 +332,56 @@
         </footer>
       </main>
     </div>
+
+    <!-- Floating Reader Remote Control (Side Dock on Desktop, Bottom Dock on Mobile) -->
+    <aside class="reader-remote" id="readerRemote" aria-label="웹북 읽기 리모컨">
+      <button class="remote-btn" id="remoteTocBtn" type="button" title="목차 열기" aria-label="목차 열기">
+        ${ICONS.menu}
+        <span class="remote-label">목차</span>
+      </button>
+      <button class="remote-btn" id="remotePrevBtn" type="button" title="이전 챕터로 이동" aria-label="이전 챕터">
+        ${ICONS.up}
+        <span class="remote-label">이전장</span>
+      </button>
+      <div class="remote-pct-badge" id="remotePct" title="현재 읽기 진행률">0%</div>
+      <button class="remote-btn" id="remoteNextBtn" type="button" title="다음 챕터로 이동" aria-label="다음 챕터">
+        ${ICONS.down}
+        <span class="remote-label">다음장</span>
+      </button>
+      <div class="remote-sep" aria-hidden="true"></div>
+      <button class="remote-btn desktop-remote-only" data-font-action="decrease" type="button" title="글자 작게" aria-label="글자 작게">
+        <span class="remote-txt">가-</span>
+      </button>
+      <button class="remote-btn desktop-remote-only" data-font-action="increase" type="button" title="글자 크게" aria-label="글자 크게">
+        <span class="remote-txt">가+</span>
+      </button>
+      <button class="remote-btn desktop-remote-only" id="remoteThemeBtn" type="button" title="테마 전환 (밝음/세피아/다크)" aria-label="테마 전환">
+        ${ICONS.theme}
+        <span class="remote-label" id="remoteThemeLabel">밝음</span>
+      </button>
+      <button class="remote-btn" id="remoteAutoScrollBtn" type="button" title="자동 스크롤 켜기/끄기" aria-label="자동 스크롤">
+        <span id="remoteAutoIcon">${ICONS.play}</span>
+        <span class="remote-label" id="remoteAutoLabel">자동</span>
+      </button>
+      <button class="remote-btn mobile-remote-only" id="remoteAaBtn" type="button" title="화면 설정" aria-label="화면 설정">
+        <span class="remote-txt">Aa</span>
+      </button>
+      <button class="remote-btn" id="remoteTopBtn" type="button" title="맨 위로 이동" aria-label="맨 위로">
+        ${ICONS.top}
+        <span class="remote-label">위로</span>
+      </button>
+    </aside>
   `;
 
+  // DOM References
   const tocList = document.getElementById('tocList');
   const chapterContainer = document.getElementById('chapterContainer');
-  const chapterNav = document.getElementById('chapterNav');
   const topbarChapterTitle = document.getElementById('topbarChapterTitle');
+  const topbarPct = document.getElementById('topbarPct');
   const progressFill = document.getElementById('progressFill');
   const completionText = document.getElementById('completionText');
   const completionBar = document.getElementById('completionBar');
   const sidebar = document.getElementById('sidebar');
-  const reader = document.getElementById('reader');
   const drawerOverlay = document.getElementById('drawerOverlay');
   const menuToggle = document.getElementById('menuToggle');
   const closeSidebar = document.getElementById('closeSidebar');
@@ -297,11 +389,66 @@
   const settingsPopover = document.getElementById('settingsPopover');
   const fontSizeIndicator = document.getElementById('fontSizeIndicator');
   const topBookmarkBtn = document.getElementById('topBookmarkBtn');
+  const remotePct = document.getElementById('remotePct');
+  const remoteThemeBtn = document.getElementById('remoteThemeBtn');
+  const remoteThemeLabel = document.getElementById('remoteThemeLabel');
+  const remoteAutoScrollBtn = document.getElementById('remoteAutoScrollBtn');
+  const remoteAutoIcon = document.getElementById('remoteAutoIcon');
+  const remoteAutoLabel = document.getElementById('remoteAutoLabel');
+
+  const THEMES = ['light', 'sepia', 'dark'];
+  const THEME_LABELS = { light: '밝음', sepia: '세피아', dark: '다크' };
 
   let currentIndex = 0;
+  let currentTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'light';
   const defaultFontSize = window.innerWidth <= 680 ? 16 : 18;
   let fontSize = parseInt(localStorage.getItem(STORAGE_KEYS.fontSize) || String(defaultFontSize), 10);
   let readSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.readChapters) || '[]'));
+
+  // Auto-scroll state
+  let autoScrollRaf = null;
+  let autoScrolling = false;
+  let lastFrameTime = 0;
+
+  function stopAutoScroll() {
+    autoScrolling = false;
+    if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+    autoScrollRaf = null;
+    remoteAutoScrollBtn.classList.remove('active');
+    remoteAutoIcon.innerHTML = ICONS.play;
+    remoteAutoLabel.textContent = '자동';
+  }
+
+  function startAutoScroll() {
+    autoScrolling = true;
+    lastFrameTime = performance.now();
+    remoteAutoScrollBtn.classList.add('active');
+    remoteAutoIcon.innerHTML = ICONS.pause;
+    remoteAutoLabel.textContent = '정지';
+
+    const tick = (now) => {
+      if (!autoScrolling) return;
+      const dt = Math.min(50, now - lastFrameTime);
+      lastFrameTime = now;
+      window.scrollBy(0, (dt / 1000) * 52);
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        stopAutoScroll();
+        return;
+      }
+      autoScrollRaf = requestAnimationFrame(tick);
+    };
+    autoScrollRaf = requestAnimationFrame(tick);
+  }
+
+  remoteAutoScrollBtn.addEventListener('click', () => {
+    if (autoScrolling) stopAutoScroll();
+    else startAutoScroll();
+  });
+
+  // Stop auto-scroll cleanly if user manually interacts via wheel/touch
+  ['wheel', 'touchstart'].forEach((evt) => {
+    window.addEventListener(evt, () => { if (autoScrolling) stopAutoScroll(); }, { passive: true });
+  });
 
   function syncSocialButtons() {
     const isSaved = getSet(STORAGE_KEYS.bookmarks).has(slug);
@@ -322,17 +469,14 @@
     }
   }
 
-  topBookmarkBtn.addEventListener('click', () => {
-    toggleSet(STORAGE_KEYS.bookmarks, slug);
-    syncSocialButtons();
-  });
-
   function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(STORAGE_KEYS.theme, theme);
+    currentTheme = THEMES.includes(theme) ? theme : 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
     document.querySelectorAll('[data-theme-set]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.themeSet === theme);
+      btn.classList.toggle('active', btn.dataset.themeSet === currentTheme);
     });
+    if (remoteThemeLabel) remoteThemeLabel.textContent = THEME_LABELS[currentTheme];
   }
 
   function applyFontSize(size) {
@@ -342,11 +486,14 @@
     if (fontSizeIndicator) fontSizeIndicator.textContent = fontSize + 'px';
   }
 
-  function saveReadProgress(chapterId) {
-    readSet.add(chapterId);
-    localStorage.setItem(STORAGE_KEYS.readChapters, JSON.stringify([...readSet]));
-    localStorage.setItem(`webbook_total_chapters_${slug}`, String(chapters.length));
-    updateCompletionUI();
+  function markChapterRead(chapterId) {
+    if (!readSet.has(chapterId)) {
+      readSet.add(chapterId);
+      localStorage.setItem(STORAGE_KEYS.readChapters, JSON.stringify([...readSet]));
+      localStorage.setItem(`webbook_total_chapters_${slug}`, String(chapters.length));
+      updateCompletionUI();
+      renderTOC();
+    }
   }
 
   function updateCompletionUI() {
@@ -361,7 +508,7 @@
         const isActive = idx === currentIndex;
         const isRead = readSet.has(ch.id);
         return `
-          <button class="toc-item ${isActive ? 'active' : ''}" data-index="${idx}">
+          <button class="toc-item ${isActive ? 'active' : ''}" data-index="${idx}" type="button">
             <span class="toc-badge">${esc(ch.badge)}</span>
             <span class="toc-meta">
               <span class="toc-title">${esc(ch.shortTitle)}</span>
@@ -375,178 +522,145 @@
 
     tocList.querySelectorAll('.toc-item').forEach((btn) => {
       btn.addEventListener('click', () => {
-        goToChapter(parseInt(btn.dataset.index, 10), true);
-        closeMobileDrawer();
+        scrollToChapter(parseInt(btn.dataset.index, 10));
+        closeDrawer();
       });
     });
   }
 
-  function assembleBodyWithWidgets(ch) {
-    let bodyHtml = ch.html || '';
-    const widgets = ch.widgets || [];
-    const renderedFlags = new Set();
-
-    if (window.WebBookWidgets && widgets.length) {
-      bodyHtml = bodyHtml.replace(/\{\{WIDGET_(\d+)\}\}/g, (_, numStr) => {
-        const idx = Number(numStr);
-        if (widgets[idx]) {
-          renderedFlags.add(idx);
-          return window.WebBookWidgets.renderWidgetHTML(widgets[idx], idx);
-        }
-        return '';
-      });
-
-      widgets.forEach((w, idx) => {
-        if (!renderedFlags.has(idx)) {
-          bodyHtml += window.WebBookWidgets.renderWidgetHTML(w, idx);
-        }
-      });
-    }
-
-    return bodyHtml;
+  function scrollToChapter(idx) {
+    const clamped = Math.max(0, Math.min(chapters.length - 1, idx));
+    const el = document.getElementById(chapters[clamped].id);
+    if (!el) return;
+    stopAutoScroll();
+    const y = el.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    history.replaceState(null, '', '#' + chapters[clamped].id);
   }
 
-  function enhanceBlockquotes() {
-    chapterContainer.querySelectorAll('.chapter-body blockquote').forEach((bq) => {
-      const text = bq.textContent.trim();
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'quote-copy-btn';
-      btn.innerHTML = `${ICONS.copy} <span>인용 복사</span>`;
-      btn.addEventListener('click', () => {
-        const shareStr = `${text} — ${book.author}, 《${book.title}》`;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(shareStr).catch(() => {});
-        }
-        const sp = btn.querySelector('span');
-        sp.textContent = '복사됨';
-        setTimeout(() => { sp.textContent = '인용 복사'; }, 1800);
-      });
-      bq.appendChild(document.createElement('br'));
-      bq.appendChild(btn);
-    });
+  function openDrawer() {
+    sidebar.classList.remove('collapsed');
+    sidebar.classList.add('mobile-open');
+    drawerOverlay.classList.add('open');
   }
 
-  function renderChapter(idx) {
-    const ch = chapters[idx];
-    if (!ch) return;
-
-    currentIndex = idx;
-    saveReadProgress(ch.id);
-    topbarChapterTitle.textContent = `${ch.badge} · ${ch.shortTitle}`;
-
-    if (ch.isCover) {
-      chapterContainer.innerHTML = ch.html;
-      const cb = document.getElementById('coverBookmarkBtn');
-      if (cb) cb.addEventListener('click', () => { toggleSet(STORAGE_KEYS.bookmarks, slug); syncSocialButtons(); });
-      const cl = document.getElementById('coverLikeBtn');
-      if (cl) cl.addEventListener('click', () => { toggleSet(STORAGE_KEYS.likes, slug); syncSocialButtons(); });
-      syncSocialButtons();
-    } else {
-      const bodyWithWidgets = assembleBodyWithWidgets(ch);
-      chapterContainer.innerHTML = `
-        <header class="chapter-header">
-          <div class="chapter-eyebrow">
-            <span>${esc(ch.badge)}</span>
-            <span>읽는 시간 약 ${esc(ch.readTime || '5분')}</span>
-          </div>
-          <h1 class="chapter-title">${esc(ch.title)}</h1>
-          ${ch.engTitle ? `<p class="chapter-eng">${esc(ch.engTitle)}</p>` : ''}
-          ${ch.tldr ? `<div class="chapter-tldr"><strong>핵심 요약:</strong> ${esc(ch.tldr)}</div>` : ''}
-        </header>
-        <div class="chapter-body">
-          ${bodyWithWidgets}
-        </div>
-      `;
-      enhanceBlockquotes();
-    }
-
-    renderBottomNav(idx);
-    renderTOC();
-
-    chapterContainer.querySelectorAll('[data-goto]').forEach((el) => {
-      el.addEventListener('click', () => goToChapterById(el.dataset.goto, true));
-    });
-
-    if (window.WebBookWidgets && ch.widgets && ch.widgets.length) {
-      window.WebBookWidgets.bindWidgets(chapterContainer, ch.widgets, slug);
-    }
-
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    updateScrollProgress();
-  }
-
-  function renderBottomNav(idx) {
-    const prev = chapters[idx - 1];
-    const next = chapters[idx + 1];
-
-    chapterNav.innerHTML = `
-      ${
-        prev
-          ? `<button class="nav-card prev" data-nav-index="${idx - 1}">
-               <span class="nav-card-dir">이전 챕터</span>
-               <span class="nav-card-title">${esc(prev.badge)}. ${esc(prev.shortTitle)}</span>
-             </button>`
-          : '<div></div>'
-      }
-      ${
-        next
-          ? `<button class="nav-card next" data-nav-index="${idx + 1}">
-               <span class="nav-card-dir">다음 챕터</span>
-               <span class="nav-card-title">${esc(next.badge)}. ${esc(next.shortTitle)}</span>
-             </button>`
-          : `<button class="nav-card next" data-nav-index="0">
-               <span class="nav-card-dir">처음으로</span>
-               <span class="nav-card-title">표지로 돌아가기</span>
-             </button>`
-      }
-    `;
-
-    chapterNav.querySelectorAll('[data-nav-index]').forEach((btn) => {
-      btn.addEventListener('click', () => goToChapter(parseInt(btn.dataset.navIndex, 10), true));
-    });
-  }
-
-  function goToChapter(idx, updateHash) {
-    if (idx < 0 || idx >= chapters.length) return;
-    if (updateHash) history.pushState(null, '', '#' + chapters[idx].id);
-    renderChapter(idx);
-  }
-
-  function goToChapterById(id, updateHash) {
-    const idx = chapters.findIndex((c) => c.id === id);
-    goToChapter(idx >= 0 ? idx : 0, updateHash);
-  }
-
-  function updateScrollProgress() {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 100;
-    progressFill.style.width = pct + '%';
-  }
-
-  function isMobile() { return window.innerWidth <= 960; }
-  function closeMobileDrawer() {
+  function closeDrawer() {
+    sidebar.classList.add('collapsed');
     sidebar.classList.remove('mobile-open');
     drawerOverlay.classList.remove('open');
   }
 
-  menuToggle.addEventListener('click', () => {
-    if (isMobile()) {
-      sidebar.classList.toggle('mobile-open');
-      drawerOverlay.classList.toggle('open');
-    } else {
-      sidebar.classList.toggle('collapsed');
-      reader.classList.toggle('expanded');
-    }
+  function toggleDrawer() {
+    if (sidebar.classList.contains('mobile-open')) closeDrawer();
+    else openDrawer();
+  }
+
+  // Bind all chapter interactions & widgets once across the full stream
+  chapterContainer.querySelectorAll('[data-goto]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const idx = chapters.findIndex((c) => c.id === el.dataset.goto);
+      if (idx >= 0) scrollToChapter(idx);
+    });
   });
 
-  closeSidebar.addEventListener('click', closeMobileDrawer);
-  drawerOverlay.addEventListener('click', closeMobileDrawer);
+  const cb = document.getElementById('coverBookmarkBtn');
+  if (cb) cb.addEventListener('click', () => { toggleSet(STORAGE_KEYS.bookmarks, slug); syncSocialButtons(); });
+  const cl = document.getElementById('coverLikeBtn');
+  if (cl) cl.addEventListener('click', () => { toggleSet(STORAGE_KEYS.likes, slug); syncSocialButtons(); });
+  topBookmarkBtn.addEventListener('click', () => { toggleSet(STORAGE_KEYS.bookmarks, slug); syncSocialButtons(); });
+
+  const backToTopEndBtn = document.getElementById('backToTopEndBtn');
+  if (backToTopEndBtn) backToTopEndBtn.addEventListener('click', () => scrollToChapter(0));
+
+  // Enhance all blockquotes across the entire book with 1-click copy
+  chapterContainer.querySelectorAll('.chapter-body blockquote').forEach((bq) => {
+    const text = bq.textContent.trim();
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quote-copy-btn';
+    btn.innerHTML = `${ICONS.copy} <span>인용 복사</span>`;
+    btn.addEventListener('click', () => {
+      const shareStr = `${text} — ${book.author}, 《${book.title}》`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareStr).catch(() => {});
+      }
+      const sp = btn.querySelector('span');
+      sp.textContent = '복사됨';
+      setTimeout(() => { sp.textContent = '인용 복사'; }, 1800);
+    });
+    bq.appendChild(document.createElement('br'));
+    bq.appendChild(btn);
+  });
+
+  if (window.WebBookWidgets) {
+    window.WebBookWidgets.bindWidgets(chapterContainer, widgetMap, slug);
+  }
+
+  // Continuous Scroll Progress + Active Chapter Detection
+  const sections = [...chapterContainer.querySelectorAll('.book-section')];
+  let scrollSaveTimer = null;
+
+  function onScrollUpdate() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
+
+    progressFill.style.width = pct + '%';
+    if (topbarPct) topbarPct.textContent = pct + '%';
+    if (remotePct) remotePct.textContent = pct + '%';
+
+    // Determine currently active chapter near top third of viewport
+    const anchorY = scrollTop + 140;
+    let activeIdx = 0;
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= anchorY) activeIdx = i;
+      else break;
+    }
+
+    // Mark reached chapters as read (and if at bottom, mark all)
+    if (pct >= 96) {
+      chapters.forEach((c) => markChapterRead(c.id));
+    } else {
+      markChapterRead(chapters[activeIdx].id);
+    }
+
+    if (activeIdx !== currentIndex) {
+      currentIndex = activeIdx;
+      const ch = chapters[currentIndex];
+      topbarChapterTitle.textContent = `${ch.badge} · ${ch.shortTitle}`;
+      renderTOC();
+    }
+
+    clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+      localStorage.setItem(STORAGE_KEYS.scrollPos, String(Math.round(scrollTop)));
+    }, 300);
+  }
+
+  window.addEventListener('scroll', onScrollUpdate, { passive: true });
+
+  // Controls & Remote Events
+  menuToggle.addEventListener('click', toggleDrawer);
+  closeSidebar.addEventListener('click', closeDrawer);
+  drawerOverlay.addEventListener('click', closeDrawer);
+  document.getElementById('remoteTocBtn').addEventListener('click', toggleDrawer);
+  document.getElementById('remotePrevBtn').addEventListener('click', () => scrollToChapter(currentIndex - 1));
+  document.getElementById('remoteNextBtn').addEventListener('click', () => scrollToChapter(currentIndex + 1));
+  document.getElementById('remoteTopBtn').addEventListener('click', () => {
+    stopAutoScroll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  if (remoteThemeBtn) {
+    remoteThemeBtn.addEventListener('click', () => {
+      const next = THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length];
+      applyTheme(next);
+    });
+  }
 
   document.getElementById('brandLink').addEventListener('click', (e) => {
     e.preventDefault();
-    goToChapter(0, true);
+    scrollToChapter(0);
   });
 
   document.querySelectorAll('[data-theme-set]').forEach((btn) => {
@@ -559,40 +673,44 @@
     btn.addEventListener('click', () => applyFontSize(fontSize + 1));
   });
 
-  if (settingsToggle && settingsPopover) {
-    settingsToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = settingsPopover.classList.toggle('open');
-      settingsToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-    document.addEventListener('click', (e) => {
-      if (!settingsPopover.contains(e.target) && e.target !== settingsToggle) {
-        settingsPopover.classList.remove('open');
-        settingsToggle.setAttribute('aria-expanded', 'false');
-      }
-    });
+  function toggleSettingsPopover(e) {
+    e.stopPropagation();
+    const isOpen = settingsPopover.classList.toggle('open');
+    settingsToggle.setAttribute('aria-expanded', String(isOpen));
   }
 
-  window.addEventListener('keydown', (e) => {
-    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-    if (e.key === 'ArrowRight' && currentIndex < chapters.length - 1) {
-      goToChapter(currentIndex + 1, true);
-    } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
-      goToChapter(currentIndex - 1, true);
+  settingsToggle.addEventListener('click', toggleSettingsPopover);
+  const remoteAaBtn = document.getElementById('remoteAaBtn');
+  if (remoteAaBtn) remoteAaBtn.addEventListener('click', toggleSettingsPopover);
+
+  document.addEventListener('click', (e) => {
+    if (!settingsPopover.contains(e.target) && e.target !== settingsToggle && e.target !== remoteAaBtn) {
+      settingsPopover.classList.remove('open');
+      settingsToggle.setAttribute('aria-expanded', 'false');
     }
   });
 
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
-  window.addEventListener('hashchange', () => {
-    const hashId = location.hash.replace('#', '') || 'cover';
-    goToChapterById(hashId, false);
+  window.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'Escape') closeDrawer();
+    else if (e.key === 'ArrowRight' && currentIndex < chapters.length - 1) scrollToChapter(currentIndex + 1);
+    else if (e.key === 'ArrowLeft' && currentIndex > 0) scrollToChapter(currentIndex - 1);
   });
 
-  applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || 'light');
+  // Init
+  applyTheme(currentTheme);
   applyFontSize(fontSize);
   syncSocialButtons();
+  markChapterRead('cover');
   updateCompletionUI();
+  renderTOC();
 
-  const initialHash = location.hash.replace('#', '') || 'cover';
-  goToChapterById(initialHash, false);
+  const initialHash = location.hash.replace('#', '');
+  if (initialHash) {
+    const idx = chapters.findIndex((c) => c.id === initialHash);
+    if (idx > 0) {
+      setTimeout(() => scrollToChapter(idx), 50);
+    }
+  }
+  onScrollUpdate();
 })();

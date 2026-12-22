@@ -1,5 +1,6 @@
 /* ==========================================================================
-   The Singularity Is Nearer — Interactive Web Book Controller
+   The Singularity Is Nearer — Continuous Infinite-Scroll Web Book Controller
+   With Floating Reader Remote Control + Auto-Scroll + Lightbox + 4 Widgets
    ========================================================================== */
 
 (function () {
@@ -32,7 +33,15 @@
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxClose = document.getElementById('lightboxClose');
 
+  // Default to distraction-free centered continuous stream
+  sidebar.classList.add('collapsed');
+  reader.classList.add('expanded');
+  if (chapterNav) chapterNav.style.display = 'none';
+
   // State
+  const THEMES = ['light', 'sepia', 'dark'];
+  const THEME_LABELS = { light: '밝음', sepia: '세피아', dark: '다크' };
+  let currentTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'light';
   let currentIndex = 0;
   const defaultFontSize = window.innerWidth <= 680 ? 16 : 18;
   let fontSize = parseInt(localStorage.getItem(STORAGE_KEYS.fontSize) || String(defaultFontSize), 10);
@@ -44,7 +53,7 @@
     )
   );
 
-  // Data for Interactive Widgets
+  // Interactive Widget Data
   const SIX_EPOCHS = [
     {
       title: '1단계: 물리학과 화학의 시대 (약 138억 년 전)',
@@ -91,29 +100,152 @@
     }
   ];
 
-  // Theme initialization
+  // Render ALL chapters continuously on one page
+  chapterContainer.innerHTML =
+    chapters
+      .map((ch, idx) => {
+        if (ch.isCover) {
+          return `<section class="book-section is-cover" id="${ch.id}" data-chapter-idx="${idx}">${ch.html}</section>`;
+        }
+        return `
+          <section class="book-section" id="${ch.id}" data-chapter-idx="${idx}">
+            <div class="chapter-divider" aria-hidden="true"><span>${ch.badge}</span></div>
+            <header class="chapter-header">
+              <div class="chapter-eyebrow">
+                <span>${ch.badge}</span>
+                <span>·</span>
+                <span>읽는 시간 약 ${ch.readTime}</span>
+              </div>
+              <h2 class="chapter-title">${ch.title}</h2>
+              <p class="chapter-eng">${ch.engTitle}</p>
+              ${ch.tldr ? `<div class="chapter-tldr"><strong>핵심 요약:</strong> ${ch.tldr}</div>` : ''}
+            </header>
+            <div class="chapter-body">${ch.html}</div>
+          </section>
+        `;
+      })
+      .join('') +
+    `
+      <div class="book-end-card">
+        <p class="book-end-kicker">완독을 축하합니다</p>
+        <h3>《마침내 특이점이 시작된다》를 모두 읽었습니다</h3>
+        <p>서재로 돌아가 다른 10대 분야의 지식 웹북도 이어서 읽어보세요.</p>
+        <div class="book-end-actions">
+          <a href="../" class="btn-primary">서재로 돌아가기</a>
+          <button type="button" class="btn-secondary" id="backToTopEndBtn">맨 위로 올라가기</button>
+        </div>
+      </div>
+    `;
+
+  // Inject Floating Reader Remote Control
+  const remoteEl = document.createElement('aside');
+  remoteEl.className = 'reader-remote';
+  remoteEl.setAttribute('aria-label', '웹북 읽기 리모컨');
+  remoteEl.innerHTML = `
+    <button class="remote-btn" id="remoteTocBtn" type="button" title="목차 열기" aria-label="목차 열기">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span class="remote-label">목차</span>
+    </button>
+    <button class="remote-btn" id="remotePrevBtn" type="button" title="이전 챕터" aria-label="이전 챕터">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      <span class="remote-label">이전장</span>
+    </button>
+    <div class="remote-pct-badge" id="remotePct">0%</div>
+    <button class="remote-btn" id="remoteNextBtn" type="button" title="다음 챕터" aria-label="다음 챕터">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      <span class="remote-label">다음장</span>
+    </button>
+    <div class="remote-sep" aria-hidden="true"></div>
+    <button class="remote-btn desktop-remote-only" data-font-action="decrease" type="button" title="글자 작게" aria-label="글자 작게"><span class="remote-txt">가-</span></button>
+    <button class="remote-btn desktop-remote-only" data-font-action="increase" type="button" title="글자 크게" aria-label="글자 크게"><span class="remote-txt">가+</span></button>
+    <button class="remote-btn desktop-remote-only" id="remoteThemeBtn" type="button" title="테마 전환" aria-label="테마 전환">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" fill-opacity="0.25"/></svg>
+      <span class="remote-label" id="remoteThemeLabel">밝음</span>
+    </button>
+    <button class="remote-btn" id="remoteAutoScrollBtn" type="button" title="자동 스크롤" aria-label="자동 스크롤">
+      <span id="remoteAutoIcon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+      <span class="remote-label" id="remoteAutoLabel">자동</span>
+    </button>
+    <button class="remote-btn" id="remoteTopBtn" type="button" title="맨 위로" aria-label="맨 위로">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      <span class="remote-label">위로</span>
+    </button>
+  `;
+  document.body.appendChild(remoteEl);
+
+  const remotePct = document.getElementById('remotePct');
+  const remoteThemeBtn = document.getElementById('remoteThemeBtn');
+  const remoteThemeLabel = document.getElementById('remoteThemeLabel');
+  const remoteAutoScrollBtn = document.getElementById('remoteAutoScrollBtn');
+  const remoteAutoIcon = document.getElementById('remoteAutoIcon');
+  const remoteAutoLabel = document.getElementById('remoteAutoLabel');
+
+  const PLAY_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+  const PAUSE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+
+  let autoScrolling = false;
+  let autoScrollRaf = null;
+  let lastFrame = 0;
+
+  function stopAutoScroll() {
+    autoScrolling = false;
+    if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+    autoScrollRaf = null;
+    remoteAutoScrollBtn.classList.remove('active');
+    remoteAutoIcon.innerHTML = PLAY_SVG;
+    remoteAutoLabel.textContent = '자동';
+  }
+
+  function startAutoScroll() {
+    autoScrolling = true;
+    lastFrame = performance.now();
+    remoteAutoScrollBtn.classList.add('active');
+    remoteAutoIcon.innerHTML = PAUSE_SVG;
+    remoteAutoLabel.textContent = '정지';
+    const tick = (now) => {
+      if (!autoScrolling) return;
+      const dt = Math.min(50, now - lastFrame);
+      lastFrame = now;
+      window.scrollBy(0, (dt / 1000) * 52);
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        stopAutoScroll();
+        return;
+      }
+      autoScrollRaf = requestAnimationFrame(tick);
+    };
+    autoScrollRaf = requestAnimationFrame(tick);
+  }
+
+  remoteAutoScrollBtn.addEventListener('click', () => (autoScrolling ? stopAutoScroll() : startAutoScroll()));
+  ['wheel', 'touchstart'].forEach((evt) => {
+    window.addEventListener(evt, () => { if (autoScrolling) stopAutoScroll(); }, { passive: true });
+  });
+
   function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(STORAGE_KEYS.theme, theme);
+    currentTheme = THEMES.includes(theme) ? theme : 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
     document.querySelectorAll('[data-theme-set]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.themeSet === theme);
+      btn.classList.toggle('active', btn.dataset.themeSet === currentTheme);
     });
+    if (remoteThemeLabel) remoteThemeLabel.textContent = THEME_LABELS[currentTheme];
   }
 
   function applyFontSize(size) {
     fontSize = Math.min(24, Math.max(14, size));
     document.documentElement.style.setProperty('--reader-font-size', fontSize + 'px');
     localStorage.setItem(STORAGE_KEYS.fontSize, String(fontSize));
-    if (fontSizeIndicator) {
-      fontSizeIndicator.textContent = fontSize + 'px';
-    }
+    if (fontSizeIndicator) fontSizeIndicator.textContent = fontSize + 'px';
   }
 
-  function saveReadProgress(chapterId) {
-    readSet.add(chapterId);
-    localStorage.setItem(STORAGE_KEYS.readChapters, JSON.stringify([...readSet]));
-    localStorage.setItem('webbook_total_chapters_singularity', String(chapters.length));
-    updateCompletionUI();
+  function markChapterRead(chapterId) {
+    if (!readSet.has(chapterId)) {
+      readSet.add(chapterId);
+      localStorage.setItem(STORAGE_KEYS.readChapters, JSON.stringify([...readSet]));
+      localStorage.setItem('webbook_total_chapters_singularity', String(chapters.length));
+      updateCompletionUI();
+      renderTOC();
+    }
   }
 
   function updateCompletionUI() {
@@ -142,339 +274,255 @@
 
     tocList.querySelectorAll('.toc-item').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const idx = parseInt(btn.dataset.index, 10);
-        goToChapter(idx, true);
-        closeMobileDrawer();
+        scrollToChapter(parseInt(btn.dataset.index, 10));
+        closeDrawer();
       });
     });
   }
 
-  function renderChapter(idx) {
-    const ch = chapters[idx];
-    if (!ch) return;
-
-    currentIndex = idx;
-    saveReadProgress(ch.id);
-    topbarChapterTitle.textContent = `${ch.badge} · ${ch.shortTitle}`;
-
-    if (ch.isCover) {
-      chapterContainer.innerHTML = ch.html;
-    } else {
-      chapterContainer.innerHTML = `
-        <header class="chapter-header">
-          <div class="chapter-eyebrow">
-            <span>${ch.badge}</span>
-            <span>·</span>
-            <span>읽는 시간 약 ${ch.readTime}</span>
-          </div>
-          <h1 class="chapter-title">${ch.title}</h1>
-          <p class="chapter-eng">${ch.engTitle}</p>
-          ${ch.tldr ? `<div class="chapter-tldr"><strong>📌 3줄 핵심 요약:</strong> ${ch.tldr}</div>` : ''}
-        </header>
-        <div class="chapter-body">
-          ${ch.html}
-        </div>
-      `;
-    }
-
-    renderBottomNav(idx);
-    renderTOC();
-    bindInteractiveElements();
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    updateScrollProgress();
+  function scrollToChapter(idx) {
+    const clamped = Math.max(0, Math.min(chapters.length - 1, idx));
+    const el = document.getElementById(chapters[clamped].id);
+    if (!el) return;
+    stopAutoScroll();
+    const y = el.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    history.replaceState(null, '', '#' + chapters[clamped].id);
   }
 
-  function renderBottomNav(idx) {
-    const prev = chapters[idx - 1];
-    const next = chapters[idx + 1];
-
-    chapterNav.innerHTML = `
-      ${
-        prev
-          ? `<button class="nav-card prev" data-nav-index="${idx - 1}">
-               <span class="nav-card-dir">← 이전 챕터</span>
-               <span class="nav-card-title">${prev.badge}. ${prev.shortTitle}</span>
-             </button>`
-          : '<div></div>'
-      }
-      ${
-        next
-          ? `<button class="nav-card next" data-nav-index="${idx + 1}">
-               <span class="nav-card-dir">다음 챕터 →</span>
-               <span class="nav-card-title">${next.badge}. ${next.shortTitle}</span>
-             </button>`
-          : `<button class="nav-card next" data-nav-index="0">
-               <span class="nav-card-dir">처음으로 ↺</span>
-               <span class="nav-card-title">표지로 돌아가기</span>
-             </button>`
-      }
-    `;
-
-    chapterNav.querySelectorAll('[data-nav-index]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        goToChapter(parseInt(btn.dataset.navIndex, 10), true);
-      });
-    });
+  function openDrawer() {
+    sidebar.classList.remove('collapsed');
+    sidebar.classList.add('mobile-open');
+    drawerOverlay.classList.add('open');
   }
 
-  function goToChapter(idx, updateHash) {
-    if (idx < 0 || idx >= chapters.length) return;
-    if (updateHash) {
-      history.pushState(null, '', '#' + chapters[idx].id);
-    }
-    renderChapter(idx);
-  }
-
-  function goToChapterById(id, updateHash) {
-    const idx = chapters.findIndex((c) => c.id === id);
-    goToChapter(idx >= 0 ? idx : 0, updateHash);
-  }
-
-  // Bind buttons, zoomable images, and interactive widgets inside rendered chapter
-  function bindInteractiveElements() {
-    // Internal chapter jump buttons
-    chapterContainer.querySelectorAll('[data-goto]').forEach((el) => {
-      el.addEventListener('click', () => goToChapterById(el.dataset.goto, true));
-    });
-
-    // Image lightbox zoom
-    chapterContainer.querySelectorAll('[data-zoom-src]').forEach((el) => {
-      el.addEventListener('click', () => {
-        lightboxImg.src = el.dataset.zoomSrc;
-        lightboxImg.alt = el.dataset.zoomCaption || '';
-        lightboxCaption.textContent = el.dataset.zoomCaption || '';
-        lightbox.classList.add('open');
-      });
-    });
-
-    // Widget 1: Exponential 30-step calculator (Chapter 1)
-    const stepSlider = document.getElementById('stepSlider');
-    if (stepSlider) {
-      const stepValue = document.getElementById('stepValue');
-      const linearResult = document.getElementById('linearResult');
-      const linearDesc = document.getElementById('linearDesc');
-      const expResult = document.getElementById('expResult');
-      const expDesc = document.getElementById('expDesc');
-
-      const updateCalc = () => {
-        const n = parseInt(stepSlider.value, 10);
-        const linear = n;
-        const exp = Math.pow(2, n);
-
-        stepValue.textContent = n + '걸음';
-        linearResult.textContent = linear.toLocaleString('ko-KR') + ' m';
-        linearDesc.textContent =
-          n < 15
-            ? '동네 편의점 앞 조금 걸어간 거리예요.'
-            : '대형 버스 두어 대 길이밖에 안 돼요.';
-
-        if (exp < 1000) {
-          expResult.textContent = exp.toLocaleString('ko-KR') + ' m';
-          expDesc.textContent = '아직은 직선 걸음이랑 큰 차이 없어 보이죠?';
-        } else if (exp < 1000000) {
-          expResult.textContent = (exp / 1000).toFixed(1) + ' km';
-          expDesc.textContent =
-            exp < 50000
-              ? '어? 벌써 마라톤 코스에 가까워지고 있어요!'
-              : '서울에서 부산까지 거리를 훌쩍 넘겨버렸어요!';
-        } else {
-          const km = Math.round(exp / 1000);
-          const earthLaps = (km / 40075).toFixed(1);
-          expResult.textContent = km.toLocaleString('ko-KR') + ' km';
-          expDesc.textContent =
-            earthLaps >= 1
-              ? `지구 한 바퀴(4만 km)를 약 ${earthLaps}바퀴나 도는 거리예요! 🤯`
-              : '대륙을 순식간에 가로지르는 엄청난 거리예요!';
-        }
-      };
-
-      stepSlider.addEventListener('input', updateCalc);
-      updateCalc();
-    }
-
-    // Widget 2: Six Epochs Stepper (Chapter 1)
-    const epochWidget = document.getElementById('epochWidget');
-    if (epochWidget) {
-      const panel = document.getElementById('epochPanel');
-      epochWidget.querySelectorAll('.epoch-tab').forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const i = parseInt(tab.dataset.epoch, 10);
-          epochWidget.querySelectorAll('.epoch-tab').forEach((t) => t.classList.remove('active'));
-          tab.classList.add('active');
-          panel.innerHTML = `<h4>${SIX_EPOCHS[i].title}</h4><p>${SIX_EPOCHS[i].desc}</p>`;
-        });
-      });
-    }
-
-    // Widget 3: Four Bridges to Longevity (Chapter 6)
-    const bridgeWidget = document.getElementById('bridgeWidget');
-    if (bridgeWidget) {
-      const panel = document.getElementById('bridgePanel');
-      bridgeWidget.querySelectorAll('.bridge-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const i = parseInt(btn.dataset.bridge, 10);
-          bridgeWidget.querySelectorAll('.bridge-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          panel.innerHTML = `<h4>${FOUR_BRIDGES[i].title}</h4><p>${FOUR_BRIDGES[i].desc}</p>`;
-        });
-      });
-    }
-
-    // Widget 4: Quick Self-Check Quiz (Appendix)
-    const quizList = document.getElementById('quizList');
-    if (quizList) {
-      const scoreBadge = document.getElementById('quizScoreBadge');
-      const QUESTIONS = [
-        {
-          q: 'Q1. 커즈와일이 말하는 "수확 가속의 법칙"의 핵심은 무엇일까요?',
-          options: [
-            '기술은 매년 똑같은 속도(일직선)로 천천히 발전한다.',
-            '더 좋은 기술이 다음 기술을 더 빨리 만들어내어 기하급수적으로 빨라진다.',
-            '반도체 크기가 한계에 도달하면 AI 발전도 곧 멈춘다.'
-          ],
-          answer: 1,
-          explain: '정답! 좋은 도구가 다음 도구를 더 빨리·싸게 만드는 선순환 덕분에 정보 기술은 두 배씩(기하급수적으로) 가속해요.'
-        },
-        {
-          q: 'Q2. 커즈와일이 "뇌가 클라우드와 연결돼도 여전히 나"라고 주장하는 철학적 근거는?',
-          options: [
-            '내 몸의 세포는 평생 한 번도 바뀌지 않기 때문이다.',
-            '"나"는 몸의 재료가 아니라 계속 이어지는 기억과 성격의 "패턴"이기 때문이다.',
-            'AI가 인간의 기억을 전부 지우고 새로 써주기 때문이다.'
-          ],
-          answer: 1,
-          explain: '정답! 물방울이 계속 바뀌어도 같은 강물이듯, 기억과 성격의 정보 패턴이 이어지면 여전히 "나"라는 패턴주의(Patternism)예요.'
-        },
-        {
-          q: 'Q3. "수명 탈출 속도(LEV)"가 뜻하는 상태는?',
-          options: [
-            '우주선을 타고 지구를 탈출해 무중력에서 사는 것',
-            '내가 1년 나이를 먹는 동안 의학 기술이 기대수명을 1년 이상 늘려주는 시점',
-            '영양제만 먹으면 운동을 전혀 안 해도 되는 상태'
-          ],
-          answer: 1,
-          explain: '정답! 의학의 발전 속도가 노화의 속도를 추월해, 1년 살수록 남은 수명이 오히려 늘어나는 분기점을 뜻해요.'
-        },
-        {
-          q: 'Q4. AI·바이오 위험에 대한 커즈와일의 핵심 해법은?',
-          options: [
-            '모든 AI와 생명공학 연구를 전 세계적으로 영구 금지한다.',
-            '위험은 과장됐으니 아무 규제 없이 내버려 둔다.',
-            '기술을 멈추는 대신, 선제적 방어 기술(나노 면역 체계 등)과 국제 협력·AI 정렬을 강화한다.'
-          ],
-          answer: 2,
-          explain: '정답! 착한 연구만 멈추면 오히려 무방비 상태가 되므로, 백신처럼 더 강력한 방어 기술과 안전장치를 먼저 구축해야 한다고 강조해요.'
-        }
-      ];
-
-      let answered = 0;
-      let correctCount = 0;
-
-      quizList.innerHTML = QUESTIONS.map(
-        (item, qi) => `
-          <div class="quiz-card" data-qi="${qi}">
-            <p class="quiz-q">${item.q}</p>
-            <div class="quiz-options">
-              ${item.options
-                .map(
-                  (opt, oi) =>
-                    `<button class="quiz-opt" data-oi="${oi}">${oi + 1}. ${opt}</button>`
-                )
-                .join('')}
-            </div>
-            <p class="quiz-feedback"></p>
-          </div>
-        `
-      ).join('');
-
-      quizList.querySelectorAll('.quiz-card').forEach((card) => {
-        const qi = parseInt(card.dataset.qi, 10);
-        const item = QUESTIONS[qi];
-        const feedback = card.querySelector('.quiz-feedback');
-        const buttons = card.querySelectorAll('.quiz-opt');
-
-        buttons.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (card.dataset.done === '1') return;
-            card.dataset.done = '1';
-            answered++;
-
-            const chosen = parseInt(btn.dataset.oi, 10);
-            buttons.forEach((b) => (b.disabled = true));
-            buttons[item.answer].classList.add('correct');
-
-            if (chosen === item.answer) {
-              correctCount++;
-              feedback.textContent = '✅ ' + item.explain;
-            } else {
-              btn.classList.add('wrong');
-              feedback.textContent = '💡 아쉽지만 오답! ' + item.explain;
-            }
-            feedback.classList.add('show');
-            scoreBadge.textContent = `${answered} / ${QUESTIONS.length} 풀음 (정답 ${correctCount}개)`;
-          });
-        });
-      });
-    }
-  }
-
-  // Reading scroll progress bar
-  function updateScrollProgress() {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 100;
-    progressFill.style.width = pct + '%';
-  }
-
-  // Sidebar toggle (desktop collapse & mobile drawer)
-  function isMobile() {
-    return window.innerWidth <= 960;
-  }
-
-  function closeMobileDrawer() {
+  function closeDrawer() {
+    sidebar.classList.add('collapsed');
     sidebar.classList.remove('mobile-open');
     drawerOverlay.classList.remove('open');
   }
 
-  menuToggle.addEventListener('click', () => {
-    if (isMobile()) {
-      sidebar.classList.toggle('mobile-open');
-      drawerOverlay.classList.toggle('open');
-    } else {
-      sidebar.classList.toggle('collapsed');
-      reader.classList.toggle('expanded');
+  function toggleDrawer() {
+    if (sidebar.classList.contains('mobile-open')) closeDrawer();
+    else openDrawer();
+  }
+
+  // Bind all interactive widgets once across the full stream
+  chapterContainer.querySelectorAll('[data-goto]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const idx = chapters.findIndex((c) => c.id === el.dataset.goto);
+      if (idx >= 0) scrollToChapter(idx);
+    });
+  });
+
+  chapterContainer.querySelectorAll('[data-zoom-src]').forEach((el) => {
+    el.addEventListener('click', () => {
+      lightboxImg.src = el.dataset.zoomSrc;
+      lightboxImg.alt = el.dataset.zoomCaption || '';
+      lightboxCaption.textContent = el.dataset.zoomCaption || '';
+      lightbox.classList.add('open');
+    });
+  });
+
+  const stepSlider = document.getElementById('stepSlider');
+  if (stepSlider) {
+    const stepValue = document.getElementById('stepValue');
+    const linearResult = document.getElementById('linearResult');
+    const linearDesc = document.getElementById('linearDesc');
+    const expResult = document.getElementById('expResult');
+    const expDesc = document.getElementById('expDesc');
+    const updateCalc = () => {
+      const n = parseInt(stepSlider.value, 10);
+      const exp = Math.pow(2, n);
+      stepValue.textContent = n + '걸음';
+      linearResult.textContent = n.toLocaleString('ko-KR') + ' m';
+      linearDesc.textContent = n < 15 ? '동네 편의점 앞 조금 걸어간 거리예요.' : '대형 버스 두어 대 길이밖에 안 돼요.';
+      if (exp < 1000) {
+        expResult.textContent = exp.toLocaleString('ko-KR') + ' m';
+        expDesc.textContent = '아직은 직선 걸음이랑 큰 차이 없어 보이죠?';
+      } else if (exp < 1000000) {
+        expResult.textContent = (exp / 1000).toFixed(1) + ' km';
+        expDesc.textContent = exp < 50000 ? '벌써 마라톤 코스에 가까워지고 있어요!' : '서울에서 부산까지 거리를 훌쩍 넘겨버렸어요!';
+      } else {
+        const km = Math.round(exp / 1000);
+        const earthLaps = (km / 40075).toFixed(1);
+        expResult.textContent = km.toLocaleString('ko-KR') + ' km';
+        expDesc.textContent = earthLaps >= 1 ? `지구 한 바퀴(4만 km)를 약 ${earthLaps}바퀴 도는 거리예요!` : '대륙을 순식간에 가로지르는 거리예요!';
+      }
+    };
+    stepSlider.addEventListener('input', updateCalc);
+    updateCalc();
+  }
+
+  const epochWidget = document.getElementById('epochWidget');
+  if (epochWidget) {
+    const panel = document.getElementById('epochPanel');
+    epochWidget.querySelectorAll('.epoch-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const i = parseInt(tab.dataset.epoch, 10);
+        epochWidget.querySelectorAll('.epoch-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        panel.innerHTML = `<h4>${SIX_EPOCHS[i].title}</h4><p>${SIX_EPOCHS[i].desc}</p>`;
+      });
+    });
+  }
+
+  const bridgeWidget = document.getElementById('bridgeWidget');
+  if (bridgeWidget) {
+    const panel = document.getElementById('bridgePanel');
+    bridgeWidget.querySelectorAll('.bridge-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = parseInt(btn.dataset.bridge, 10);
+        bridgeWidget.querySelectorAll('.bridge-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        panel.innerHTML = `<h4>${FOUR_BRIDGES[i].title}</h4><p>${FOUR_BRIDGES[i].desc}</p>`;
+      });
+    });
+  }
+
+  const quizList = document.getElementById('quizList');
+  if (quizList) {
+    const scoreBadge = document.getElementById('quizScoreBadge');
+    const QUESTIONS = [
+      {
+        q: 'Q1. 커즈와일이 말하는 "수확 가속의 법칙"의 핵심은 무엇일까요?',
+        options: [
+          '기술은 매년 똑같은 속도(일직선)로 천천히 발전한다.',
+          '더 좋은 기술이 다음 기술을 더 빨리 만들어내어 기하급수적으로 빨라진다.',
+          '반도체 크기가 한계에 도달하면 AI 발전도 곧 멈춘다.'
+        ],
+        answer: 1,
+        explain: '정답! 좋은 도구가 다음 도구를 더 빨리·싸게 만드는 선순환 덕분에 정보 기술은 기하급수적으로 가속해요.'
+      },
+      {
+        q: 'Q2. 커즈와일이 "뇌가 클라우드와 연결돼도 여전히 나"라고 주장하는 철학적 근거는?',
+        options: [
+          '내 몸의 세포는 평생 한 번도 바뀌지 않기 때문이다.',
+          '"나"는 몸의 재료가 아니라 계속 이어지는 기억과 성격의 "패턴"이기 때문이다.',
+          'AI가 인간의 기억을 전부 지우고 새로 써주기 때문이다.'
+        ],
+        answer: 1,
+        explain: '정답! 물방울이 계속 바뀌어도 같은 강물이듯, 기억과 성격의 정보 패턴이 이어지면 여전히 "나"라는 패턴주의예요.'
+      },
+      {
+        q: 'Q3. "수명 탈출 속도(LEV)"가 뜻하는 상태는?',
+        options: [
+          '우주선을 타고 지구를 탈출해 무중력에서 사는 것',
+          '내가 1년 나이를 먹는 동안 의학 기술이 기대수명을 1년 이상 늘려주는 시점',
+          '영양제만 먹으면 운동을 전혀 안 해도 되는 상태'
+        ],
+        answer: 1,
+        explain: '정답! 의학의 발전 속도가 노화의 속도를 추월해, 1년 살수록 남은 수명이 오히려 늘어나는 분기점을 뜻해요.'
+      },
+      {
+        q: 'Q4. AI·바이오 위험에 대한 커즈와일의 핵심 해법은?',
+        options: [
+          '모든 AI와 생명공학 연구를 전 세계적으로 영구 금지한다.',
+          '위험은 과장됐으니 아무 규제 없이 내버려 둔다.',
+          '기술을 멈추는 대신, 선제적 방어 기술(나노 면역 체계 등)과 국제 협력·AI 정렬을 강화한다.'
+        ],
+        answer: 2,
+        explain: '정답! 착한 연구만 멈추면 무방비 상태가 되므로, 백신처럼 더 강력한 방어 기술과 안전장치를 먼저 구축해야 합니다.'
+      }
+    ];
+
+    let answered = 0;
+    let correctCount = 0;
+    quizList.innerHTML = QUESTIONS.map(
+      (item, qi) => `
+        <div class="quiz-card" data-qi="${qi}">
+          <p class="quiz-q">${item.q}</p>
+          <div class="quiz-options">
+            ${item.options.map((opt, oi) => `<button class="quiz-opt" data-oi="${oi}">${oi + 1}. ${opt}</button>`).join('')}
+          </div>
+          <p class="quiz-feedback"></p>
+        </div>
+      `
+    ).join('');
+
+    quizList.querySelectorAll('.quiz-card').forEach((card) => {
+      const qi = parseInt(card.dataset.qi, 10);
+      const item = QUESTIONS[qi];
+      const feedback = card.querySelector('.quiz-feedback');
+      const buttons = card.querySelectorAll('.quiz-opt');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (card.dataset.done === '1') return;
+          card.dataset.done = '1';
+          answered++;
+          const chosen = parseInt(btn.dataset.oi, 10);
+          buttons.forEach((b) => (b.disabled = true));
+          buttons[item.answer].classList.add('correct');
+          if (chosen === item.answer) {
+            correctCount++;
+            feedback.textContent = '정답! ' + item.explain;
+          } else {
+            btn.classList.add('wrong');
+            feedback.textContent = '오답 — ' + item.explain;
+          }
+          feedback.classList.add('show');
+          scoreBadge.textContent = `${answered} / ${QUESTIONS.length} 풀음 (정답 ${correctCount}개)`;
+        });
+      });
+    });
+  }
+
+  // Continuous scroll tracking
+  const sections = [...chapterContainer.querySelectorAll('.book-section')];
+  function onScrollUpdate() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
+    progressFill.style.width = pct + '%';
+    if (remotePct) remotePct.textContent = pct + '%';
+
+    const anchorY = scrollTop + 140;
+    let activeIdx = 0;
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= anchorY) activeIdx = i;
+      else break;
     }
-  });
 
-  closeSidebar.addEventListener('click', closeMobileDrawer);
-  drawerOverlay.addEventListener('click', closeMobileDrawer);
+    if (pct >= 96) chapters.forEach((c) => markChapterRead(c.id));
+    else markChapterRead(chapters[activeIdx].id);
 
-  // Brand link -> cover
-  document.getElementById('brandLink').addEventListener('click', (e) => {
-    e.preventDefault();
-    goToChapter(0, true);
-  });
+    if (activeIdx !== currentIndex) {
+      currentIndex = activeIdx;
+      const ch = chapters[currentIndex];
+      topbarChapterTitle.textContent = `${ch.badge} · ${ch.shortTitle}`;
+      renderTOC();
+    }
+  }
 
-  // Theme & font size listeners (desktop + mobile popover)
-  document.querySelectorAll('[data-theme-set]').forEach((btn) => {
-    btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet));
-  });
+  window.addEventListener('scroll', onScrollUpdate, { passive: true });
 
-  document.querySelectorAll('[data-font-action="decrease"]').forEach((btn) => {
-    btn.addEventListener('click', () => applyFontSize(fontSize - 1));
-  });
-  document.querySelectorAll('[data-font-action="increase"]').forEach((btn) => {
-    btn.addEventListener('click', () => applyFontSize(fontSize + 1));
-  });
+  // Controls
+  menuToggle.addEventListener('click', toggleDrawer);
+  closeSidebar.addEventListener('click', closeDrawer);
+  drawerOverlay.addEventListener('click', closeDrawer);
+  document.getElementById('remoteTocBtn').addEventListener('click', toggleDrawer);
+  document.getElementById('remotePrevBtn').addEventListener('click', () => scrollToChapter(currentIndex - 1));
+  document.getElementById('remoteNextBtn').addEventListener('click', () => scrollToChapter(currentIndex + 1));
+  document.getElementById('remoteTopBtn').addEventListener('click', () => { stopAutoScroll(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.getElementById('backToTopEndBtn').addEventListener('click', () => scrollToChapter(0));
 
-  // Mobile Aa settings popover
+  if (remoteThemeBtn) {
+    remoteThemeBtn.addEventListener('click', () => {
+      applyTheme(THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length]);
+    });
+  }
+
+  document.getElementById('brandLink').addEventListener('click', (e) => { e.preventDefault(); scrollToChapter(0); });
+  document.querySelectorAll('[data-theme-set]').forEach((btn) => btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet)));
+  document.querySelectorAll('[data-font-action="decrease"]').forEach((btn) => btn.addEventListener('click', () => applyFontSize(fontSize - 1)));
+  document.querySelectorAll('[data-font-action="increase"]').forEach((btn) => btn.addEventListener('click', () => applyFontSize(fontSize + 1)));
+
   if (settingsToggle && settingsPopover) {
     settingsToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       const isOpen = settingsPopover.classList.toggle('open');
       settingsToggle.setAttribute('aria-expanded', String(isOpen));
     });
-
     document.addEventListener('click', (e) => {
       if (!settingsPopover.contains(e.target) && e.target !== settingsToggle) {
         settingsPopover.classList.remove('open');
@@ -483,37 +531,30 @@
     });
   }
 
-  // Lightbox close
   lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) lightbox.classList.remove('open');
-  });
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
 
-  // Keyboard navigation (Left / Right arrows + Esc)
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.classList.contains('open')) {
-      lightbox.classList.remove('open');
+    if (e.key === 'Escape') {
+      if (lightbox.classList.contains('open')) lightbox.classList.remove('open');
+      else closeDrawer();
       return;
     }
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-    if (e.key === 'ArrowRight' && currentIndex < chapters.length - 1) {
-      goToChapter(currentIndex + 1, true);
-    } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
-      goToChapter(currentIndex - 1, true);
-    }
+    if (e.key === 'ArrowRight' && currentIndex < chapters.length - 1) scrollToChapter(currentIndex + 1);
+    else if (e.key === 'ArrowLeft' && currentIndex > 0) scrollToChapter(currentIndex - 1);
   });
 
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
-  window.addEventListener('hashchange', () => {
-    const hashId = location.hash.replace('#', '') || 'cover';
-    goToChapterById(hashId, false);
-  });
-
-  // Init
-  applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || 'light');
+  applyTheme(currentTheme);
   applyFontSize(fontSize);
+  markChapterRead('cover');
   updateCompletionUI();
+  renderTOC();
 
-  const initialHash = location.hash.replace('#', '') || 'cover';
-  goToChapterById(initialHash, false);
+  const initialHash = location.hash.replace('#', '');
+  if (initialHash) {
+    const idx = chapters.findIndex((c) => c.id === initialHash);
+    if (idx > 0) setTimeout(() => scrollToChapter(idx), 50);
+  }
+  onScrollUpdate();
 })();

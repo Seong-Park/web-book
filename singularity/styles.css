@@ -1541,3 +1541,114 @@ img {
     align-items: flex-start;
   }
 }
+
+
+/* ==========================================================================
+   Continuous Scroll & Floating Reader Remote Control (Unified UX)
+   ========================================================================== */
+.sidebar.mobile-open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+.drawer-overlay.open { display: block; }
+.mobile-only { display: inline-flex; }
+
+.book-section { scroll-margin-top: 76px; }
+
+.chapter-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 72px 0 36px;
+  color: var(--text-faint);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.chapter-divider::before,
+.chapter-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.chapter-divider span {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--accent);
+}
+
+.book-end-card {
+  margin-top: 64px;
+  padding: 32px 26px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.book-end-kicker { margin: 0 0 6px; font-size: 0.8rem; font-weight: 800; color: var(--accent); }
+.book-end-card h3 { margin: 0 0 8px; font-family: var(--font-serif); font-size: 1.35rem; }
+.book-end-card p { margin: 0 0 20px; font-size: 0.92rem; color: var(--text-muted); }
+.book-end-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+
+.reader-remote {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.remote-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 46px;
+  min-height: 44px;
+  padding: 5px 2px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.remote-btn:hover { background: var(--bg-subtle); color: var(--accent); }
+.remote-btn.active { background: var(--accent); color: #ffffff; }
+[data-theme="dark"] .remote-btn.active { color: #0b1615; }
+.remote-label { font-size: 0.64rem; font-weight: 700; line-height: 1; }
+.remote-txt { font-size: 0.8rem; font-weight: 800; }
+.remote-pct-badge { font-size: 0.72rem; font-weight: 800; color: var(--accent); padding: 3px 4px; }
+.remote-sep { width: 28px; height: 1px; background: var(--border); margin: 2px 0; }
+
+@media (max-width: 1060px) {
+  .reader { padding-bottom: 104px; }
+  .reader-remote {
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    flex-direction: row;
+    padding: 6px 10px;
+    border-radius: 999px;
+    gap: 2px;
+    max-width: calc(100vw - 24px);
+  }
+  .desktop-remote-only, .remote-sep { display: none; }
+  .remote-btn { width: 46px; min-height: 42px; }
+  .remote-pct-badge { padding: 0 6px; }
+}

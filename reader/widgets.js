@@ -1,7 +1,6 @@
 /* ==========================================================================
    Web Book Declarative Data Visualization & Interactive Widget Renderer
-   Supports: flow, chart, quadrant, stepper, myth-fact, slider-sim,
-             compare, checklist, dialogue, quiz
+   Supports multi-chapter continuous scroll with globally unique widget keys.
    ========================================================================== */
 
 (function () {
@@ -13,8 +12,25 @@
       .replace(/"/g, '&quot;');
   }
 
-  function renderWidgetHTML(w, idx) {
-    const wid = `wb-widget-${idx}`;
+  function defaultTag(type) {
+    const map = {
+      flow: '개념 도식',
+      chart: '데이터 시각화',
+      quadrant: '2×2 매트릭스',
+      stepper: '단계별 탐험',
+      'myth-fact': '오해 vs 근거',
+      'slider-sim': '인터랙티브 시뮬레이터',
+      compare: '핵심 비교표',
+      checklist: '실전 체크리스트',
+      dialogue: '핵심 문답',
+      quiz: '이해도 퀴즈'
+    };
+    return map[type] || '시각화';
+  }
+
+  function renderWidgetHTML(w, widgetKey) {
+    const key = String(widgetKey);
+    const wid = `wb-widget-${key}`;
     const tag = w.tag || defaultTag(w.type);
     const header = `
       <div class="widget-header">
@@ -116,13 +132,13 @@
         const initIdx = Math.min(Math.max(0, w.defaultIndex || 0), Math.max(0, steps.length - 1));
         const init = steps[initIdx] || { title: '', desc: '' };
         return `
-          <div class="widget-box" data-widget-type="stepper" data-widget-idx="${idx}" id="${wid}">
+          <div class="widget-box" data-widget-type="stepper" data-widget-key="${esc(key)}" id="${wid}">
             ${header}
             <div class="stepper-tabs" role="tablist">
               ${steps
                 .map(
                   (s, i) =>
-                    `<button class="stepper-tab ${i === initIdx ? 'active' : ''}" data-step-i="${i}">${esc(s.tab || `${i + 1}단계`)}</button>`
+                    `<button class="stepper-tab ${i === initIdx ? 'active' : ''}" type="button" data-step-i="${i}">${esc(s.tab || `${i + 1}단계`)}</button>`
                 )
                 .join('')}
             </div>
@@ -163,7 +179,7 @@
         const step = w.step != null ? w.step : 1;
         const val = w.initial != null ? w.initial : Math.round((min + max) / 2);
         return `
-          <div class="widget-box" data-widget-type="slider-sim" data-widget-idx="${idx}" id="${wid}">
+          <div class="widget-box" data-widget-type="slider-sim" data-widget-key="${esc(key)}" id="${wid}">
             ${header}
             <div class="slider-row">
               <input type="range" class="sim-range" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${esc(w.title || '시뮬레이터')}" />
@@ -210,7 +226,7 @@
       case 'checklist': {
         const items = w.items || [];
         return `
-          <div class="widget-box" data-widget-type="checklist" data-widget-idx="${idx}" id="${wid}">
+          <div class="widget-box" data-widget-type="checklist" data-widget-key="${esc(key)}" id="${wid}">
             ${header}
             <div class="checklist-list">
               ${items
@@ -257,9 +273,9 @@
       case 'quiz': {
         const qs = w.questions || [];
         return `
-          <div class="widget-box" data-widget-type="quiz" data-widget-idx="${idx}" id="${wid}">
+          <div class="widget-box" data-widget-type="quiz" data-widget-key="${esc(key)}" id="${wid}">
             <div class="widget-header">
-              <h3 class="widget-title">${esc(w.title || '🧠 1분 핵심 이해도 퀴즈')}</h3>
+              <h3 class="widget-title">${esc(w.title || '완독 점검 퀴즈')}</h3>
               <span class="widget-tag quiz-score-badge">0 / ${qs.length} 풀음</span>
             </div>
             ${w.desc ? `<p class="widget-desc">${esc(w.desc)}</p>` : ''}
@@ -289,69 +305,40 @@
     }
   }
 
-  function defaultTag(type) {
-    const map = {
-      flow: '개념 도식',
-      chart: '데이터 시각화',
-      quadrant: '2×2 매트릭스',
-      stepper: '단계별 탐험',
-      'myth-fact': '오해 vs 근거',
-      'slider-sim': '인터랙티브 시뮬레이터',
-      compare: '핵심 비교표',
-      checklist: '실전 체크리스트',
-      dialogue: '핵심 문답',
-      quiz: '이해도 퀴즈'
-    };
-    return map[type] || '시각화';
-  }
-
   function evalPresetFormula(preset, x, params) {
     const p = params || {};
     switch (preset) {
       case 'compound': {
         const base = p.base || 100;
         const rate = p.rate || 0.08;
-        const lin = base * (1 + rate * x);
-        const comp = base * Math.pow(1 + rate, x);
         return {
-          left: Math.round(lin).toLocaleString('ko-KR') + (p.unit || ''),
-          right: Math.round(comp).toLocaleString('ko-KR') + (p.unit || '')
+          left: Math.round(base * (1 + rate * x)).toLocaleString('ko-KR') + (p.unit || ''),
+          right: Math.round(base * Math.pow(1 + rate, x)).toLocaleString('ko-KR') + (p.unit || '')
         };
       }
       case 'exponential': {
-        const lin = x * (p.stepSize || 1);
-        const exp = Math.pow(p.factor || 2, x);
         return {
-          left: Math.round(lin).toLocaleString('ko-KR') + (p.unit || ''),
-          right: Math.round(exp).toLocaleString('ko-KR') + (p.unit || '')
+          left: Math.round(x * (p.stepSize || 1)).toLocaleString('ko-KR') + (p.unit || ''),
+          right: Math.round(Math.pow(p.factor || 2, x)).toLocaleString('ko-KR') + (p.unit || '')
         };
       }
-      case 'habit1pct': {
-        const down = Math.pow(0.99, x);
-        const up = Math.pow(1.01, x);
-        return {
-          left: down.toFixed(2) + '배',
-          right: up.toFixed(2) + '배'
-        };
-      }
+      case 'habit1pct':
+        return { left: Math.pow(0.99, x).toFixed(2) + '배', right: Math.pow(1.01, x).toFixed(2) + '배' };
       case 'ratio':
-      default: {
-        const a = (p.a || 1) * x;
-        const b = (p.b || 2) * x;
+      default:
         return {
-          left: Number(a.toFixed(1)).toLocaleString('ko-KR') + (p.unit || ''),
-          right: Number(b.toFixed(1)).toLocaleString('ko-KR') + (p.unit || '')
+          left: Number(((p.a || 1) * x).toFixed(1)).toLocaleString('ko-KR') + (p.unit || ''),
+          right: Number(((p.b || 2) * x).toFixed(1)).toLocaleString('ko-KR') + (p.unit || '')
         };
-      }
     }
   }
 
-  function bindWidgets(container, widgets, slug) {
-    if (!widgets || !widgets.length) return;
+  function bindWidgets(container, widgetMap, slug) {
+    if (!widgetMap) return;
 
     // Stepper
     container.querySelectorAll('[data-widget-type="stepper"]').forEach((box) => {
-      const w = widgets[Number(box.dataset.widgetIdx)];
+      const w = widgetMap[box.dataset.widgetKey];
       if (!w || !w.steps) return;
       const panel = box.querySelector('.stepper-panel');
       box.querySelectorAll('.stepper-tab').forEach((tab) => {
@@ -377,7 +364,7 @@
 
     // Slider Simulator
     container.querySelectorAll('[data-widget-type="slider-sim"]').forEach((box) => {
-      const w = widgets[Number(box.dataset.widgetIdx)];
+      const w = widgetMap[box.dataset.widgetKey];
       if (!w) return;
       const input = box.querySelector('.sim-range');
       const curEl = box.querySelector('.sim-current');
@@ -405,18 +392,17 @@
           rDesc.textContent = w.rightDesc || '';
         }
       };
-
       input.addEventListener('input', update);
       update();
     });
 
-    // Checklist (persisted per book & widget)
+    // Checklist
     container.querySelectorAll('[data-widget-type="checklist"]').forEach((box) => {
-      const idx = box.dataset.widgetIdx;
-      const w = widgets[Number(idx)];
+      const keyName = box.dataset.widgetKey;
+      const w = widgetMap[keyName];
       if (!w || !w.items) return;
-      const key = `webbook_check_${slug || 'book'}_${w.id || idx}`;
-      const saved = new Set(JSON.parse(localStorage.getItem(key) || '[]'));
+      const storageKey = `webbook_check_${slug || 'book'}_${w.id || keyName}`;
+      const saved = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]'));
       const summary = box.querySelector('.checklist-summary');
       const inputs = box.querySelectorAll('input[type="checkbox"]');
 
@@ -440,17 +426,16 @@
           if (cb.checked) saved.add(ci);
           else saved.delete(ci);
           cb.closest('.checklist-item').classList.toggle('checked', cb.checked);
-          localStorage.setItem(key, JSON.stringify([...saved]));
+          localStorage.setItem(storageKey, JSON.stringify([...saved]));
           refresh();
         });
       });
-
       refresh();
     });
 
     // Quiz
     container.querySelectorAll('[data-widget-type="quiz"]').forEach((box) => {
-      const w = widgets[Number(box.dataset.widgetIdx)];
+      const w = widgetMap[box.dataset.widgetKey];
       if (!w || !w.questions) return;
       const badge = box.querySelector('.quiz-score-badge');
       let answered = 0;
@@ -472,10 +457,10 @@
             if (buttons[item.answer]) buttons[item.answer].classList.add('correct');
             if (chosen === item.answer) {
               correct++;
-              feedback.textContent = '✅ ' + item.explain;
+              feedback.textContent = '정답! ' + item.explain;
             } else {
               btn.classList.add('wrong');
-              feedback.textContent = '💡 아쉽지만 오답! ' + item.explain;
+              feedback.textContent = '오답 — ' + item.explain;
             }
             feedback.classList.add('show');
             badge.textContent = `${answered} / ${w.questions.length} 풀음 (정답 ${correct}개)`;
