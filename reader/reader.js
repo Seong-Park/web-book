@@ -389,7 +389,13 @@
         ${ICONS.up}
         <span class="remote-label">이전장</span>
       </button>
-      <div class="remote-pct-badge" id="remotePct" title="현재 읽기 진행률">0%</div>
+      <div class="remote-ring-wrap" title="현재 읽기 진행률">
+        <svg class="remote-ring-svg" viewBox="0 0 40 40" aria-hidden="true">
+          <circle class="remote-ring-track" cx="20" cy="20" r="16"/>
+          <circle class="remote-ring-fill" id="remoteRingFill" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53"/>
+        </svg>
+        <span class="remote-ring-text" id="remotePct">0%</span>
+      </div>
       <button class="remote-btn" id="remoteNextBtn" type="button" title="다음 챕터로 이동" aria-label="다음 챕터">
         ${ICONS.down}
         <span class="remote-label">다음장</span>
@@ -609,16 +615,48 @@
     });
   });
 
+  const remoteRingFill = document.getElementById('remoteRingFill');
+  const RING_CIRC = 100.53;
+  const motion = window.WebBookMotion;
+  let celebratedEnd = false;
+
+  function handleBookmarkToggle(btn) {
+    const nowSaved = toggleSet(STORAGE_KEYS.bookmarks, slug);
+    syncSocialButtons();
+    if (!motion) return;
+    if (nowSaved) {
+      motion.burstAt(btn, ['#1e40af', '#60a5fa', '#f59e0b']);
+      motion.showToast(`《${book.title}》을 내 서재에 담았습니다.`);
+    } else {
+      motion.showToast(`《${book.title}》을 내 서재에서 뺐습니다.`, {
+        actionLabel: '실행취소',
+        onAction: () => {
+          toggleSet(STORAGE_KEYS.bookmarks, slug);
+          syncSocialButtons();
+        }
+      });
+    }
+  }
+
   const cb = document.getElementById('coverBookmarkBtn');
-  if (cb) cb.addEventListener('click', () => { toggleSet(STORAGE_KEYS.bookmarks, slug); syncSocialButtons(); });
+  if (cb) cb.addEventListener('click', () => handleBookmarkToggle(cb));
   const cl = document.getElementById('coverLikeBtn');
-  if (cl) cl.addEventListener('click', () => { toggleSet(STORAGE_KEYS.likes, slug); syncSocialButtons(); });
-  topBookmarkBtn.addEventListener('click', () => { toggleSet(STORAGE_KEYS.bookmarks, slug); syncSocialButtons(); });
+  if (cl) {
+    cl.addEventListener('click', () => {
+      const nowLiked = toggleSet(STORAGE_KEYS.likes, slug);
+      syncSocialButtons();
+      if (nowLiked && motion) {
+        motion.burstAt(cl);
+        motion.showToast('이 책을 추천했습니다.');
+      }
+    });
+  }
+  topBookmarkBtn.addEventListener('click', () => handleBookmarkToggle(topBookmarkBtn));
 
   const backToTopEndBtn = document.getElementById('backToTopEndBtn');
   if (backToTopEndBtn) backToTopEndBtn.addEventListener('click', () => scrollToChapter(0));
 
-  // Enhance all blockquotes across the entire book with 1-click copy
+  // Enhance all blockquotes across the entire book with 1-click copy + toast
   chapterContainer.querySelectorAll('.chapter-body blockquote').forEach((bq) => {
     const text = bq.textContent.trim();
     const btn = document.createElement('button');
@@ -632,6 +670,7 @@
       }
       const sp = btn.querySelector('span');
       sp.textContent = '복사됨';
+      if (motion) motion.showToast('인용 문장이 클립보드에 복사되었습니다.');
       setTimeout(() => { sp.textContent = '인용 복사'; }, 1800);
     });
     bq.appendChild(document.createElement('br'));
@@ -647,6 +686,7 @@
       const sp = btn.querySelector('span');
       if (sp) {
         sp.textContent = '복사됨';
+        if (motion) motion.showToast('핵심 발췌문이 클립보드에 복사되었습니다.');
         setTimeout(() => { sp.textContent = '발췌 복사'; }, 1800);
       }
     });
@@ -656,7 +696,7 @@
     window.WebBookWidgets.bindWidgets(chapterContainer, widgetMap, slug);
   }
 
-  // Continuous Scroll Progress + Active Chapter Detection
+  // Continuous Scroll Progress + Active Chapter Detection + Circular Ring
   const sections = [...chapterContainer.querySelectorAll('.book-section')];
   let scrollSaveTimer = null;
 
@@ -668,6 +708,9 @@
     progressFill.style.width = pct + '%';
     if (topbarPct) topbarPct.textContent = pct + '%';
     if (remotePct) remotePct.textContent = pct + '%';
+    if (remoteRingFill) {
+      remoteRingFill.style.strokeDashoffset = (RING_CIRC * (1 - pct / 100)).toFixed(2);
+    }
 
     // Determine currently active chapter near top third of viewport
     const anchorY = scrollTop + 140;
@@ -677,9 +720,15 @@
       else break;
     }
 
-    // Mark reached chapters as read (and if at bottom, mark all)
-    if (pct >= 96) {
+    // Mark reached chapters as read (and if at bottom, mark all + celebrate once)
+    if (pct >= 98) {
+      const wasIncomplete = readSet.size < chapters.length;
       chapters.forEach((c) => markChapterRead(c.id));
+      if (wasIncomplete && !celebratedEnd && motion) {
+        celebratedEnd = true;
+        motion.confettiBurst(34);
+        motion.showToast(`《${book.title}》 완독을 축하합니다!`);
+      }
     } else {
       markChapterRead(chapters[activeIdx].id);
     }
@@ -715,6 +764,7 @@
     remoteThemeBtn.addEventListener('click', () => {
       const next = THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length];
       applyTheme(next);
+      if (motion) motion.showToast(`화면 테마: ${THEME_LABELS[next]} 모드`);
     });
   }
 
@@ -764,6 +814,12 @@
   markChapterRead('cover');
   updateCompletionUI();
   renderTOC();
+
+  if (motion) {
+    motion.initReaderScrollMotion(chapterContainer);
+    motion.initTiltCards(chapterContainer);
+    motion.initHideOnScroll(document.getElementById('topbar'));
+  }
 
   const initialHash = location.hash.replace('#', '');
   if (initialHash) {

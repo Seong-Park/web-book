@@ -74,7 +74,7 @@ function findRasterImages(dir) {
 }
 
 // 1. Validate shared reader scripts syntax
-for (const rel of ['reader/visuals.js', 'reader/widgets.js', 'reader/reader.js']) {
+for (const rel of ['reader/visuals.js', 'reader/widgets.js', 'reader/motion.js', 'reader/reader.js']) {
   const full = path.join(ROOT, rel);
   if (!fs.existsSync(full)) {
     fail(`Missing required shared engine file: ${rel}`);
@@ -154,7 +154,7 @@ if (!fs.existsSync(booksPath)) {
 
       // Verify index.html loads shared reader engine
       const htmlContent = fs.readFileSync(htmlPath, 'utf8');
-      for (const needle of ['../reader/reader.css', '../reader/visuals.js', '../reader/widgets.js', '../reader/reader.js', 'content.js']) {
+      for (const needle of ['../reader/reader.css', '../reader/visuals.js', '../reader/widgets.js', '../reader/motion.js', '../reader/reader.js', 'content.js']) {
         if (!htmlContent.includes(needle)) {
           fail(`${prefix} ${book.slug}/index.html missing reference to "${needle}"`);
         }

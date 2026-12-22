@@ -137,6 +137,7 @@
     </button>
   </nav>
 
+  <script src="reader/motion.js"></script>
   <script src="reader/visuals.js"></script>
   <script src="books.js"></script>
   <script>
@@ -305,6 +306,25 @@
         });
       }
 
+      function handleLibraryBookmark(slug, triggerEl) {
+        const b = books.find((x) => x.slug === slug);
+        const nowSaved = toggleSet('webbook_bookmarks', slug);
+        renderAll();
+        if (!window.WebBookMotion || !b) return;
+        if (nowSaved) {
+          window.WebBookMotion.burstAt(triggerEl, ['#1e40af', '#60a5fa', '#f59e0b']);
+          window.WebBookMotion.showToast(`《${b.title}》을 내 서재에 담았습니다.`);
+        } else {
+          window.WebBookMotion.showToast(`《${b.title}》을 내 서재에서 뺐습니다.`, {
+            actionLabel: '실행취소',
+            onAction: () => {
+              toggleSet('webbook_bookmarks', slug);
+              renderAll();
+            }
+          });
+        }
+      }
+
       function renderSpotlight(q) {
         if (activeTab !== 'home' || activeCategory !== 'all' || q || !books.length) {
           spotlightSlot.innerHTML = '';
@@ -313,11 +333,11 @@
         const featured = [...books].sort((a, b) => parseInt(b.number, 10) - parseInt(a.number, 10))[0];
         const saved = getSet('webbook_bookmarks').has(featured.slug);
         spotlightSlot.innerHTML = `
-          <div class="spotlight-card">
+          <div class="spotlight-card wb-cascade-item" style="--stagger-i:0">
             <a class="spotlight-cover" href="${esc(featured.path)}">${renderBookCover(featured)}</a>
             <div>
               <span class="spotlight-kicker">오늘의 추천 신간 · ${esc(featured.category)}</span>
-              <h2 class="spotlight-title"><a href="${esc(featured.path)}">${esc(featured.title)}</a></h2>
+              <h2 class="spotlight-title"><a class="wb-underline" href="${esc(featured.path)}">${esc(featured.title)}</a></h2>
               <p class="spotlight-author">${esc(featured.author)} · ${esc(featured.readTime)}</p>
               <p class="spotlight-quote">${esc(featured.featuredQuote || featured.summary)}</p>
               <div class="spotlight-actions">
@@ -327,10 +347,9 @@
             </div>
           </div>
         `;
-        document.getElementById('spotlightSaveBtn').addEventListener('click', () => {
-          toggleSet('webbook_bookmarks', featured.slug);
-          renderAll();
-        });
+        const spBtn = document.getElementById('spotlightSaveBtn');
+        spBtn.addEventListener('click', () => handleLibraryBookmark(featured.slug, spBtn));
+        if (window.WebBookMotion) window.WebBookMotion.initTiltCards(spotlightSlot);
       }
 
       function renderShelfView(slice) {
@@ -338,12 +357,12 @@
         contentSlot.innerHTML = `
           <div class="shelf-grid">
             ${slice
-              .map((b) => {
+              .map((b, i) => {
                 const pct = getProgressPct(b.slug);
                 const saved = savedSet.has(b.slug);
                 const shortAuthor = (b.author || '').replace(/\s*\([^)]*\)/g, '');
                 return `
-                  <article class="shelf-item">
+                  <article class="shelf-item wb-cascade-item" style="--stagger-i:${i}">
                     <div class="shelf-cover-wrap">
                       <a class="shelf-cover-link" href="${esc(b.path)}">
                         ${renderBookCover(b)}
@@ -354,7 +373,7 @@
                       </button>
                     </div>
                     <div class="shelf-cat-label">${esc(b.category)}</div>
-                    <h2 class="shelf-title"><a href="${esc(b.path)}">${esc(b.title)}</a></h2>
+                    <h2 class="shelf-title"><a class="wb-underline" href="${esc(b.path)}">${esc(b.title)}</a></h2>
                     <p class="shelf-author">${esc(shortAuthor)}</p>
                     <div class="shelf-meta-foot">
                       <span>${b.sourceTier === 'original' ? '원문 기반' : '오픈소스 검증'}</span>
@@ -370,10 +389,10 @@
         contentSlot.querySelectorAll('[data-save-slug]').forEach((btn) => {
           btn.addEventListener('click', (e) => {
             e.preventDefault();
-            toggleSet('webbook_bookmarks', btn.dataset.saveSlug);
-            renderAll();
+            handleLibraryBookmark(btn.dataset.saveSlug, btn);
           });
         });
+        if (window.WebBookMotion) window.WebBookMotion.initTiltCards(contentSlot);
       }
 
       function renderFeedView(slice) {
@@ -383,19 +402,19 @@
         contentSlot.innerHTML = `
           <div class="feed-list">
             ${slice
-              .map((b) => {
+              .map((b, i) => {
                 const saved = savedSet.has(b.slug);
                 const liked = likeSet.has(b.slug);
                 const quote = b.featuredQuote || b.summary;
                 return `
-                  <article class="feed-card">
+                  <article class="feed-card wb-cascade-item" style="--stagger-i:${i}">
                     <div>
                       <div class="feed-header">
                         <span class="feed-cat-pill">${esc(b.category)}</span>
                         <span class="feed-author">${esc(b.author)}</span>
                         <span class="feed-date">${esc(b.addedDate || '')}</span>
                       </div>
-                      <a class="feed-title-link" href="${esc(b.path)}">${esc(b.title)}</a>
+                      <a class="feed-title-link wb-underline" href="${esc(b.path)}">${esc(b.title)}</a>
                       <blockquote class="feed-quote">“${esc(quote)}”</blockquote>
                       <p class="feed-summary">${esc(b.summary)}</p>
                       <div class="feed-tags">
@@ -405,7 +424,7 @@
                         <button class="social-btn ${liked ? 'liked' : ''}" data-like-slug="${esc(b.slug)}" type="button">${ICONS.heart} <span>${liked ? '추천함' : '추천'}</span></button>
                         <button class="social-btn ${saved ? 'saved' : ''}" data-save-slug="${esc(b.slug)}" type="button">${ICONS.bookmark} <span>${saved ? '담김' : '담기'}</span></button>
                         <button class="social-btn" data-copy-slug="${esc(b.slug)}" type="button">${ICONS.share} <span>인용 복사</span></button>
-                        <a class="feed-read-link" href="${esc(b.path)}">전문 요약 읽기</a>
+                        <a class="feed-read-link wb-underline" href="${esc(b.path)}">전문 요약 읽기</a>
                       </div>
                     </div>
                     <a class="feed-thumb" href="${esc(b.path)}">${renderBookCover(b)}</a>
@@ -417,10 +436,17 @@
         `;
 
         contentSlot.querySelectorAll('[data-like-slug]').forEach((btn) => {
-          btn.addEventListener('click', () => { toggleSet('webbook_likes', btn.dataset.likeSlug); renderAll(); });
+          btn.addEventListener('click', () => {
+            const nowLiked = toggleSet('webbook_likes', btn.dataset.likeSlug);
+            if (nowLiked && window.WebBookMotion) {
+              window.WebBookMotion.burstAt(btn);
+              window.WebBookMotion.showToast('추천 목록에 반영되었습니다.');
+            }
+            renderAll();
+          });
         });
         contentSlot.querySelectorAll('[data-save-slug]').forEach((btn) => {
-          btn.addEventListener('click', () => { toggleSet('webbook_bookmarks', btn.dataset.saveSlug); renderAll(); });
+          btn.addEventListener('click', () => handleLibraryBookmark(btn.dataset.saveSlug, btn));
         });
         contentSlot.querySelectorAll('[data-copy-slug]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -428,6 +454,7 @@
             if (!b) return;
             const txt = `“${b.featuredQuote || b.summary}” — ${b.author}, 《${b.title}》`;
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+            if (window.WebBookMotion) window.WebBookMotion.showToast('인용 문장이 클립보드에 복사되었습니다.');
             const sp = btn.querySelector('span');
             sp.textContent = '복사됨';
             setTimeout(() => { sp.textContent = '인용 복사'; }, 1600);

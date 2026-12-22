@@ -150,7 +150,13 @@
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
       <span class="remote-label">이전장</span>
     </button>
-    <div class="remote-pct-badge" id="remotePct">0%</div>
+    <div class="remote-ring-wrap" title="현재 읽기 진행률">
+      <svg class="remote-ring-svg" viewBox="0 0 40 40" aria-hidden="true">
+        <circle class="remote-ring-track" cx="20" cy="20" r="16"/>
+        <circle class="remote-ring-fill" id="remoteRingFill" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53"/>
+      </svg>
+      <span class="remote-ring-text" id="remotePct">0%</span>
+    </div>
     <button class="remote-btn" id="remoteNextBtn" type="button" title="다음 챕터" aria-label="다음 챕터">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       <span class="remote-label">다음장</span>
@@ -174,6 +180,7 @@
   document.body.appendChild(remoteEl);
 
   const remotePct = document.getElementById('remotePct');
+  const remoteRingFill = document.getElementById('remoteRingFill');
   const remoteThemeBtn = document.getElementById('remoteThemeBtn');
   const remoteThemeLabel = document.getElementById('remoteThemeLabel');
   const remoteAutoScrollBtn = document.getElementById('remoteAutoScrollBtn');
@@ -456,12 +463,18 @@
           if (chosen === item.answer) {
             correctCount++;
             feedback.textContent = '정답! ' + item.explain;
+            if (window.WebBookMotion) window.WebBookMotion.burstAt(btn, ['#10b981', '#34d399', '#1e40af', '#f59e0b']);
           } else {
             btn.classList.add('wrong');
             feedback.textContent = '오답 — ' + item.explain;
+            if (window.WebBookMotion) window.WebBookMotion.shake(btn);
           }
           feedback.classList.add('show');
           scoreBadge.textContent = `${answered} / ${QUESTIONS.length} 풀음 (정답 ${correctCount}개)`;
+          if (answered === QUESTIONS.length && correctCount === QUESTIONS.length && window.WebBookMotion) {
+            window.WebBookMotion.confettiBurst(42);
+            window.WebBookMotion.showToast('완독 퀴즈 만점을 축하합니다!');
+          }
         });
       });
     });
@@ -469,12 +482,16 @@
 
   // Continuous scroll tracking
   const sections = [...chapterContainer.querySelectorAll('.book-section')];
+  let celebratedCompletion = false;
   function onScrollUpdate() {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
     progressFill.style.width = pct + '%';
     if (remotePct) remotePct.textContent = pct + '%';
+    if (remoteRingFill) {
+      remoteRingFill.style.strokeDashoffset = String((100.53 * (1 - pct / 100)).toFixed(2));
+    }
 
     const anchorY = scrollTop + 140;
     let activeIdx = 0;
@@ -485,6 +502,14 @@
 
     if (pct >= 96) chapters.forEach((c) => markChapterRead(c.id));
     else markChapterRead(chapters[activeIdx].id);
+
+    if (pct >= 98 && !celebratedCompletion) {
+      celebratedCompletion = true;
+      if (window.WebBookMotion) {
+        window.WebBookMotion.confettiBurst(36);
+        window.WebBookMotion.showToast('완독을 축하합니다! 서재에서 다음 책도 읽어보세요.');
+      }
+    }
 
     if (activeIdx !== currentIndex) {
       currentIndex = activeIdx;
@@ -550,6 +575,12 @@
   markChapterRead('cover');
   updateCompletionUI();
   renderTOC();
+
+  if (window.WebBookMotion) {
+    window.WebBookMotion.initReaderScrollMotion(chapterContainer);
+    window.WebBookMotion.initHideOnScroll(document.getElementById('topbar'));
+    window.WebBookMotion.initTiltCards(chapterContainer);
+  }
 
   const initialHash = location.hash.replace('#', '');
   if (initialHash) {

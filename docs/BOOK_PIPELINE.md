@@ -85,6 +85,7 @@
 </head>
 <body>
   <script src="content.js"></script>
+  <script src="../reader/motion.js"></script>
   <script src="../reader/visuals.js"></script>
   <script src="../reader/widgets.js"></script>
   <script src="../reader/reader.js"></script>

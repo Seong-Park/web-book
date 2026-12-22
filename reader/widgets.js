@@ -425,7 +425,13 @@
         cb.addEventListener('change', () => {
           if (cb.checked) saved.add(ci);
           else saved.delete(ci);
-          cb.closest('.checklist-item').classList.toggle('checked', cb.checked);
+          const row = cb.closest('.checklist-item');
+          row.classList.toggle('checked', cb.checked);
+          if (cb.checked) {
+            row.classList.remove('wb-check-pop');
+            void row.offsetWidth;
+            row.classList.add('wb-check-pop');
+          }
           localStorage.setItem(storageKey, JSON.stringify([...saved]));
           refresh();
         });
@@ -458,12 +464,19 @@
             if (chosen === item.answer) {
               correct++;
               feedback.textContent = '정답! ' + item.explain;
+              if (window.WebBookMotion) window.WebBookMotion.burstAt(btn, ['#1e40af', '#38bdf8', '#10b981']);
             } else {
               btn.classList.add('wrong');
               feedback.textContent = '오답 — ' + item.explain;
+              if (window.WebBookMotion) window.WebBookMotion.shake(btn);
             }
             feedback.classList.add('show');
             badge.textContent = `${answered} / ${w.questions.length} 풀음 (정답 ${correct}개)`;
+
+            if (answered === w.questions.length && correct === w.questions.length && window.WebBookMotion) {
+              window.WebBookMotion.confettiBurst(42);
+              window.WebBookMotion.showToast('완독 퀴즈 만점을 달성했습니다!');
+            }
           });
         });
       });
