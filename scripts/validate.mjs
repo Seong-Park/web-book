@@ -185,6 +185,7 @@ if (!fs.existsSync(booksPath)) {
         fail(`${prefix} BOOK_DATA.chapters needs at least 6 chapters (e.g. prologue + 4~6 chapters + playbook)`);
       } else {
         let totalWidgets = 0;
+        let totalHighlights = 0;
         const widgetTypes = new Set();
         const chIds = new Set();
 
@@ -194,6 +195,9 @@ if (!fs.existsSync(booksPath)) {
           }
           if (chIds.has(ch.id)) fail(`${prefix} Duplicate chapter id "${ch.id}"`);
           chIds.add(ch.id);
+
+          const hlMatches = [...(ch.html || '').matchAll(/<mark[\s>]/g)];
+          totalHighlights += hlMatches.length;
 
           const widgets = ch.widgets || [];
           totalWidgets += widgets.length;
@@ -219,6 +223,9 @@ if (!fs.existsSync(booksPath)) {
         }
         if (widgetTypes.size < 2) {
           fail(`${prefix} Expected at least 2 distinct visualization types, got ${widgetTypes.size}`);
+        }
+        if (totalHighlights < 4) {
+          fail(`${prefix} Expected at least 4 <mark class="hl"> key highlights across chapters, got ${totalHighlights}`);
         }
       }
 

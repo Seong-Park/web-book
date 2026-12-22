@@ -659,6 +659,44 @@ img { max-width: 100%; display: block; }
   border: 1px solid var(--border);
 }
 
+/* Editorial Reading Highlighter Pen (Light / Sepia / Dark accessible) */
+.chapter-body mark,
+.chapter-body mark.hl {
+  background: linear-gradient(180deg, transparent 42%, rgba(250, 204, 21, 0.44) 42%, rgba(250, 204, 21, 0.44) 94%, transparent 94%);
+  color: inherit;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-weight: 600;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.chapter-body mark.hl-key {
+  background: linear-gradient(180deg, transparent 42%, rgba(59, 130, 246, 0.22) 42%, rgba(59, 130, 246, 0.22) 94%, transparent 94%);
+  color: inherit;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-weight: 600;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+[data-theme="sepia"] .chapter-body mark,
+[data-theme="sepia"] .chapter-body mark.hl {
+  background: linear-gradient(180deg, transparent 42%, rgba(217, 119, 6, 0.26) 42%, rgba(217, 119, 6, 0.26) 94%, transparent 94%);
+}
+
+[data-theme="dark"] .chapter-body mark,
+[data-theme="dark"] .chapter-body mark.hl {
+  background: rgba(250, 204, 21, 0.2);
+  color: #fef3c7;
+}
+
+[data-theme="dark"] .chapter-body mark.hl-key {
+  background: rgba(96, 165, 250, 0.22);
+  color: #dbeafe;
+}
+
 /* SNS-style Quotable Blockquote with One-Click Copy */
 .chapter-body blockquote {
   position: relative;
