@@ -174,6 +174,30 @@
             <rect x="200" y="364" width="56" height="56" fill="${warm}" fill-opacity="0.48"/>
             <rect x="256" y="252" width="56" height="56" fill="${accent}" fill-opacity="0.24"/>
           </g>`;
+      case 'pillar':
+        return `
+          <g fill="none">
+            <rect x="105" y="246" width="190" height="14" rx="2" fill="${accent}" fill-opacity="0.30" stroke="${accent}" stroke-width="1.4"/>
+            <rect x="120" y="260" width="160" height="8" rx="1.5" fill="${warm}" fill-opacity="0.35" stroke="${warm}" stroke-width="1.2"/>
+            <rect x="132" y="268" width="22" height="162" rx="2" fill="${accent}" fill-opacity="0.16" stroke="${accent}" stroke-width="1.4"/>
+            <line x1="143" y1="274" x2="143" y2="424" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+            <rect x="189" y="268" width="22" height="162" rx="2" fill="${warm}" fill-opacity="0.22" stroke="${warm}" stroke-width="1.4"/>
+            <line x1="200" y1="274" x2="200" y2="424" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1"/>
+            <rect x="246" y="268" width="22" height="162" rx="2" fill="${accent}" fill-opacity="0.16" stroke="${accent}" stroke-width="1.4"/>
+            <line x1="257" y1="274" x2="257" y2="424" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+            <rect x="115" y="430" width="170" height="10" rx="1.5" fill="${warm}" fill-opacity="0.32" stroke="${warm}" stroke-width="1.2"/>
+            <rect x="95" y="440" width="210" height="16" rx="2" fill="${accent}" fill-opacity="0.32" stroke="${accent}" stroke-width="1.4"/>
+            <circle cx="${200 + dx}" cy="${340 + dy}" r="46" stroke="${accent}" stroke-opacity="0.36" stroke-width="1" stroke-dasharray="3 3"/>
+          </g>`;
+      case 'leaf':
+        return `
+          <g fill="none">
+            <path d="M 130 420 C 130 300, 210 240, 270 230 C 270 310, 210 400, 130 420 Z" fill="${accent}" fill-opacity="0.28" stroke="${accent}" stroke-width="1.6"/>
+            <path d="M 130 420 C 180 340, 230 280, 270 230" stroke="${warm}" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M 175 348 C 195 352, 215 362, 230 376" stroke="${warm}" stroke-opacity="0.6" stroke-width="1.2"/>
+            <path d="M 205 304 C 220 308, 238 316, 252 328" stroke="${warm}" stroke-opacity="0.6" stroke-width="1.2"/>
+            <circle cx="${200 + dx}" cy="${330 + dy}" r="50" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="3 3"/>
+          </g>`;
       case 'bauhaus':
       default:
         return `
