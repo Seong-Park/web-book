@@ -137,7 +137,10 @@
           <div class="excerpt-why"><strong>왜 반드시 읽어야 하는가:</strong> ${esc(ex.why)}</div>
           <div class="excerpt-foot">
             <span class="excerpt-ref-note">${esc(ex.sourceNote || (book.sourceTier === 'original' ? '퍼블릭 도메인 원문 발췌' : '공정 이용 핵심 구절 및 원서 필독 지점'))}</span>
-            <button type="button" class="quote-copy-btn excerpt-copy-btn" data-copy-text="${esc(`“${ex.quote}” — ${book.author}, 《${book.title}》 (${ex.location || ''})`)}">${ICONS.copy} <span>발췌 복사</span></button>
+            <div style="display:inline-flex;gap:6px;">
+              <button type="button" class="quote-copy-btn excerpt-card-btn" data-card-quote="${esc(ex.quote)}" data-card-loc="${esc(ex.location || '')}"><span>이미지 카드</span></button>
+              <button type="button" class="quote-copy-btn excerpt-copy-btn" data-copy-text="${esc(`“${ex.quote}” — ${book.author}, 《${book.title}》 (${ex.location || ''})`)}">${ICONS.copy} <span>발췌 복사</span></button>
+            </div>
           </div>
         </article>`
       )
@@ -306,6 +309,9 @@
 
       <div class="topbar-right">
         <span class="topbar-pct" id="topbarPct">0%</span>
+        <button class="icon-btn" id="topSearchBtn" aria-label="책 내 및 전체 빠른 검색" title="빠른 검색 (Cmd/Ctrl + K 또는 /)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
         <button class="icon-btn" id="topBookmarkBtn" aria-label="내 서재에 담기" title="내 서재에 담기">${ICONS.bookmark}</button>
         <button class="aa-btn" id="settingsToggle" aria-label="글자 크기 및 화면 테마 설정" aria-expanded="false">Aa</button>
       </div>
@@ -353,14 +359,15 @@
         <nav class="toc-list" id="tocList"></nav>
 
         <div class="sidebar-footer">
-          <p>스크롤로 끊김 없이 이어 읽는 웹북 뷰어</p>
+          <p>문장을 드래그해 직접 형광펜·메모를 남길 수 있습니다.</p>
         </div>
       </aside>
 
       <main class="reader expanded" id="reader">
         <article class="chapter-container continuous-stream" id="chapterContainer">
           ${fullStreamHtml}
-          <div class="book-end-card">
+          <section id="bookNotesSlot" aria-label="이 책의 내 밑줄 노트"></section>
+          <div class="book-end-card" id="bookEndCard">
             <p class="book-end-kicker">완독을 축하합니다</p>
             <h3>《${esc(book.title)}》을 모두 읽었습니다</h3>
             <p>서재로 돌아가 다른 10대 분야의 지식 웹북도 이어서 읽어보세요.</p>
@@ -410,6 +417,10 @@
       <button class="remote-btn desktop-remote-only" id="remoteThemeBtn" type="button" data-tip="테마 전환 (밝음·세피아·다크)" aria-label="테마 전환">
         ${ICONS.theme}
         <span class="remote-label" id="remoteThemeLabel">밝음</span>
+      </button>
+      <button class="remote-btn" id="remoteTtsBtn" type="button" data-tip="오디오북 낭독 (TTS)" aria-label="오디오북 낭독">
+        <span id="remoteTtsIcon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>
+        <span class="remote-label" id="remoteTtsLabel">듣기</span>
       </button>
       <button class="remote-btn" id="remoteAutoScrollBtn" type="button" data-tip="자동 스크롤 켜기/끄기" aria-label="자동 스크롤">
         <span id="remoteAutoIcon">${ICONS.play}</span>
@@ -656,12 +667,16 @@
   const backToTopEndBtn = document.getElementById('backToTopEndBtn');
   if (backToTopEndBtn) backToTopEndBtn.addEventListener('click', () => scrollToChapter(0));
 
-  // Enhance all blockquotes across the entire book with 1-click copy + toast
+  // Enhance all blockquotes across the entire book with 1-click copy + Quote Card PNG
   chapterContainer.querySelectorAll('.chapter-body blockquote').forEach((bq) => {
     const text = bq.textContent.trim();
+    const row = document.createElement('div');
+    row.style.cssText = 'display:inline-flex;gap:6px;margin-top:8px;flex-wrap:wrap;';
+
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'quote-copy-btn';
+    btn.style.marginTop = '0';
     btn.innerHTML = `${ICONS.copy} <span>인용 복사</span>`;
     btn.addEventListener('click', () => {
       const shareStr = `${text} — ${book.author}, 《${book.title}》`;
@@ -673,8 +688,27 @@
       if (motion) motion.showToast('인용 문장이 클립보드에 복사되었습니다.');
       setTimeout(() => { sp.textContent = '인용 복사'; }, 1800);
     });
+    row.appendChild(btn);
+
+    if (window.WebBookFeatures) {
+      const cardBtn = document.createElement('button');
+      cardBtn.type = 'button';
+      cardBtn.className = 'quote-copy-btn';
+      cardBtn.style.marginTop = '0';
+      cardBtn.innerHTML = '<span>이미지 카드</span>';
+      cardBtn.addEventListener('click', () => {
+        window.WebBookFeatures.openQuoteCardModal({
+          quote: text,
+          bookTitle: book.title,
+          author: book.author,
+          category: book.category
+        });
+      });
+      row.appendChild(cardBtn);
+    }
+
     bq.appendChild(document.createElement('br'));
-    bq.appendChild(btn);
+    bq.appendChild(row);
   });
 
   chapterContainer.querySelectorAll('.excerpt-copy-btn').forEach((btn) => {
@@ -689,6 +723,18 @@
         if (motion) motion.showToast('핵심 발췌문이 클립보드에 복사되었습니다.');
         setTimeout(() => { sp.textContent = '발췌 복사'; }, 1800);
       }
+    });
+  });
+
+  chapterContainer.querySelectorAll('.excerpt-card-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!window.WebBookFeatures) return;
+      window.WebBookFeatures.openQuoteCardModal({
+        quote: btn.dataset.cardQuote || '',
+        bookTitle: book.title,
+        author: book.author,
+        category: btn.dataset.cardLoc || book.category
+      });
     });
   });
 
@@ -746,6 +792,15 @@
     clearTimeout(scrollSaveTimer);
     scrollSaveTimer = setTimeout(() => {
       localStorage.setItem(STORAGE_KEYS.scrollPos, String(Math.round(scrollTop)));
+      if (window.WebBookFeatures) {
+        const ch = chapters[currentIndex] || {};
+        window.WebBookFeatures.saveReadingProgress(slug, {
+          scrollPos: Math.round(scrollTop),
+          pct,
+          chapterId: ch.id || '',
+          chapterTitle: ch.badge ? `${ch.badge} · ${ch.shortTitle}` : book.title
+        });
+      }
     }, 300);
   }
 
@@ -831,6 +886,75 @@
     motion.initHideOnScroll(document.getElementById('topbar'));
     motion.initRipple();
     motion.initMagnetic(chapterContainer);
+  }
+
+  // Power Features Integration (Features 1-9)
+  const features = window.WebBookFeatures;
+  if (features) {
+    // Feature 1: Auto-Resume Banner
+    features.showResumeBanner(slug, (y) => window.scrollTo({ top: y, behavior: 'smooth' }));
+
+    // Feature 2: Direct User Highlighter & Book Notes
+    const notesSlot = document.getElementById('bookNotesSlot');
+    const refreshBookNotes = () => features.renderUserNotesPanel(notesSlot, slug);
+    features.initUserHighlighter(
+      chapterContainer,
+      { slug, title: book.title, author: book.author, category: book.category, path: `${slug}/` },
+      refreshBookNotes
+    );
+    refreshBookNotes();
+
+    // Feature 3: TTS Audiobook Mode + Equalizer Bars (MOV-113)
+    const remoteTtsBtn = document.getElementById('remoteTtsBtn');
+    const remoteTtsIcon = document.getElementById('remoteTtsIcon');
+    const remoteTtsLabel = document.getElementById('remoteTtsLabel');
+    const HEADPHONE_SVG = remoteTtsIcon ? remoteTtsIcon.innerHTML : '';
+    const EQ_HTML = '<span class="wb-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>';
+    const tts = features.createTTSController(chapterContainer, (isPlaying) => {
+      if (remoteTtsBtn) remoteTtsBtn.classList.toggle('active', isPlaying);
+      if (remoteTtsIcon) remoteTtsIcon.innerHTML = isPlaying ? EQ_HTML : HEADPHONE_SVG;
+      if (remoteTtsLabel) remoteTtsLabel.textContent = isPlaying ? '낭독' : '듣기';
+    });
+    if (remoteTtsBtn) remoteTtsBtn.addEventListener('click', () => tts.toggle());
+
+    // Feature 5: Related Books inside Book End Card
+    features.renderRelatedBooks(document.getElementById('bookEndCard'), slug);
+
+    // Feature 6: Unified Command Palette (In-book chapters + glossary + excerpts + all books)
+    const cmd = features.initCommandPalette({
+      isSubpage: true,
+      placeholder: `《${book.title}》 챕터·용어·발췌 및 전체 서재 검색...`,
+      getLocalItems: () => {
+        const local = [];
+        chapters.forEach((ch, idx) => {
+          local.push({
+            title: `${ch.badge} · ${ch.title}`,
+            sub: ch.tldr || ch.shortTitle || '',
+            badge: '이 책 챕터',
+            keywords: `${ch.badge} ${ch.shortTitle} ${ch.title} ${ch.tldr || ''}`.toLowerCase(),
+            onSelect: () => scrollToChapter(idx)
+          });
+        });
+        if (book.appendix && Array.isArray(book.appendix.glossary)) {
+          const appIdx = chapters.findIndex((c) => c.id === 'appendix');
+          book.appendix.glossary.forEach((g) => {
+            local.push({
+              title: g.term + (g.en ? ` (${g.en})` : ''),
+              sub: g.def,
+              badge: '핵심 용어',
+              keywords: `${g.term} ${g.en || ''} ${g.def}`.toLowerCase(),
+              onSelect: () => { if (appIdx >= 0) scrollToChapter(appIdx); }
+            });
+          });
+        }
+        return local;
+      }
+    });
+    const topSearchBtn = document.getElementById('topSearchBtn');
+    if (topSearchBtn) topSearchBtn.addEventListener('click', () => cmd.open());
+
+    // Feature 9: PWA offline support
+    features.initPWA('../sw.js');
   }
 
   const initialHash = location.hash.replace('#', '');

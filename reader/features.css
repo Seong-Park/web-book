@@ -1,0 +1,981 @@
+/* ==========================================================================
+   Web Book Power Features Stylesheet (reader/features.css)
+   Covers all 9 flagship features:
+   1. Continue Reading Carousel (MOV-020) & In-App Resume Banner (MOV-145)
+   2. Direct User Highlighter Popover (MOV-148) & Reading Notes Panel
+   3. TTS Audiobook Mode (MOV-083 Karaoke Highlight + MOV-113 Equalizer Bars)
+   4. SNS Quote Card PNG Generator Modal
+   5. Related Books Recommendation Grid
+   6. Unified Command Palette (Cmd+K / /, MOV-013 Modal Pop)
+   7. Reading Streak + 28-Day Heatmap (MOV-132) + 10-Domain Radar Chart
+   8. Quote Swipe Cards Deck (MOV-088 / MOV-115 Card Shuffle)
+   9. PWA Install Pill & Offline Badge
+   ========================================================================== */
+
+/* ---------- 1. Continue Reading Carousel (Library Hub, MOV-020) ---------- */
+.wb-continue-section {
+  margin-bottom: 24px;
+}
+
+.wb-section-mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.wb-section-mini-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ink, var(--text));
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wb-continue-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2px 2px 10px;
+  scrollbar-width: none;
+}
+.wb-continue-track::-webkit-scrollbar { display: none; }
+
+.wb-continue-card {
+  scroll-snap-align: start;
+  flex: 0 0 280px;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-elevated, #fff);
+  border: 1px solid var(--line, var(--border));
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  transition: transform 0.22s var(--ease-spring, ease), border-color 0.18s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.wb-continue-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand, var(--accent));
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+}
+
+.wb-continue-thumb {
+  width: 58px;
+  aspect-ratio: 400 / 580;
+  border-radius: 3px 6px 6px 3px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+  background: #0f172a;
+}
+.wb-continue-thumb svg,
+.wb-continue-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wb-continue-meta { min-width: 0; }
+.wb-continue-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--brand, var(--accent));
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wb-continue-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 6px;
+}
+.wb-continue-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-subtle, #eef1f5);
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+.wb-continue-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand, var(--accent));
+}
+.wb-continue-sub {
+  font-size: 0.74rem;
+  color: var(--ink-secondary, var(--text-muted));
+  font-weight: 600;
+}
+
+/* In-App Resume Banner (Reader, MOV-145) */
+.wb-resume-banner {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  z-index: 8600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 16px;
+  border-radius: 14px;
+  background: var(--bg-elevated, #ffffff);
+  color: var(--text, #111827);
+  border: 1px solid var(--border, #e5e7eb);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+  max-width: min(520px, calc(100vw - 24px));
+  opacity: 0;
+  transition: opacity 0.28s var(--ease-out-expo, ease), transform 0.36s var(--ease-spring, ease);
+}
+
+.wb-resume-banner.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.wb-resume-text {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.wb-resume-text strong {
+  color: var(--accent, #1e40af);
+}
+
+.wb-resume-go {
+  border: none;
+  background: var(--accent, #1e40af);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wb-resume-close {
+  border: none;
+  background: transparent;
+  color: var(--text-muted, #6b7280);
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+/* ---------- 2. User Direct Highlighter Popover (MOV-148) & Notes ---------- */
+.wb-hl-popover {
+  position: fixed;
+  z-index: 9200;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #111827;
+  color: #f9fafb;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+  transform: translate(-50%, -100%) scale(0.92);
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.24s var(--ease-spring, ease);
+}
+
+.wb-hl-popover.show {
+  display: flex;
+  opacity: 1;
+  transform: translate(-50%, -100%) scale(1);
+}
+
+.wb-hl-pop-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wb-hl-pop-btn {
+  border: none;
+  background: transparent;
+  color: #f9fafb;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.wb-hl-pop-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.wb-hl-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.wb-hl-note-box {
+  display: none;
+  gap: 6px;
+  padding: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wb-hl-note-box.open {
+  display: flex;
+}
+
+.wb-hl-note-input {
+  flex: 1;
+  min-width: 190px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 7px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  padding: 6px 9px;
+  outline: none;
+}
+
+.wb-hl-note-save {
+  border: none;
+  background: #3b82f6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* User-saved highlight inline mark */
+mark.wb-user-hl {
+  background: rgba(250, 204, 21, 0.34);
+  color: inherit;
+  border-bottom: 2px solid #eab308;
+  padding: 0 2px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+mark.wb-user-hl[data-hl-color="mint"] {
+  background: rgba(52, 211, 153, 0.28);
+  border-bottom-color: #10b981;
+}
+
+mark.wb-user-hl[data-hl-color="rose"] {
+  background: rgba(251, 113, 133, 0.26);
+  border-bottom-color: #f43f5e;
+}
+
+/* Notes Panel (Library & Reader) */
+.wb-notes-panel {
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--bg-subtle, #f6f7f9);
+  border: 1px solid var(--line, var(--border));
+}
+
+.wb-notes-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.wb-note-item {
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: var(--bg-elevated, #ffffff);
+  border: 1px solid var(--line, var(--border));
+  border-left: 3.5px solid #eab308;
+}
+
+.wb-note-item[data-color="mint"] { border-left-color: #10b981; }
+.wb-note-item[data-color="rose"] { border-left-color: #f43f5e; }
+
+.wb-note-quote {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink, var(--text));
+  font-weight: 600;
+}
+
+.wb-note-memo {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: var(--bg-subtle, #f6f7f9);
+  font-size: 0.82rem;
+  color: var(--ink-secondary, var(--text-muted));
+}
+
+.wb-note-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--ink-muted, var(--text-muted));
+}
+
+.wb-note-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.wb-mini-btn {
+  border: 1px solid var(--line, var(--border));
+  background: var(--bg-elevated, #fff);
+  color: var(--ink-secondary, var(--text-muted));
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.wb-mini-btn:hover {
+  border-color: var(--brand, var(--accent));
+  color: var(--brand, var(--accent));
+}
+
+/* ---------- 3. TTS Audiobook Mode (MOV-083 + MOV-113 Equalizer) ---------- */
+.wb-eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.wb-eq-bars span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: wbEqBounce 0.75s ease-in-out infinite alternate;
+}
+
+.wb-eq-bars span:nth-child(2) { animation-delay: 0.18s; }
+.wb-eq-bars span:nth-child(3) { animation-delay: 0.34s; }
+.wb-eq-bars span:nth-child(4) { animation-delay: 0.12s; }
+
+@keyframes wbEqBounce {
+  0% { height: 4px; }
+  100% { height: 14px; }
+}
+
+.wb-tts-active {
+  background: color-mix(in srgb, var(--accent, #1e40af) 11%, transparent) !important;
+  box-shadow: -4px 0 0 var(--accent, #1e40af);
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  margin-right: -8px;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wb-tts-dock {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  z-index: 8500;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f9fafb;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.wb-tts-dock.show {
+  display: inline-flex;
+}
+
+.wb-tts-dock button {
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.wb-tts-dock button:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+@media (max-width: 1060px) {
+  .wb-tts-dock {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 84px;
+  }
+}
+
+/* ---------- 4. Quote Card PNG Generator Modal ---------- */
+.wb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.wb-modal-backdrop.open {
+  display: flex;
+}
+
+@keyframes wbModalPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.wb-modal-card {
+  width: min(520px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  background: var(--bg-elevated, #ffffff);
+  color: var(--ink, var(--text, #111827));
+  border: 1px solid var(--line, var(--border, #e5e7eb));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+  padding: 18px 20px 20px;
+  animation: wbModalPop 0.26s var(--ease-spring, ease);
+}
+
+.wb-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.wb-modal-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.wb-modal-close {
+  border: none;
+  background: var(--bg-subtle, #f3f4f6);
+  color: var(--ink, var(--text, #111827));
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.wb-card-preview-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle, #f3f4f6);
+  margin-bottom: 14px;
+}
+
+.wb-card-preview-wrap canvas {
+  max-width: 100%;
+  max-height: 360px;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+}
+
+.wb-card-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.wb-chip-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wb-opt-pill {
+  border: 1px solid var(--line, var(--border, #d1d5db));
+  background: var(--bg-elevated, #ffffff);
+  color: var(--ink-secondary, var(--text-muted, #4b5563));
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.wb-opt-pill.active {
+  background: var(--brand, var(--accent, #1e40af));
+  border-color: var(--brand, var(--accent, #1e40af));
+  color: #ffffff;
+}
+
+.wb-modal-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.wb-modal-actions .wb-primary-cta {
+  flex: 1;
+  border: none;
+  background: var(--brand, var(--accent, #1e40af));
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 11px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.wb-modal-actions .wb-secondary-cta {
+  border: 1px solid var(--line-strong, var(--border, #d1d5db));
+  background: var(--bg-elevated, #ffffff);
+  color: var(--ink, var(--text, #111827));
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 11px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ---------- 5. Related Books Inside Book End Card ---------- */
+.wb-related-wrap {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--border, #e5e7eb);
+  text-align: left;
+}
+
+.wb-related-heading {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text, #111827);
+  text-align: center;
+}
+
+.wb-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.wb-related-card {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 11px;
+  align-items: center;
+  padding: 11px;
+  border-radius: 12px;
+  background: var(--bg-elevated, #ffffff);
+  border: 1px solid var(--border, #e5e7eb);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s var(--ease-spring, ease), border-color 0.16s ease;
+}
+
+.wb-related-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent, #1e40af);
+}
+
+.wb-related-cover {
+  width: 54px;
+  aspect-ratio: 400 / 580;
+  border-radius: 3px 6px 6px 3px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  background: #0f172a;
+}
+.wb-related-cover svg,
+.wb-related-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wb-related-cat {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent, #1e40af);
+  margin-bottom: 2px;
+}
+.wb-related-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 3px;
+  word-break: keep-all;
+}
+.wb-related-author {
+  font-size: 0.74rem;
+  color: var(--text-muted, #6b7280);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 6. Unified Command Palette (Cmd+K, MOV-013) ---------- */
+.wb-cmd-card {
+  width: min(600px, 100%);
+  border-radius: 16px;
+  background: var(--bg-elevated, #ffffff);
+  color: var(--ink, var(--text, #111827));
+  border: 1px solid var(--line, var(--border, #e5e7eb));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+  overflow: hidden;
+  animation: wbModalPop 0.22s var(--ease-spring, ease);
+}
+
+.wb-cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line, var(--border, #e5e7eb));
+}
+
+.wb-cmd-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.wb-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: ui-monospace, monospace;
+  background: var(--bg-subtle, #f3f4f6);
+  border: 1px solid var(--line, var(--border, #d1d5db));
+  color: var(--ink-muted, var(--text-muted, #6b7280));
+}
+
+.wb-cmd-results {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.wb-cmd-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.wb-cmd-item:hover,
+.wb-cmd-item.selected {
+  background: var(--brand-soft, var(--accent-soft, #eff4ff));
+}
+
+.wb-cmd-item-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.wb-cmd-item-sub {
+  font-size: 0.76rem;
+  color: var(--ink-secondary, var(--text-muted, #6b7280));
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wb-cmd-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle, #f3f4f6);
+  color: var(--brand, var(--accent, #1e40af));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wb-cmd-foot {
+  padding: 9px 14px;
+  border-top: 1px solid var(--line, var(--border, #e5e7eb));
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--ink-muted, var(--text-muted, #6b7280));
+}
+
+/* ---------- 7. Reading Streak, 28-Day Heatmap (MOV-132) & 10-Domain Radar ---------- */
+.wb-streak-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--brand-soft, #eff4ff);
+  margin-bottom: 12px;
+}
+
+.wb-streak-num {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--brand, #1e40af);
+}
+
+.wb-streak-sub {
+  font-size: 0.74rem;
+  color: var(--ink-secondary, #525866);
+  font-weight: 600;
+}
+
+.wb-heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.wb-heat-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--bg-subtle, #eef1f5);
+  border: 1px solid var(--line, #e5e7eb);
+  transition: transform 0.18s var(--ease-spring, ease);
+}
+
+.wb-heat-cell:hover {
+  transform: scale(1.18);
+}
+
+.wb-heat-cell.lv-1 { background: color-mix(in srgb, var(--brand, #1e40af) 28%, transparent); border-color: transparent; }
+.wb-heat-cell.lv-2 { background: color-mix(in srgb, var(--brand, #1e40af) 58%, transparent); border-color: transparent; }
+.wb-heat-cell.lv-3 { background: var(--brand, #1e40af); border-color: transparent; }
+
+.wb-radar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wb-radar-svg {
+  width: 100%;
+  max-width: 248px;
+  height: auto;
+  overflow: visible;
+}
+
+/* ---------- 8. Quote Swipe Cards Deck (MOV-088 / MOV-115) ---------- */
+.wb-swipe-wrap {
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--bg-subtle, #f6f7f9);
+  border: 1px solid var(--line, #e5e7eb);
+}
+
+.wb-swipe-stage {
+  position: relative;
+  height: 220px;
+  margin: 12px 0 14px;
+  perspective: 900px;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.wb-swipe-card {
+  position: absolute;
+  inset: 0;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: var(--bg-elevated, #ffffff);
+  border: 1px solid var(--line, #e5e7eb);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: grab;
+  transition: transform 0.34s var(--ease-spring, ease), opacity 0.28s ease;
+  will-change: transform;
+}
+
+.wb-swipe-card.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.wb-swipe-card[data-depth="1"] {
+  transform: translateY(8px) scale(0.96);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.wb-swipe-card[data-depth="2"] {
+  transform: translateY(16px) scale(0.92);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.wb-swipe-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--brand, #1e40af);
+}
+
+.wb-swipe-quote {
+  margin: 8px 0;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: var(--ink, #111827);
+  word-break: keep-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wb-swipe-source {
+  font-size: 0.8rem;
+  color: var(--ink-secondary, #525866);
+  font-weight: 600;
+}
+
+.wb-swipe-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wb-swipe-btn {
+  border: 1px solid var(--line-strong, #cfd4dc);
+  background: var(--bg-elevated, #ffffff);
+  color: var(--ink, #111827);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.wb-swipe-btn:hover {
+  border-color: var(--brand, #1e40af);
+  color: var(--brand, #1e40af);
+}
+
+.wb-swipe-btn.accent {
+  background: var(--brand, #1e40af);
+  border-color: var(--brand, #1e40af);
+  color: #ffffff;
+}
+
+/* ---------- 9. PWA Install Button ---------- */
+.wb-pwa-btn {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--brand, #1e40af);
+  background: var(--brand-soft, #eff4ff);
+  color: var(--brand, #1e40af);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.wb-pwa-btn.visible {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-eq-bars span { animation: none !important; height: 9px !important; }
+  .wb-modal-card, .wb-cmd-card { animation: none !important; }
+}

@@ -8,6 +8,8 @@
   <meta property="og:title" content="북피드 서재 — 10대 분야 지식 요약 웹북" />
   <meta property="og:description" content="원문과 오픈소스 자료를 바탕으로 핵심 논픽션을 데이터 도식과 인터랙티브 시뮬레이터로 읽는 서재" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e40af'/%3E%3Cpath d='M18 18h20a8 8 0 0 1 8 8v20H26a8 8 0 0 0-8 8V18z' fill='%23ffffff'/%3E%3Ccircle cx='34' cy='31' r='5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1e40af" />
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,10 +31,14 @@
 
       <div class="global-search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="bookSearch" placeholder="책 제목, 저자, 핵심 개념, 인용구 검색" aria-label="웹북 검색" />
+        <input type="search" id="bookSearch" placeholder="책 제목, 저자, 핵심 개념, 인용구 검색 (단축키 /)" aria-label="웹북 검색" />
       </div>
 
       <div class="header-right">
+        <button class="icon-action-btn" id="cmdOpenBtn" type="button" aria-label="통합 빠른 검색 열기" title="통합 빠른 검색 (Cmd/Ctrl + K)">
+          <span>⌘K</span>
+        </button>
+        <button class="wb-pwa-btn" id="pwaInstallBtn" type="button" aria-label="앱으로 설치">앱 설치</button>
         <button class="icon-action-btn" id="themeToggle" type="button" aria-label="화면 테마 전환"></button>
       </div>
     </div>
@@ -72,7 +78,13 @@
     <main class="main-col">
       <nav class="category-strip" id="categoryStrip" aria-label="10대 분야 필터"></nav>
 
+      <section id="continueSlot" aria-label="이어 읽기"></section>
+
       <section id="spotlightSlot" aria-label="오늘의 추천 도서"></section>
+
+      <section id="swipeDeckSlot" aria-label="오늘의 문장 스와이프 발견"></section>
+
+      <section id="userNotesSlot" aria-label="내가 밑줄 친 문장"></section>
 
       <div class="section-bar">
         <h1 class="section-heading" id="sectionHeading">전체 도서 <span class="section-count" id="bookCount">0권</span></h1>
@@ -110,6 +122,8 @@
         </div>
       </div>
 
+      <div class="rail-panel" id="analyticsPanel"></div>
+
       <div class="rail-panel">
         <h2 class="rail-panel-title">10대 분야별 장서</h2>
         <div class="domain-mini-list" id="domainMiniList"></div>
@@ -138,6 +152,7 @@
   </nav>
 
   <script src="reader/motion.js"></script>
+  <script src="reader/features.js"></script>
   <script src="reader/visuals.js"></script>
   <script src="books.js"></script>
   <script>
@@ -263,18 +278,34 @@
             <h2 class="rail-panel-title">오늘의 밑줄 한 문장</h2>
             <p class="daily-quote-text">“${esc(quote)}”</p>
             <p class="daily-quote-source">${esc(newest.author)} · 《${esc(newest.title)}》</p>
-            <div style="display:flex;gap:8px;">
-              <a class="btn-solid" style="flex:1;min-height:34px;font-size:0.8rem;" href="${esc(newest.path)}">이 책 읽기</a>
-              <button class="btn-outline" style="min-height:34px;font-size:0.8rem;" id="copyDailyQuote" type="button">복사</button>
+            <div style="display:flex;gap:6px;">
+              <a class="btn-solid" style="flex:1;min-height:34px;font-size:0.78rem;padding:0 10px;" href="${esc(newest.path)}">이 책 읽기</a>
+              <button class="btn-outline" style="min-height:34px;font-size:0.78rem;padding:0 10px;" id="cardDailyQuote" type="button">카드</button>
+              <button class="btn-outline" style="min-height:34px;font-size:0.78rem;padding:0 10px;" id="copyDailyQuote" type="button">복사</button>
             </div>
           `;
           document.getElementById('copyDailyQuote').addEventListener('click', (e) => {
             const btn = e.currentTarget;
             const txt = `“${quote}” — ${newest.author}, 《${newest.title}》`;
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+            if (window.WebBookMotion) window.WebBookMotion.showToast('오늘의 문장이 클립보드에 복사되었습니다.');
             btn.textContent = '복사됨';
             setTimeout(() => { btn.textContent = '복사'; }, 1600);
           });
+          document.getElementById('cardDailyQuote').addEventListener('click', () => {
+            if (window.WebBookFeatures) {
+              window.WebBookFeatures.openQuoteCardModal({
+                quote,
+                bookTitle: newest.title,
+                author: newest.author,
+                category: newest.category
+              });
+            }
+          });
+        }
+
+        if (window.WebBookFeatures) {
+          window.WebBookFeatures.renderAnalyticsWidget(document.getElementById('analyticsPanel'), books, categories);
         }
 
         const counts = {};
@@ -449,6 +480,7 @@
                         <button class="social-btn ${liked ? 'liked' : ''}" data-like-slug="${esc(b.slug)}" type="button">${ICONS.heart} <span>${liked ? '추천함' : '추천'}</span></button>
                         <button class="social-btn ${saved ? 'saved' : ''}" data-save-slug="${esc(b.slug)}" type="button">${ICONS.bookmark} <span>${saved ? '담김' : '담기'}</span></button>
                         <button class="social-btn" data-copy-slug="${esc(b.slug)}" type="button">${ICONS.share} <span>인용 복사</span></button>
+                        <button class="social-btn" data-card-slug="${esc(b.slug)}" type="button"><span>이미지 카드</span></button>
                         <a class="feed-read-link wb-underline" href="${esc(b.path)}">전문 요약 읽기</a>
                       </div>
                     </div>
@@ -485,6 +517,18 @@
             setTimeout(() => { sp.textContent = '인용 복사'; }, 1600);
           });
         });
+        contentSlot.querySelectorAll('[data-card-slug]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const b = books.find((x) => x.slug === btn.dataset.cardSlug);
+            if (!b || !window.WebBookFeatures) return;
+            window.WebBookFeatures.openQuoteCardModal({
+              quote: b.featuredQuote || b.summary,
+              bookTitle: b.title,
+              author: b.author,
+              category: b.category
+            });
+          });
+        });
       }
 
       function setActiveTab(tab) {
@@ -501,10 +545,45 @@
         renderAll();
       }
 
+      const continueSlot = document.getElementById('continueSlot');
+      const swipeDeckSlot = document.getElementById('swipeDeckSlot');
+      const userNotesSlot = document.getElementById('userNotesSlot');
+
       function renderAll() {
         updateStats();
         renderCategoryStrip();
         const q = (searchInput.value || '').trim().toLowerCase();
+
+        // Feature 1: Continue Reading Carousel on Home / Saved
+        if (window.WebBookFeatures) {
+          if ((activeTab === 'home' || activeTab === 'saved') && !q && activeCategory === 'all') {
+            window.WebBookFeatures.renderContinueReadingCarousel(continueSlot, books, renderBookCover);
+          } else {
+            continueSlot.innerHTML = '';
+          }
+
+          // Feature 8: Quote Swipe Cards Deck on SNS Feed tab
+          if ((activeTab === 'feed' || viewMode === 'feed') && !q) {
+            window.WebBookFeatures.renderSwipeQuoteDeck(swipeDeckSlot, books, (slug, cardEl) => {
+              const s = getSet('webbook_bookmarks');
+              if (!s.has(slug)) handleLibraryBookmark(slug, cardEl);
+              else if (window.WebBookMotion) window.WebBookMotion.showToast('이미 내 서재에 담긴 책입니다.');
+            });
+          } else {
+            swipeDeckSlot.innerHTML = '';
+          }
+
+          // Feature 2: User Highlights & Reading Notes in Saved tab
+          if (activeTab === 'saved') {
+            window.WebBookFeatures.renderUserNotesPanel(userNotesSlot, null);
+          } else {
+            userNotesSlot.innerHTML = '';
+          }
+
+          // Refresh analytics radar when bookmarks change
+          window.WebBookFeatures.renderAnalyticsWidget(document.getElementById('analyticsPanel'), books, categories);
+        }
+
         renderSpotlight(q);
 
         const savedSet = getSet('webbook_bookmarks');
@@ -586,6 +665,12 @@
       if (window.WebBookMotion) {
         window.WebBookMotion.initStickyHeaderShrink(document.querySelector('.top-header'));
         window.WebBookMotion.initRipple();
+      }
+      if (window.WebBookFeatures) {
+        const cmd = window.WebBookFeatures.initCommandPalette({ isSubpage: false });
+        const cmdBtn = document.getElementById('cmdOpenBtn');
+        if (cmdBtn) cmdBtn.addEventListener('click', () => cmd.open());
+        window.WebBookFeatures.initPWA('./sw.js', document.getElementById('pwaInstallBtn'));
       }
       renderRightRail();
       renderAll();

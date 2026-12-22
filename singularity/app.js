@@ -126,7 +126,8 @@
       })
       .join('') +
     `
-      <div class="book-end-card">
+      <section id="bookNotesSlot" aria-label="이 책의 내 밑줄 노트"></section>
+      <div class="book-end-card" id="bookEndCard">
         <p class="book-end-kicker">완독을 축하합니다</p>
         <h3>《마침내 특이점이 시작된다》를 모두 읽었습니다</h3>
         <p>서재로 돌아가 다른 10대 분야의 지식 웹북도 이어서 읽어보세요.</p>
@@ -167,6 +168,10 @@
     <button class="remote-btn desktop-remote-only" id="remoteThemeBtn" type="button" data-tip="테마 전환 (밝음·세피아·다크)" aria-label="테마 전환">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" fill-opacity="0.25"/></svg>
       <span class="remote-label" id="remoteThemeLabel">밝음</span>
+    </button>
+    <button class="remote-btn" id="remoteTtsBtn" type="button" data-tip="오디오북 낭독 (TTS)" aria-label="오디오북 낭독">
+      <span id="remoteTtsIcon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>
+      <span class="remote-label" id="remoteTtsLabel">듣기</span>
     </button>
     <button class="remote-btn" id="remoteAutoScrollBtn" type="button" data-tip="자동 스크롤 켜기/끄기" aria-label="자동 스크롤">
       <span id="remoteAutoIcon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
@@ -520,6 +525,19 @@
         window.WebBookMotion.showDynamicIsland(ch.badge, ch.shortTitle, pct);
       }
     }
+
+    if (window.WebBookFeatures) {
+      clearTimeout(onScrollUpdate._saveT);
+      onScrollUpdate._saveT = setTimeout(() => {
+        const ch = chapters[currentIndex] || {};
+        window.WebBookFeatures.saveReadingProgress('singularity', {
+          scrollPos: Math.round(scrollTop),
+          pct,
+          chapterId: ch.id || '',
+          chapterTitle: ch.badge ? `${ch.badge} · ${ch.shortTitle}` : '마침내 특이점이 시작된다'
+        });
+      }, 300);
+    }
   }
 
   window.addEventListener('scroll', onScrollUpdate, { passive: true });
@@ -594,6 +612,49 @@
     window.WebBookMotion.initTiltCards(chapterContainer);
     window.WebBookMotion.initRipple();
     window.WebBookMotion.initMagnetic(chapterContainer);
+  }
+
+  if (window.WebBookFeatures) {
+    const f = window.WebBookFeatures;
+    f.showResumeBanner('singularity', (y) => window.scrollTo({ top: y, behavior: 'smooth' }));
+
+    const notesSlot = document.getElementById('bookNotesSlot');
+    const refreshNotes = () => f.renderUserNotesPanel(notesSlot, 'singularity');
+    f.initUserHighlighter(
+      chapterContainer,
+      { slug: 'singularity', title: '마침내 특이점이 시작된다', author: '레이 커즈와일', category: 'AI · 테크 · 미래학', path: 'singularity/' },
+      refreshNotes
+    );
+    refreshNotes();
+
+    const remoteTtsBtn = document.getElementById('remoteTtsBtn');
+    const remoteTtsIcon = document.getElementById('remoteTtsIcon');
+    const remoteTtsLabel = document.getElementById('remoteTtsLabel');
+    const HEADPHONE_SVG = remoteTtsIcon ? remoteTtsIcon.innerHTML : '';
+    const EQ_HTML = '<span class="wb-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>';
+    const tts = f.createTTSController(chapterContainer, (isPlaying) => {
+      if (remoteTtsBtn) remoteTtsBtn.classList.toggle('active', isPlaying);
+      if (remoteTtsIcon) remoteTtsIcon.innerHTML = isPlaying ? EQ_HTML : HEADPHONE_SVG;
+      if (remoteTtsLabel) remoteTtsLabel.textContent = isPlaying ? '낭독' : '듣기';
+    });
+    if (remoteTtsBtn) remoteTtsBtn.addEventListener('click', () => tts.toggle());
+
+    f.renderRelatedBooks(document.getElementById('bookEndCard'), 'singularity');
+
+    f.initCommandPalette({
+      isSubpage: true,
+      placeholder: '《마침내 특이점이 시작된다》 챕터 및 전체 서재 검색...',
+      getLocalItems: () =>
+        chapters.map((ch, idx) => ({
+          title: `${ch.badge} · ${ch.title}`,
+          sub: ch.tldr || ch.shortTitle || '',
+          badge: '이 책 챕터',
+          keywords: `${ch.badge} ${ch.shortTitle} ${ch.title} ${ch.tldr || ''}`.toLowerCase(),
+          onSelect: () => scrollToChapter(idx)
+        }))
+    });
+
+    f.initPWA('../sw.js');
   }
 
   const initialHash = location.hash.replace('#', '');

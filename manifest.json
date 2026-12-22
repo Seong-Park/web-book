@@ -1,0 +1,19 @@
+{
+  "name": "북피드 서재 — 10대 분야 지식 웹북",
+  "short_name": "북피드 서재",
+  "description": "매일 업데이트되는 10대 정보전달 분야 원문·오픈소스 기반 인터랙티브 지식 웹북 서재",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1e40af",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
