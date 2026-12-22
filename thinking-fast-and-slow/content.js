@@ -491,6 +491,44 @@ window.BOOK_DATA = {
     }
   ],
 
+  excerpts: [
+    {
+      location: '원서 1부 7장 (WYSIATI) · 2002 노벨상 강연 1부',
+      quote: '직관적 판단은 지금 머릿속에 쉽게 떠오르는 특징에 의해 좌우되며, 접근성이 낮은 중요한 정보는 대부분 무시된다. 안타깝게도 가장 쉽게 떠오르는 정보가 좋은 결정에 가장 관련 있는 정보라는 보장은 없다.',
+      original: 'Highly accessible features will influence decisions, while features of low accessibility will be largely ignored. Unfortunately, there is no reason to believe that the most accessible features are also the most relevant to a good decision. (Nobel Lecture, 2002)',
+      why: '《생각에 관한 생각》 1부 전체를 관통하는 WYSIATI(네가 보는 게 전부다) 원리의 학술적 원형이다. 원서를 직접 읽는다면 7장 〈성급한 결론 기계〉를 반드시 펼쳐 "증거의 질이 아니라 이야기의 매끄러움이 확신을 만든다"는 논증을 확인해야 한다.',
+      sourceNote: '원저자 공식 공개 논문 발췌 (2002 Nobel Prize Lecture) + 원서 필독 지점'
+    },
+    {
+      location: '원서 2부 15장 (린다 문제) · 기저율과 대표성',
+      quote: '두 가지 구체적 조건이 겹친 사건은 그럴듯한 이야기를 만들수록 머릿속에서 더 진실처럼 느껴지지만, 확률의 수학 법칙상 결코 단일 사건보다 높을 수 없다.',
+      original: '원서 필독 구간: Part II, Ch. 14–16 (Tom W’s Specialty, Linda: Less Is More, Causes Trump Statistics)',
+      why: '카너먼과 트버스키의 휴리스틱 연구 중 가장 충격적인 실험들이 몰려 있는 구간이다. 특히 16장 〈인과관계가 통계를 이긴다〉의 택시 색깔 기저율 문제는 통계 직관을 평생 교정해 주는 필독 대목이다.',
+      sourceNote: '공정 이용 핵심 요지 + 원서 2부 필독 장 안내'
+    },
+    {
+      location: '원서 3부 23장 (외부 관점) · 계획 오류',
+      quote: '우리가 직접 참여하는 프로젝트의 내부 스토리만 들여다보면 낙관적 시나리오에 갇힌다. 현실적 예측은 오직 유사한 과거 사례의 분포를 보는 외부 관점에서 시작된다.',
+      original: '원서 필독 구간: Part III, Ch. 22–23 (Expert Intuition & The Outside View)',
+      why: '카너먼 본인이 이끌던 교과서 집필 프로젝트가 2년 예상에서 8년으로 늘어난 실화가 담긴 장이다. 사업 계획·일정 추정·투자 심사에 종사하는 독자라면 23장만큼은 원서로 정독할 가치가 충분하다.',
+      sourceNote: '공정 이용 핵심 요지 + 원서 3부 필독 장 안내'
+    },
+    {
+      location: '원서 4부 26장 (전망 이론) · 2002 노벨상 강연 4부',
+      quote: '인간의 지각은 절대값이 아니라 기준점 대비 변화와 차이에 민감하도록 설계되어 있다. 경제적 효용 역시 최종 자산 상태가 아니라 현재 보유 수준에서의 이득과 손실로 평가된다.',
+      original: 'Perception is reference-dependent... Bernoulli’s error — the assumption that the carriers of utility are final states — is not restricted to decision making under risk. (Nobel Lecture, 2002)',
+      why: '2002년 노벨경제학상의 직접적 수상 업적인 전망 이론의 핵심 명제다. 원서 26장 〈전망 이론〉과 29장 〈4분면 패턴〉은 손실 회피와 위험 태도 역전을 이해하기 위해 반드시 읽어야 할 심장부다.',
+      sourceNote: '원저자 공식 공개 논문 발췌 (2002 Nobel Prize Lecture) + 원서 필독 지점'
+    },
+    {
+      location: '원서 5부 35·38장 (두 자아와 초점 착각)',
+      quote: '인생에서 그 무엇도, 네가 그것에 대해 생각하고 있는 순간만큼 중요하지는 않다.',
+      original: 'Nothing in life is as important as you think it is, while you are thinking about it. (Ch. 38, Thinking About Life)',
+      why: '책의 마지막을 장식하는 가장 유명한 한 문장이다. 대장 내시경 실험(35장)이 보여주는 기억 자아의 왜곡과 더불어, 우리가 왜 소득·환경 변화가 가져다줄 행복을 늘 과대평가하는지 단숨에 꿰뚫는다.',
+      sourceNote: '공정 이용 대표 단문 인용 + 원서 5부 필독 장 안내'
+    }
+  ],
+
   appendix: {
     tldr: '행동경제학과 인지심리학의 핵심 용어 10개 복습, 5문항 완독 퀴즈, 그리고 노벨상 수상 강연·학술 검증 출처 목록이다.',
     glossary: [

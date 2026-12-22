@@ -122,7 +122,53 @@
     `
   });
 
-  (book.chapters || []).forEach((ch) => chapters.push(ch));
+  // Insert body chapters, placing dedicated Must-Read Excerpts section right before playbook (or after body)
+  const rawChapters = book.chapters || [];
+  const excerptsData = Array.isArray(book.excerpts) && book.excerpts.length ? book.excerpts : null;
+
+  function buildExcerptsChapter(items) {
+    const cardsHtml = items
+      .map(
+        (ex, i) => `
+        <article class="excerpt-card" data-excerpt-idx="${i}">
+          <span class="excerpt-loc">${esc(ex.location || `핵심 발췌 ${i + 1}`)}</span>
+          <p class="excerpt-text">“${esc(ex.quote)}”</p>
+          ${ex.original ? `<p class="excerpt-orig">${esc(ex.original)}</p>` : ''}
+          <div class="excerpt-why"><strong>왜 반드시 읽어야 하는가:</strong> ${esc(ex.why)}</div>
+          <div class="excerpt-foot">
+            <span class="excerpt-ref-note">${esc(ex.sourceNote || (book.sourceTier === 'original' ? '퍼블릭 도메인 원문 발췌' : '공정 이용 핵심 구절 및 원서 필독 지점'))}</span>
+            <button type="button" class="quote-copy-btn excerpt-copy-btn" data-copy-text="${esc(`“${ex.quote}” — ${book.author}, 《${book.title}》 (${ex.location || ''})`)}">${ICONS.copy} <span>발췌 복사</span></button>
+          </div>
+        </article>`
+      )
+      .join('');
+
+    return {
+      id: 'excerpts',
+      badge: '핵심 발췌',
+      shortTitle: '반드시 읽어야 할 핵심 대목',
+      title: '이 책에서 반드시 읽어야 할 핵심 발췌',
+      engTitle: 'Must-Read Passages & Key Reading Map',
+      readTime: '4분',
+      tldr:
+        book.sourceTier === 'original'
+          ? '원문 전체에서 사상의 정수가 응축된 결정적 구절들을 장·절 출처와 함께 엄선해 원문·번역·해설로 묶었다.'
+          : '저작권을 준수하는 범위에서 저자의 핵심 논지가 응축된 대표 문장과 공개 강연 원문, 그리고 원서에서 반드시 직접 펼쳐 읽어야 할 핵심 장을 정리했다.',
+      html: `<div class="excerpt-stack">${cardsHtml}</div>`
+    };
+  }
+
+  let excerptsInserted = false;
+  rawChapters.forEach((ch) => {
+    if (excerptsData && !excerptsInserted && ch.id === 'playbook') {
+      chapters.push(buildExcerptsChapter(excerptsData));
+      excerptsInserted = true;
+    }
+    chapters.push(ch);
+  });
+  if (excerptsData && !excerptsInserted) {
+    chapters.push(buildExcerptsChapter(excerptsData));
+  }
 
   if (book.appendix) {
     const app = book.appendix;
@@ -590,6 +636,20 @@
     });
     bq.appendChild(document.createElement('br'));
     bq.appendChild(btn);
+  });
+
+  chapterContainer.querySelectorAll('.excerpt-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const shareStr = btn.dataset.copyText || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareStr).catch(() => {});
+      }
+      const sp = btn.querySelector('span');
+      if (sp) {
+        sp.textContent = '복사됨';
+        setTimeout(() => { sp.textContent = '발췌 복사'; }, 1800);
+      }
+    });
   });
 
   if (window.WebBookWidgets) {

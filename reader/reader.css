@@ -926,6 +926,77 @@ img { max-width: 100%; display: block; }
 .quiz-feedback { margin: 10px 0 0; font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; display: none; word-break: keep-all; }
 .quiz-feedback.show { display: block; }
 
+/* Must-Read Excerpt Cards (Bookstore / Kindle Popular Highlights Style) */
+.excerpt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 1.5em 0 2em;
+}
+
+.excerpt-card {
+  padding: 22px 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+}
+
+.excerpt-loc {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--bg-accent-soft);
+  padding: 3px 9px;
+  border-radius: 5px;
+  margin-bottom: 12px;
+}
+
+.excerpt-text {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.06em;
+  line-height: 1.72;
+  color: var(--text);
+  word-break: keep-all;
+}
+
+.excerpt-orig {
+  margin: 0 0 14px;
+  font-size: 0.84rem;
+  color: var(--text-faint);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.excerpt-why {
+  padding: 12px 15px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  word-break: keep-all;
+  margin-bottom: 12px;
+}
+
+.excerpt-why strong {
+  color: var(--text);
+}
+
+.excerpt-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.excerpt-ref-note {
+  font-size: 0.76rem;
+  color: var(--text-faint);
+}
+
 /* Glossary & Refs */
 .glossary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 1.4em 0 2em; }
 .glossary-card { padding: 16px; border-radius: var(--radius-sm); background: var(--bg-subtle); border: 1px solid var(--border); }

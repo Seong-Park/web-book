@@ -497,6 +497,44 @@ window.BOOK_DATA = {
     }
   ],
 
+  excerpts: [
+    {
+      location: '제1편 시계편(始計篇) 26절 · Laying Plans §26',
+      quote: '전쟁터에 나가기 전 묘당(본부)에서 계산했을 때 이길 조건이 많은 쪽이 승리하고, 계산이 적은 쪽은 패배한다. 하물며 계산조차 하지 않는 쪽이야 말할 것도 없다.',
+      original: 'Now the general who wins a battle makes many calculations in his temple ere the battle is fought. The general who loses a battle makes but few calculations beforehand.',
+      why: '손자병법 13편 전체를 여는 핵심 전제다. 승패는 현장의 운이나 용기가 아니라 실행 이전의 냉정한 사전 분석(오사 칠계)에서 이미 결정된다는 전략적 합리주의를 가장 명쾌하게 보여준다.',
+      sourceNote: '퍼블릭 도메인 원문 발췌 (Project Gutenberg #132, Lionel Giles)'
+    },
+    {
+      location: '제2편 작전편(作戰篇) 6절 · Waging War §6',
+      quote: '전쟁이 오래 끌어서 나라에 이익이 된 사례는 역사상 아직까지 단 한 번도 없었다.',
+      original: 'There is no instance of a country having benefited from prolonged warfare.',
+      why: '장기전과 소모전이 승자마저 내부에서 고갈시킨다는 경제학적 통찰이다. 스타트업의 현금 소진 관리, 치킨게임 회피, 프로젝트 손절 기준 설계에 그대로 적용되는 불멸의 원칙이다.',
+      sourceNote: '퍼블릭 도메인 원문 발췌 (Project Gutenberg #132, Lionel Giles)'
+    },
+    {
+      location: '제3편 모공편(謀攻篇) 2절 · Attack by Stratagem §2',
+      quote: '백 번 싸워 백 번 이기는 것이 최선 중의 최선이 아니다. 싸우지 않고 적의 저항을 꺾는 것이야말로 최선 중의 최선이다.',
+      original: 'Hence to fight and conquer in all your battles is not supreme excellence; supreme excellence consists in breaking the enemy’s resistance without fighting.',
+      why: '손자병법이 단순한 전투 기술서가 아니라 최고의 평화적·경제적 전략서로 평가받는 결정적 구절이다. 정면 충돌 대신 기획·포지셔닝·동맹으로 판 자체를 바꾸는 상위 전략을 일깨운다.',
+      sourceNote: '퍼블릭 도메인 원문 발췌 (Project Gutenberg #132, Lionel Giles)'
+    },
+    {
+      location: '제4편 군형편(軍形篇) 1~2절 · Tactical Dispositions §1–2',
+      quote: '옛날 잘 싸우는 자는 먼저 자신이 패배하지 않을 태세를 갖춘 뒤, 상대가 패배할 빈틈을 기다렸다. 패배하지 않는 것은 나에게 달려 있으나, 상대를 이기는 기회는 상대에게 달려 있다.',
+      original: 'The good fighters of old first put themselves beyond the possibility of defeat, and then waited for an opportunity of defeating the enemy.',
+      why: '통제 가능한 방어선(기본기·안전마진)과 통제 불가능한 외부 기회를 완벽히 분리한 문장이다. 투자·경영·커리어 모두에서 "먼저 살아남는 구조"를 만드는 선승구전의 핵심이다.',
+      sourceNote: '퍼블릭 도메인 원문 발췌 (Project Gutenberg #132, Lionel Giles)'
+    },
+    {
+      location: '제6편 허실편(虛實篇) 29~31절 · Weak Points and Strong §29–31',
+      quote: '병법의 형세는 물과 같다. 물은 높은 곳을 피해 낮은 곳으로 흐르듯, 전략 역시 단단한 곳을 피하고 빈틈을 친다. 물이 지형에 따라 흐름을 바꾸듯, 승리하는 자는 상대의 변화에 맞춰 형태를 바꾼다.',
+      original: 'Water shapes its course according to the nature of the ground over which it flows; the soldier works out his victory in relation to the foe whom he is facing.',
+      why: '고정된 공식이나 과거의 성공 방식에 갇히지 않고, 시장과 상대의 변화에 맞춰 유연하게 적응하면서 약점에 집중하는 기민함의 본질을 가장 아름답게 표현한 대목이다.',
+      sourceNote: '퍼블릭 도메인 원문 발췌 (Project Gutenberg #132, Lionel Giles)'
+    }
+  ],
+
   appendix: {
     tldr: '《손자병법》 13편 핵심 용어 10개 복습, 5문항 완독 퀴즈, 그리고 조사에 직접 활용한 퍼블릭 도메인 원문·학술 참고 자료 목록이다.',
     glossary: [

@@ -229,6 +229,16 @@ if (!fs.existsSync(booksPath)) {
         }
       }
 
+      if (!Array.isArray(data.excerpts) || data.excerpts.length < 3) {
+        fail(`${prefix} BOOK_DATA.excerpts needs at least 3 must-read passages`);
+      } else {
+        data.excerpts.forEach((ex, ei) => {
+          if (!ex.location || !ex.quote || !ex.why) {
+            fail(`${prefix} BOOK_DATA.excerpts[${ei}] requires location, quote, and why`);
+          }
+        });
+      }
+
       const app = data.appendix;
       if (!app) {
         fail(`${prefix} BOOK_DATA.appendix is required`);
