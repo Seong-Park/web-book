@@ -311,5 +311,215 @@ window.LIBRARY_BOOKS = [
     summary:
       '밀어야 할지 당겨야 할지 헷갈리는 문은 누구의 잘못인가? 노먼 도어부터 7단계 행동 사이클, 슬립과 착오, 되돌리기(Undo)와 인간 중심 디자인(HCD) 5대 원칙까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
     tags: ['UX디자인', '인지과학', '인간공학', 'HCD', '도널드노먼']
+  },
+  {
+    slug: 'master-algorithm',
+    path: './master-algorithm/',
+    number: '015',
+    title: '마스터 알고리즘: 머신러닝은 어떻게 모든 것을 바꾸는가',
+    subtitle: 'The Master Algorithm: How the Quest for the Ultimate Learning Machine Will Remake Our World (2015)',
+    author: '페드로 도밍고스 (Pedro Domingos)',
+    year: '2015',
+    categoryId: 'tech-ai',
+    category: 'AI · 테크 · 미래학',
+    readTime: '약 45분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-24',
+    sourceTier: 'oss',
+    visualMotif: 'orbit',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '세상에 존재하는 모든 지식, 그리고 인류가 앞으로 발견할 모든 지식은 단 하나의 보편적 학습 알고리즘으로 데이터로부터 유도될 수 있다.',
+    summary:
+      '컴퓨터에 명령어를 일일이 코딩하던 시대를 지나, 데이터가 스스로 프로그램을 짜내는 머신러닝의 시대가 열렸다. 기호주의(역연역법), 연결주의(역전파), 진화주의(유전 프로그래밍), 베이즈주의(확률 갱신), 유추주의(서포트 벡터 머신)라는 5대 학파의 오랜 쟁투를 해부하고, 논리와 신경망, 확률을 단 하나의 수학적 틀로 아우르는 마르코프 논리 네트워크와 마스터 알고리즘의 비전을 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['머신러닝', '인공지능', '마스터알고리즘', '딥러닝', '컴퓨터과학']
+  },
+  {
+    slug: 'selfish-gene',
+    path: './selfish-gene/',
+    number: '016',
+    title: '이기적 유전자',
+    subtitle: 'The Selfish Gene (1976 / 30th Anniversary Edition)',
+    author: '리처드 도킨스 (Richard Dawkins)',
+    year: '1976',
+    categoryId: 'science',
+    category: '자연과학 · 우주 · 뇌',
+    readTime: '약 50분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-24',
+    sourceTier: 'oss',
+    visualMotif: 'constellation',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '우리는 유전자의 기계로 만들어졌고 밈의 기계로 교화되었다. 그러나 우리에게는 우리의 창조자에게 반역할 수 있는 힘이 있다. 지구상에서 오직 인간만이 이기적 유전자의 독재에 맞서 싸울 수 있다.',
+    summary:
+      '사람은 왜 존재하는가? 다윈의 자연선택을 유전자 단위로 깊숙이 파고들어 생물학의 지평을 뒤흔든 20세기 고전이다. 40억 년 전 원시 수프와 불멸의 코일, 메이너드 스미스의 매-비둘기 게임과 ESS, 해밀턴의 규칙(rB > C)과 일벌의 75% 근친도, 그리고 문화적 복제자 밈(Meme)과 인간의 반역까지 번역투 없는 유시민식 의역 문어체로 깊이 있게 풀어냈다.',
+    tags: ['진화생물학', '이기적유전자', '도킨스', '게임이론', '밈']
+  },
+  {
+    slug: 'power-of-habit',
+    path: './power-of-habit/',
+    number: '017',
+    title: '습관의 힘',
+    subtitle: 'The Power of Habit: Why We Do What We Do in Life and Business (2012)',
+    author: '찰스 두히그 (Charles Duhigg)',
+    year: '2012',
+    categoryId: 'psychology',
+    category: '심리 · 인지 · 행동',
+    readTime: '약 45분 (전 7장 + 실전 가이드·부록)',
+    addedDate: '2026-12-24',
+    sourceTier: 'oss',
+    visualMotif: 'waves',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '우리가 매일 내리는 결정의 40% 이상은 이성적 판단이 아니라 무의식적인 습관이다. 신호·반복행동·보상의 삼각 고리를 장악하는 사람만이 삶과 조직의 경로를 바꾼다.',
+    summary:
+      '기억을 잃은 사내 유진 폴리와 MIT 쥐 미로 실험이 밝혀낸 기저핵의 비밀부터 알코아를 5배 성장시킨 폴 오닐의 핵심 습관, 스타벅스 바리스타의 감정 통제 루틴(LATTE 법칙), 타깃의 임신 예측 알고리즘, 그리고 나쁜 습관을 해체하는 4단계 실전 행동 지침까지 유시민식 의역 문어체로 깊이 있게 풀어냈다.',
+    tags: ['습관', '행동과학', '기저핵', '의지력', '루틴']
+  },
+  {
+    slug: 'capital-in-the-twenty-first-century',
+    path: './capital-in-the-twenty-first-century/',
+    number: '018',
+    title: '21세기 자본',
+    subtitle: 'Capital in the Twenty-First Century (2013)',
+    author: '토마 피케티 (Thomas Piketty)',
+    year: '2013',
+    categoryId: 'economics',
+    category: '경제 · 금융 · 자본',
+    readTime: '약 50분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-24',
+    sourceTier: 'oss',
+    visualMotif: 'strata',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '자본수익률(r)이 경제성장률(g)을 앞지르는 한, 과거에 축적된 부는 노동으로 얻는 소득을 언제나 압도한다. 민주주의가 자본을 투명하게 규제하지 않는다면 우리는 다시 19세기 세습 자본주의의 늪으로 되돌아간다.',
+    summary:
+      '300년의 방대한 세무 기록이 밝힌 불평등의 본원적 동학! 자본수익률(r)과 경제성장률(g)의 역사적 격차, 20세기 중반 평등이라는 거대한 착시, 발자크 소설 속 라스티냐크의 딜레마, 슈퍼경영자의 지대 추구와 글로벌 누진 자본세 처방까지 번역투 없는 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['토마피케티', '불평등', '자본론', '세습자본주의', '글로벌자본세']
+  },
+  {
+    slug: 'zero-to-one',
+    path: './zero-to-one/',
+    number: '019',
+    title: '제로 투 원: 스탠퍼드 대학교의 전설적인 창업 강의',
+    subtitle: 'Zero to One: Notes on Startups, or How to Build the Future (2014)',
+    author: '피터 틸 (Peter Thiel with Blake Masters)',
+    year: '2014',
+    categoryId: 'business',
+    category: '비즈니스 · 전략 · 혁신',
+    readTime: '약 45분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-24',
+    sourceTier: 'oss',
+    visualMotif: 'prism',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '행복한 기업은 모두 다르다. 저마다 독점적 가치를 창출했기 때문이다. 반면 불행한 기업은 모두 똑같다. 출혈 경쟁에서 벗어나지 못했기 때문이다.',
+    summary:
+      '남의 성공 방식을 모방해 1을 n으로 늘리는 수평적 세계화로는 한계에 부딪힌다. 완전경쟁의 함정과 창조적 독점의 가치, 벤처 투자를 지배하는 거듭제곱 법칙, 숨겨진 비밀을 찾는 법, 라스트 무버 어드밴티지, 기계와 인간의 상호 보완, 그리고 스타트업 7대 질문 체크리스트까지 유시민식 의역 문어체로 깊이 있게 풀어냈다.',
+    tags: ['스타트업', '피터틸', '창조적독점', '거듭제곱법칙', '비즈니스전략']
+  },
+  {
+    slug: 'sapiens',
+    path: './sapiens/',
+    number: '020',
+    title: '사피엔스: 유인원에서 사이보그까지, 인간 역사의 대담하고 위대한 질문',
+    subtitle: 'Sapiens: A Brief History of Humankind (2011/2014)',
+    author: '유발 하라리 (Yuval Noah Harari)',
+    year: '2011',
+    categoryId: 'history',
+    category: '역사 · 지정학 · 문명',
+    readTime: '약 50분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-24',
+    sourceTier: 'oss',
+    visualMotif: 'arch',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '별 볼 일 없던 유인원 사피엔스가 지구의 지배자가 된 비결은 신화와 법인, 화폐와 국가처럼 눈에 보이지 않는 허구를 믿고 대규모로 협력하는 놀라운 능력에 있었다.',
+    summary:
+      '우리는 어떻게 나약한 유인원에서 지구의 주인이 되었는가? 7만 년 전 인지혁명이 빚어낸 상상의 질서부터, 밀이 인간을 길들였다는 농업혁명의 덫, 화폐·제국·종교의 3대 보편 질서, 그리고 과학혁명과 자본주의를 거쳐 스스로 신이 되려는 호모 데우스의 문턱까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['문명사', '인지혁명', '상상질서', '농업혁명', '유발하라리']
+  },
+  {
+    slug: 'on-liberty-mill',
+    path: './on-liberty-mill/',
+    number: '021',
+    title: '자유론',
+    subtitle: 'On Liberty (1859)',
+    author: '존 스튜어트 밀 (John Stuart Mill)',
+    year: '1859',
+    categoryId: 'philosophy',
+    category: '철학 · 사상 · 사회',
+    readTime: '약 45분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-24',
+    sourceTier: 'original',
+    visualMotif: 'compass',
+    badge: '원전 대조 · 의역 심층판',
+    featuredQuote:
+      '문명사회에서 개인의 자유에 간섭할 수 있는 유일한 근거는 오직 타인에게 가해지는 피해를 막는 일뿐이다. 자기 자신에 대해, 곧 자신의 몸과 마음에 대해 개인은 주권자다.',
+    summary:
+      '인간 사회가 개인의 자유를 억압할 수 있는 유일한 경계선은 어디인가? 위해 원칙과 자기관련 행위의 사적 자치, 법률보다 무서운 다수의 폭정과 관습의 독재, 단 한 사람의 반론도 침묵시켜서는 안 되는 3대 논증, 인간은 기계가 아니라 나무라는 개별성의 가치, 그리고 후견주의 관료제의 위험까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['자유론', '존스튜어트밀', '위해원칙', '다수의폭정', '개별성', '표현의자유']
+  },
+  {
+    slug: 'emperor-of-all-maladies',
+    path: './emperor-of-all-maladies/',
+    number: '022',
+    title: '암: 만병의 황제의 역사',
+    subtitle: 'The Emperor of All Maladies: A Biography of Cancer (2010)',
+    author: '싯다르타 무케르지 (Siddhartha Mukherjee)',
+    year: '2010',
+    categoryId: 'health',
+    category: '건강 · 의학 · 생명',
+    readTime: '약 50분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-24',
+    sourceTier: 'oss',
+    visualMotif: 'helix',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '암은 우리 자신의 일그러진 거울이다. 암세포는 정상 세포보다 더 잘 자라고, 더 끈질기게 살아남으며, 더 완벽하게 진화한다.',
+    summary:
+      '암은 외부에서 침입한 이민족이 아니라 정상 세포의 생존과 분열 본능이 비틀린 내면의 복제품이다. 시드니 파버의 엽산 길항제와 백혈병 첫 관해, 홀스테드의 비극적 근치 유방절제술과 버나드 피셔의 무작위 대조시험, 메리 래스커의 암과의 전쟁, 발암유전자와 p53의 발견, 그리고 글리벡 표적치료와 공존의 지혜까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['암의역사', '종양학', '분자생물학', '의학사', '유전체학']
+  },
+  {
+    slug: 'clean-code',
+    path: './clean-code/',
+    number: '023',
+    title: '클린 코드: 애자일 소프트웨어 장인 정신',
+    subtitle: 'Clean Code: A Handbook of Agile Software Craftsmanship (2008)',
+    author: '로버트 C. 마틴 (Robert C. Martin)',
+    year: '2008',
+    categoryId: 'engineering',
+    category: '소프트웨어 · 시스템 · 수학',
+    readTime: '약 45분 (전 7장 + 실전 가이드·부록)',
+    addedDate: '2026-12-24',
+    sourceTier: 'oss',
+    visualMotif: 'grid',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '나중은 결코 오지 않는다. 마감 압박을 핑계로 나쁜 코드를 방치하는 순간 르블랑의 법칙이 작동하여 생산성은 바닥으로 곤두박질친다.',
+    summary:
+      '나쁜 코드가 어떻게 회사를 무너뜨리는지 생생한 비극에서 출발해 르블랑의 법칙, 의도를 밝히는 이름 짓기, 한 가지만 하는 작은 함수, 주석이라는 실패의 고백, null 방지와 경계 보호, 그리고 FIRST 단위 테스트와 보이즈카우트 규칙까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['클린코드', '소프트웨어장인정신', '리팩터링', '단위테스트', '애자일']
+  },
+  {
+    slug: 'tufte-visual-display',
+    path: './tufte-visual-display/',
+    number: '024',
+    title: '양적 정보의 시각적 표시',
+    subtitle: 'The Visual Display of Quantitative Information (1983)',
+    author: '에드워드 터프티 (Edward Tufte)',
+    year: '1983',
+    categoryId: 'culture-design',
+    category: '디자인 · 건축 · 미디어',
+    readTime: '약 40분 (전 7장 + 실전 가이드·부록)',
+    addedDate: '2026-12-24',
+    sourceTier: 'oss',
+    visualMotif: 'bauhaus',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '그래픽의 본령은 데이터를 화려하게 치장하는 데 있지 않다. 정보를 전하지 않는 모든 군더더기를 지워내고 숫자가 스스로 말하게 만드는 데 있다.',
+    summary:
+      '현대 통계 시각화의 문법을 바꾼 에드워드 터프티의 기념비적 고전이다. 데이터 잉크 비율의 법칙, 망막을 어지럽히는 차트정크와 3D 오리 장식의 추방, 수치를 왜곡하는 거짓 계수(Lie Factor) 공식, 역사상 최고의 그래픽인 미나르의 나폴레옹 원정 지도와 존 스노의 콜레라 지도, 초소형 고밀도 스파크라인까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['데이터시각화', '에드워드터프티', '정보디자인', '차트정크', '스파크라인']
   }
 ];
