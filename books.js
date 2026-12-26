@@ -731,5 +731,215 @@ window.LIBRARY_BOOKS = [
     summary:
       '내용이라는 달콤한 고깃덩어리에 취해 기술의 형식이 뇌를 개조하는 본질을 잊지 마라. "미디어는 메시지다"라는 불멸의 선언부터 핫&쿨 미디어, 나르키소스식 신체 절단과 마비, 인쇄술이 낳은 선형적 인간과 민족주의, 전파망이 불러온 지구촌의 재부족화와 AI 시대 감각 주권 수호 5대 지침까지 유시민식 의역 문어체로 깊이 있게 풀어냈다.',
     tags: ['미디어의이해', '마셜매클루언', '미디어생태학', '지구촌', '커뮤니케이션']
+  },
+  {
+    slug: 'life-3-0',
+    path: './life-3-0/',
+    number: '035',
+    title: '라이프 3.0',
+    subtitle: 'Life 3.0: Being Human in the Age of Artificial Intelligence (2017)',
+    author: '맥스 테그마크 (Max Tegmark)',
+    year: '2017',
+    categoryId: 'tech-ai',
+    category: 'AI · 테크 · 미래학',
+    readTime: '약 45분 (전 7장 + 실전·부록)',
+    addedDate: '2026-12-26',
+    sourceTier: 'oss',
+    visualMotif: 'circuit',
+    badge: '미래생명연구소 검증 · 의역 심층판',
+    featuredQuote:
+      '고도 인공지능이 불러올 진짜 공포는 기계의 악의가 아니라 탁월한 능력이다. 기계의 목표가 인간의 가치와 단 한 뼘이라도 어긋나 있다면 인류는 돌이킬 수 없는 곤경에 빠진다.',
+    summary:
+      '생명은 단백질과 유전자의 굴레를 벗어나 소프트웨어와 하드웨어를 스스로 재설계하는 생명 3.0의 문턱에 섰다. 오메가 팀의 프로메테우스 사고실험, 기저 물질 독립성, 지능 폭발의 12가지 미래 시나리오, 종이클립 극대화기와 목표 정렬, 아실로마 AI 23개 원칙과 100억 년 우주적 미래까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['인공지능', 'AGI', '초지능', '맥스테그마크', '목표정렬', '아실로마원칙']
+  },
+  {
+    slug: 'double-helix',
+    path: './double-helix/',
+    number: '036',
+    title: '이중나선',
+    subtitle: 'The Double Helix: A Personal Account of the Discovery of the Structure of DNA (1968)',
+    author: '제임스 왓슨 (James D. Watson)',
+    year: '1968',
+    categoryId: 'science',
+    category: '자연과학 · 우주 · 뇌',
+    readTime: '약 58분 (전 6장 + 실전·부록)',
+    addedDate: '2026-12-26',
+    sourceTier: 'oss',
+    visualMotif: 'helix',
+    badge: '캐번디시 연구소 DNA 검증 · 의역 심층판',
+    featuredQuote:
+      '두 개의 수소결합으로 묶인 아데닌-티민 쌍이 구아닌-시토신 쌍과 기하학적으로 완벽히 동일한 모양을 이룬다는 사실을 깨달은 순간, 의심은 순수한 환희로 바뀌었다.',
+    summary:
+      '케임브리지 펍과 연구실을 오가며 지핀 청년들의 집념이 20세기 분자생물학의 신기원을 열기까지의 전 과정을 유시민식 의역 문어체로 복원했다. 물리학과 유전학의 통섭, 라이너스 폴링의 삼중나선 오판, 로절린드 프랭클린의 51번 X선 사진, 그리고 카드보드 염기쌍의 완벽한 대칭에 얽힌 지적 드라마를 깊이 있게 탐구한다.',
+    tags: ['이중나선', 'DNA', '분자생물학', '제임스왓슨', '프랜시스크릭', '유전학', '과학사']
+  },
+  {
+    slug: 'atomic-habits',
+    path: './atomic-habits/',
+    number: '037',
+    title: '아주 작은 습관의 힘',
+    subtitle: 'Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones (2018)',
+    author: '제임스 클리어 (James Clear)',
+    year: '2018',
+    categoryId: 'psychology',
+    category: '심리 · 인지 · 행동',
+    readTime: '약 45분 (전 7장 + 핵심 발췌·실전 워크북·부록)',
+    addedDate: '2026-12-26',
+    sourceTier: 'oss',
+    visualMotif: 'waves',
+    badge: '행동과학 연구 검증 · 의역 심층판',
+    featuredQuote:
+      '목표를 높이지 마라. 시스템의 수준을 높여라. 사람은 목표의 수준까지 올라가는 것이 아니라, 자신이 갖춘 시스템의 수준까지 내려앉는다.',
+    summary:
+      '기적은 하루아침의 결단이 아니라 매일 1%의 사소한 개선을 축적하는 시스템에서 피어난다. 1% 복리 공식, 결과가 아닌 정체성 중심의 습관, 행동 변화의 4대 법칙(분명함·매력·쉬움·만족), 골디락스 법칙과 지루함을 이겨내는 전문가의 근성까지 유시민식 의역 문어체로 깊이 있게 풀어냈다.',
+    tags: ['습관', '행동심리학', '정체성', '시스템사고', '생산성']
+  },
+  {
+    slug: 'theory-of-the-leisure-class',
+    path: './theory-of-the-leisure-class/',
+    number: '038',
+    title: '유한계급론',
+    subtitle: 'The Theory of the Leisure Class: An Economic Study of Institutions (1899)',
+    author: '소스타인 베블런 (Thorstein Veblen)',
+    year: '1899',
+    categoryId: 'economics',
+    category: '경제 · 금융 · 자본',
+    readTime: '약 45분 (전 6장 + 실전·부록)',
+    addedDate: '2026-12-26',
+    sourceTier: 'original',
+    visualMotif: 'scales',
+    badge: '1899년 원문 기반 · 의역 심층판',
+    featuredQuote:
+      '재산 소유의 밑바닥에 자리 잡은 근본 동기는 모방이다. 재산의 소유는 단순한 생계 수단을 넘어 명예를 안겨주며, 그것은 남보다 우월하다는 사실을 드러내는 차별적 징표다.',
+    summary:
+      '인간은 왜 쓸모없는 낭비에 열광하고, 가난한 이들은 왜 기득권을 흠모하며 보수적이 되는가? 1899년 도금시대의 광란 속에서 신고전파의 "합리적 인간" 가설을 비웃으며 야만적 약탈 본능, 금전적 모방, 과시적 여가와 과시적 소비, 그리고 베블런 효과까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['제도경제학', '베블런효과', '과시적소비', '과시적여가', '금전적모방', '사회학']
+  },
+  {
+    slug: 'effective-executive',
+    path: './effective-executive/',
+    number: '039',
+    title: '효과적인 경영자',
+    subtitle: 'The Effective Executive: The Definitive Guide to Getting the Right Things Done (1967)',
+    author: '피터 드러커 (Peter F. Drucker)',
+    year: '1967',
+    categoryId: 'business',
+    category: '비즈니스 · 전략 · 혁신',
+    readTime: '약 50분 (전 7장 + 실전 점검표·부록)',
+    addedDate: '2026-12-26',
+    sourceTier: 'oss',
+    visualMotif: 'prism',
+    badge: '드러커 경영학 검증 · 의역 심층판',
+    featuredQuote:
+      '능률이 일을 올바르게 하는 기술이라면 효과성은 애초에 올바른 일을 골라내는 안목이다. 지식근로자는 수동적 노동자가 아니라 스스로 목표를 세우는 경영자여야 한다.',
+    summary:
+      '지식사회에서 경영자의 가치는 분주함이 아니라 올바른 과업을 찾아내는 효과성에 있다. 대체 불가능한 희소 자원인 시간 관리, 좁은 직무를 넘어 조직의 결실을 응시하는 공헌의 시선, 주정뱅이 그랜트 장군을 기용한 링컨의 강점 중심 인사, 과거의 낡은 성공을 도려내는 체계적 폐기, 그리고 만장일치를 경계하는 5단계 의사결정까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['피터드러커', '자기경영', '지식근로자', '의사결정', '시간관리']
+  },
+  {
+    slug: 'peloponnesian-war',
+    path: './peloponnesian-war/',
+    number: '040',
+    title: '펠로폰네소스 전쟁사',
+    subtitle: 'History of the Peloponnesian War (기원전 5세기경)',
+    author: '투키디데스 (Thucydides)',
+    year: '기원전 5세기경',
+    categoryId: 'history',
+    category: '역사 · 지정학 · 문명',
+    readTime: '약 55분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-26',
+    sourceTier: 'original',
+    visualMotif: 'compass',
+    badge: '고전 원문 기반 · 의역 심층판',
+    featuredQuote:
+      '전쟁을 불가피하게 만든 참된 원인은, 겉으로 내세운 명분 뒤에 숨어 있던 아테네의 패권 성장과 그로 인해 스파르타의 마음에 깊이 뿌리내린 두려움이었다.',
+    summary:
+      '신화와 신탁의 시대를 끝내고 인간의 공포·명예·이익이라는 세 가지 본성으로 국제정치와 문명의 충돌을 해부한 인류 최초의 과학적 역사서다. 20년 망명길에 오른 아테네 장군 투키디데스가 남긴 ‘영원한 자산’을 바탕으로, 투키디데스의 함정과 페리클레스의 전몰장병 추모사, 아테네 페스트와 도덕 붕괴, 멜로스 섬의 냉혹한 힘의 대화, 그리고 시칠리아 원정 참사까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['투키디데스', '지정학', '국제정치', '민주주의', '역사고전']
+  },
+  {
+    slug: 'eichmann-in-jerusalem',
+    path: './eichmann-in-jerusalem/',
+    number: '041',
+    title: '예루살렘의 아이히만',
+    subtitle: 'Eichmann in Jerusalem: A Report on the Banality of Evil (1963)',
+    author: '한나 아렌트 (Hannah Arendt)',
+    year: '1963',
+    categoryId: 'philosophy',
+    category: '철학 · 사상 · 사회',
+    readTime: '약 45분 (전 7장 + 실전·부록)',
+    addedDate: '2026-12-26',
+    sourceTier: 'oss',
+    visualMotif: 'pillar',
+    badge: '정치철학 및 홀로코스트 재판 검증 · 의역 심층판',
+    featuredQuote:
+      '인류 역사상 가장 무서운 악은 피에 굶주린 악마나 광신도가 아니라, 생각하기를 멈추고 조직의 명령에 맹목적으로 순응한 지극히 평범한 관료의 손에서 완성되었다.',
+    summary:
+      '1961년 예루살렘 법정의 유리 상자에 앉은 평범한 나치 관료 아돌프 아이히만을 통해 파헤친 악의 본질. 타인의 입장에서 생각할 줄 모르는 순전한 무사유와 양심을 마취시킨 관청 상투어의 언어 규칙, 그리고 복종은 곧 공모라는 준엄한 도덕적 진실을 유시민식 의역 문어체로 깊이 있게 풀어낸다.',
+    tags: ['한나아렌트', '악의평범성', '무사유', '홀로코스트', '정치철학', '관료주의']
+  },
+  {
+    slug: 'outlive-attia',
+    path: './outlive-attia/',
+    number: '042',
+    title: '아웃라이브',
+    subtitle: 'Outlive: The Science and Art of Longevity (2023)',
+    author: '피터 아티아 (Peter Attia)',
+    year: '2023',
+    categoryId: 'health',
+    category: '건강 · 의학 · 생명',
+    readTime: '약 50분 (전 7장 + 핵심 발췌·실전 점검표·부록)',
+    addedDate: '2026-12-26',
+    sourceTier: 'oss',
+    visualMotif: 'leaf',
+    badge: '존스홉킨스 의학 3.0 장수과학 검증 · 의역 심층판',
+    featuredQuote:
+      '수명의 연장만으로는 결코 축복이 될 수 없다. 삶의 마지막 10년을 지적 명민함과 활력, 정서적 평온으로 채우는 건강수명이야말로 장수 의학이 향해야 할 참된 목적지다.',
+    summary:
+      '존스홉킨스 출신 외과의사 피터 아티아가 밝혀낸 의학 3.0의 장수 혁명. 벼랑 끝에서 그물을 던지는 사후 치료를 벗어나, 심혈관 질환·암·알츠하이머·대사 파탄의 싹을 수십 년 전부터 잘라내는 선제적 예방법을 제시한다. 조기 사망 위험을 80% 낮추는 최대산소섭취량(VO2 Max)과 존 2 미토콘드리아 훈련, 노년 낙상을 막는 원심성 근력과 백세인 10종 경기까지 유시민식 의역 문어체로 깊이 있게 풀어낸다.',
+    tags: ['아웃라이브', '피터아티아', '장수의학', '의학3.0', 'VO2Max', '존2운동', '인슐린저항성', '건강수명']
+  },
+  {
+    slug: 'thinking-in-systems',
+    path: './thinking-in-systems/',
+    number: '043',
+    title: '시스템 사고의 기술',
+    subtitle: 'Thinking in Systems: A Primer (2008)',
+    author: '도넬라 메도우스 (Donella H. Meadows)',
+    year: '2008',
+    categoryId: 'engineering',
+    category: '소프트웨어 · 시스템 · 수학',
+    readTime: '약 45분 (전 7장 + 실전·부록)',
+    addedDate: '2026-12-26',
+    sourceTier: 'oss',
+    visualMotif: 'matrix',
+    badge: 'MIT 시스템 다이내믹스 검증 · 의역 심층판',
+    featuredQuote:
+      '시스템은 단순한 부품의 합이 아니다. 부분들이 서로 맺는 관계와 구조가 전체의 성격을 결정한다. 슬링키가 계단을 걸어 내려가는 힘은 손가락이 아니라 용수철 자체의 내적 구조에 깃들어 있다.',
+    summary:
+      '눈앞에 터진 사건에 일희일비하거나 사람을 탓해서는 복잡한 문제를 결코 풀 수 없다. 로마클럽의 《성장의 한계》 주역 도넬라 메도우스가 정립한 시스템 다이내믹스의 정수. 욕조 배관으로 이해하는 저류와 흐름, 강화와 균형 되먹임 루프의 춤, 샤워기 물온도 맞추다 화상 입는 지연의 비극, 공유지의 비극과 승자 독식의 덫, 그리고 사소한 매개변수를 넘어 패러다임을 전환하는 12가지 지렛대 포인트까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['시스템사고', '시스템다이내믹스', '도넬라메도우스', '되먹임루프', '지렛대포인트', '복잡계']
+  },
+  {
+    slug: 'ways-of-seeing',
+    path: './ways-of-seeing/',
+    number: '044',
+    title: '다른 방식으로 보기',
+    subtitle: 'Ways of Seeing (1972)',
+    author: '존 버거 (John Berger)',
+    year: '1972',
+    categoryId: 'culture-design',
+    category: '디자인 · 건축 · 미디어',
+    readTime: '약 45분 (전 6장 + 실전 가이드·부록)',
+    addedDate: '2026-12-26',
+    sourceTier: 'oss',
+    visualMotif: 'grid',
+    badge: 'BBC 미디어 문화 비평 검증 · 의역 심층판',
+    featuredQuote:
+      '남성은 행동하고 여성은 시선 앞에 선다. 남성은 여성을 바라보고, 여성은 남성의 눈에 자신이 어떻게 비치는지 스스로를 감시한다.',
+    summary:
+      '우리가 세상을 바라보는 방식은 순수한 시각 작용이 아니라 지배 계급의 권력과 사적 소유권, 성별 불평등이 오랜 세월 벼려온 역사적 구성물이다. 르네상스 원근법의 독점적 소실점과 유화 물감의 촉각적 물질성, 누드화의 관음증적 관습, 그리고 결핍과 선망(Glamour)을 파는 현대 상업 광고와 SNS의 위선까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['시각문화', '존버거', '미디어비평', '발터벤야민', '예술사회학']
   }
 ];
