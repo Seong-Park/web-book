@@ -521,5 +521,215 @@ window.LIBRARY_BOOKS = [
     summary:
       '현대 통계 시각화의 문법을 바꾼 에드워드 터프티의 기념비적 고전이다. 데이터 잉크 비율의 법칙, 망막을 어지럽히는 차트정크와 3D 오리 장식의 추방, 수치를 왜곡하는 거짓 계수(Lie Factor) 공식, 역사상 최고의 그래픽인 미나르의 나폴레옹 원정 지도와 존 스노의 콜레라 지도, 초소형 고밀도 스파크라인까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
     tags: ['데이터시각화', '에드워드터프티', '정보디자인', '차트정크', '스파크라인']
+  },
+  {
+    slug: 'weapons-of-math-destruction',
+    path: './weapons-of-math-destruction/',
+    number: '025',
+    title: '대량살상 수학무기',
+    subtitle: 'Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy (2016)',
+    author: '캐시 오닐 (Cathy O\'Neil)',
+    year: '2016',
+    categoryId: 'tech-ai',
+    category: 'AI · 테크 · 미래학',
+    readTime: '약 45분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-25',
+    sourceTier: 'oss',
+    visualMotif: 'matrix',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '수학적 모델은 신의 뜻이나 절대적 진리가 아니다. 수학이라는 언어로 표현된 누군가의 주관적인 의견일 뿐이다.',
+    summary:
+      '빅데이터 알고리즘은 객관적 진리인가, 불평등을 고착화하는 무기인가? 하버드 수학 박사이자 월가 퀀트 출신 캐시 오닐이 고발하는 대량살상 수학무기(WMD)의 3대 속성(불투명성·확장성·피해)부터 워싱턴 DC 교사 해고 사태, 범죄 예측 치안의 함정과 컨슈머 리포트 자동차 보험료 역전, 채용 AI의 차별, 알고리즘 감사와 데이터 히포크라테스 선서까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['빅데이터', '알고리즘윤리', 'AI불평등', '데이터과학', '사회학']
+  },
+  {
+    slug: 'cosmos-sagan',
+    path: './cosmos-sagan/',
+    number: '026',
+    title: '코스모스',
+    subtitle: 'Cosmos (1980)',
+    author: '칼 세이건 (Carl Sagan)',
+    year: '1980',
+    categoryId: 'science',
+    category: '자연과학 · 우주 · 뇌',
+    readTime: '약 50분 (전 6장 + 성찰·부록)',
+    addedDate: '2026-12-25',
+    sourceTier: 'oss',
+    visualMotif: 'orbit',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '코스모스는 과거에도 있었고 현재에도 있으며 미래에도 있을 그 모든 것이다. 우리는 별의 잔해에서 태어난 존재이며, 우주가 자기 자신을 이해하기 위해 빚어낸 사유의 기관이다.',
+    summary:
+      '인류는 광활한 우주의 바닷가에 선 작은 모래알에 지나지 않지만, 스스로를 사유하고 우주를 탐구하는 경이로운 생명이다. 138억 년 우주 달력의 마지막 10초에 등장한 인간, 에라토스테네스의 그림자 막대기와 케플러의 8분 오차, 보이저 골든 레코드와 드레이크 방정식, 그리고 헛소리 탐지 키트까지 번역투 없는 유시민식 의역 문어체로 깊이 있게 풀어냈다.',
+    tags: ['우주과학', '천문학', '칼세이건', '과학적회의주의', '창백한푸른점']
+  },
+  {
+    slug: 'nudge',
+    path: './nudge/',
+    number: '027',
+    title: '넛지: 똑똑한 선택을 이끄는 힘',
+    subtitle: 'Nudge: Improving Decisions About Health, Wealth, and Happiness (2008)',
+    author: '리처드 탈러 & 캐스 선스타인 (Richard H. Thaler & Cass R. Sunstein)',
+    year: '2008',
+    categoryId: 'psychology',
+    category: '심리 · 인지 · 행동',
+    readTime: '약 40분 (전 6장 + 실전·부록)',
+    addedDate: '2026-12-25',
+    sourceTier: 'oss',
+    visualMotif: 'waves',
+    badge: '행동경제학 · 데이터 시각화',
+    featuredQuote:
+      '중립적인 선택 설계란 세상 어디에도 존재하지 않는다. 금지하거나 강요하지 않고도 배치를 살짝 바꾸는 것만으로 사람들을 더 나은 삶으로 이끌 수 있다.',
+    summary:
+      '인간은 경제학 교과서 속 완벽한 이콘이 아니라 호머 심슨에 가깝다. 카페테리아의 음식 배치부터 오스트리아 장기기증 등록률 99%의 기본값 비밀, 퇴직연금 저축률을 4배 끌어올린 SMarT 프로그램, 암스테르담 공항 소변기의 가짜 파리와 다크 패턴을 막는 윤리적 방어선까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['행동경제학', '선택설계', '기본값', '자유주의적개입주의', '인지편향']
+  },
+  {
+    slug: 'das-kapital',
+    path: './das-kapital/',
+    number: '028',
+    title: '자본론: 정치경제학 비판',
+    subtitle: 'Das Kapital: Kritik der politischen Ökonomie (1867)',
+    author: '카를 마르크스 (Karl Marx)',
+    year: '1867',
+    categoryId: 'economics',
+    category: '경제 · 금융 · 자본',
+    readTime: '약 40분 (전 6장 + 실전·부록)',
+    addedDate: '2026-12-25',
+    sourceTier: 'original',
+    visualMotif: 'scales',
+    badge: '원문 기반 · 의역 심층판',
+    featuredQuote:
+      '자본주의적 생산양식이 지배하는 사회의 부는 거대한 상품의 집적으로 나타나며, 개개의 상품은 이러한 부의 기본 형태로 나타난다.',
+    summary:
+      '세포와도 같은 상품의 이중성과 화폐의 자본화, 노동력 착취의 비밀과 기계 대공업의 소외를 낱낱이 파헤친 카를 마르크스의 불멸의 고전. 잉여가치의 원천과 자본의 운동 법칙을 유시민식 의역 문어체로 깊이 있게 풀어냈다.',
+    tags: ['마르크스', '자본론', '노동가치론', '잉여가치', '정치경제학']
+  },
+  {
+    slug: 'practice-of-management',
+    path: './practice-of-management/',
+    number: '029',
+    title: '경영의 실제',
+    subtitle: 'The Practice of Management (1954)',
+    author: '피터 드러커 (Peter F. Drucker)',
+    year: '1954',
+    categoryId: 'business',
+    category: '비즈니스 · 전략 · 혁신',
+    readTime: '약 45분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-25',
+    sourceTier: 'oss',
+    visualMotif: 'prism',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '기업의 목적을 정의하는 유효한 설명은 오직 하나뿐이다. 바로 고객을 창조하는 일이다. 마케팅과 혁신만이 성과를 낳고, 나머지 모든 활동은 비용일 뿐이다.',
+    summary:
+      '경영은 단순한 돈벌이 기술이나 기계식 행정 관리가 아니라 인간과 사회를 작동시키는 실천적 인문학이다. 이윤 극대화 도그마를 넘어선 고객의 창조, 공급자 시각을 깨뜨리는 사명의 질문, 감시와 통제를 대체하는 목표관리와 자기통제(MBO), 기능적 전문가주의를 경계하는 세 석공의 우화, 그리고 포드의 독단에 맞선 GM 알프레드 슬론의 연방적 분권화까지 피터 드러커 경영 사상의 원천을 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['경영학', '피터드러커', '목표관리', 'MBO', '고객창조', '분권화', '리더십']
+  },
+  {
+    slug: 'prisoners-of-geography',
+    path: './prisoners-of-geography/',
+    number: '030',
+    title: '지리의 힘',
+    subtitle: 'Prisoners of Geography: Ten Maps That Explain Everything About the World (2015)',
+    author: '팀 마샬 (Tim Marshall)',
+    year: '2015',
+    categoryId: 'history',
+    category: '역사 · 지정학 · 문명',
+    readTime: '약 50분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-25',
+    sourceTier: 'oss',
+    visualMotif: 'compass',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '우리가 사는 세상을 움직이는 지도자들은 이념이나 기술의 발전으로 모든 한계를 뛰어넘었다고 믿고 싶어 한다. 그러나 그들이 어떤 정치를 펴든, 결국 산맥과 강과 바다라는 지리의 차가운 쇠창살에 갇힌 죄수일 뿐이다.',
+    summary:
+      '국가 지도자의 이념보다 질긴 것은 발밑에 놓인 산맥과 강의 숙명이다. 2,000km 북유럽 평원의 방어 취약성과 크림반도 부동항에 얽힌 러시아의 콤플렉스, 아시아의 수탑 티베트와 제1도련선 돌파에 나선 중국, 양대 대양과 2만 5천 km 미시시피 수운망의 축복을 누리는 미국, 사이크스-피코 협정이 찢어놓은 중동의 비극, 그리고 분절된 지형이 빚어낸 유럽의 국민국가 경쟁까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['지정학', '세계사', '국제정치', '지리의힘', '팀마샬']
+  },
+  {
+    slug: 'social-contract',
+    path: './social-contract/',
+    number: '031',
+    title: '사회계약론',
+    subtitle: 'Du contrat social; ou, Principes du droit politique (1762)',
+    author: '장 자크 루소 (Jean-Jacques Rousseau)',
+    year: '1762',
+    categoryId: 'philosophy',
+    category: '철학 · 사상 · 사회',
+    readTime: '약 45분 (전 7장 + 실전 가이드·부록)',
+    addedDate: '2026-12-25',
+    sourceTier: 'original',
+    visualMotif: 'pillar',
+    badge: '원전 완역 대조 · 의역 심층판',
+    featuredQuote:
+      '인간은 자유롭게 태어났으나 어디서나 쇠사슬에 묶여 있다. 정당한 권위는 오직 자유로운 합의에서 비롯되며, 스스로 만든 법에 복종하는 자만이 진정한 자유를 누린다.',
+    summary:
+      '왕권신수설과 봉건 신분제의 어둠을 찢고 주권재민의 횃불을 밝힌 장 자크 루소의 불멸의 원전이다. 자연 상태의 평화에서 사유재산과 불평등의 족쇄로 떨어진 인류의 비극, 사리사욕의 총합인 전체의지와 공동선을 지향하는 일반의지의 엄격한 구별, 주권의 양도 불가능성과 대의제의 함정, 그리고 권력의 필연적 부패를 막는 주권자 시민의 실천 지침까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['사회계약론', '루소', '일반의지', '주권재민', '정치철학']
+  },
+  {
+    slug: 'being-mortal',
+    path: './being-mortal/',
+    number: '032',
+    title: '어떻게 죽을 것인가',
+    subtitle: 'Being Mortal: Medicine and What Matters in the End (2014)',
+    author: '아툴 가완디 (Atul Gawande)',
+    year: '2014',
+    categoryId: 'health',
+    category: '건강 · 의학 · 생명',
+    readTime: '약 35분 (전 7장 + 실전·부록)',
+    addedDate: '2026-12-25',
+    sourceTier: 'oss',
+    visualMotif: 'leaf',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '우리의 궁극적 목표는 좋은 죽음이 아니라 마지막 순간까지 존엄한 삶을 사는 것이다.',
+    summary:
+      '외과의사 아툴 가완디가 파헤친 현대 의학의 맹점과 노화의 필연성. 무의미한 연명 치료의 감옥에서 벗어나 마지막 순간까지 인간으로서의 자율성과 품격을 지켜내는 길을 밝힌다.',
+    tags: ['호스피스', '노인의학', '연명의료', '존엄한죽음', '돌봄의철학']
+  },
+  {
+    slug: 'programming-pearls',
+    path: './programming-pearls/',
+    number: '033',
+    title: '생각하는 프로그래밍',
+    subtitle: 'Programming Pearls (1986/1999)',
+    author: '존 벤틀리 (Jon Bentley)',
+    year: '1986',
+    categoryId: 'engineering',
+    category: '소프트웨어 · 시스템 · 수학',
+    readTime: '약 45분 (전 7장 + 실전·부록)',
+    addedDate: '2026-12-25',
+    sourceTier: 'oss',
+    visualMotif: 'layers',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '최고의 소프트웨어 엔지니어는 키보드를 두드리기 전에 먼저 문제를 깊이 응시한다. 올바른 자료구조의 선택과 수학적 직관, 그리고 뒤통수 계산이 수천 줄의 복잡한 코드보다 훨씬 강력하다.',
+    summary:
+      '벨 연구소의 전설적 컴퓨터 과학자 존 벤틀리가 정리한 프로그래밍의 불멸의 고전. 1MB 메모리 제약을 뚫은 비트 벡터 정렬부터, 배열을 세 번 뒤집는 삼단 반전 회전, 페르미 추정을 활용한 뒤통수 계산, 그리고 90%의 프로그래머가 실수하는 이진 탐색의 엄밀한 루프 불변성 논증까지 생각하는 엔지니어의 참된 문제 해결 미학을 유시민식 의역 문어체로 깊이 있게 풀어낸다.',
+    tags: ['알고리즘', '자료구조', '페르미추정', '소프트웨어공학', '벨연구소', '성능최적화']
+  },
+  {
+    slug: 'understanding-media',
+    path: './understanding-media/',
+    number: '034',
+    title: '미디어의 이해: 인간의 확장',
+    subtitle: 'Understanding Media: The Extensions of Man (1964)',
+    author: '마셜 매클루언 (Marshall McLuhan)',
+    year: '1964',
+    categoryId: 'culture-design',
+    category: '디자인 · 건축 · 미디어',
+    readTime: '약 45분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-25',
+    sourceTier: 'oss',
+    visualMotif: 'grid',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '진짜 메시지는 그릇에 담긴 내용물이 아니라, 그 그릇이 인간의 감각 비율과 사회 관계망을 어떻게 송두리째 뒤바꾸어 놓는가에 있다.',
+    summary:
+      '내용이라는 달콤한 고깃덩어리에 취해 기술의 형식이 뇌를 개조하는 본질을 잊지 마라. "미디어는 메시지다"라는 불멸의 선언부터 핫&쿨 미디어, 나르키소스식 신체 절단과 마비, 인쇄술이 낳은 선형적 인간과 민족주의, 전파망이 불러온 지구촌의 재부족화와 AI 시대 감각 주권 수호 5대 지침까지 유시민식 의역 문어체로 깊이 있게 풀어냈다.',
+    tags: ['미디어의이해', '마셜매클루언', '미디어생태학', '지구촌', '커뮤니케이션']
   }
 ];
