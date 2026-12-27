@@ -962,5 +962,215 @@ window.LIBRARY_BOOKS = [
     summary:
       '피렌체 공화국의 외교관으로 일하다 고문당하고 농가로 쫓겨난 마키아벨리가 분열된 이탈리아를 외세에서 지키려 피를 토하듯 써 내려간 근대 정치학의 원전. 상상의 유토피아가 아니라 피와 욕망이 부딪치는 현실 정치를 맨눈으로 응시한다. 무장하지 않은 예언자의 파멸과 용병의 배신, 여우의 꾀와 사자의 힘, 아첨꾼을 가려내는 안목, 그리고 운명(포르투나)의 홍수 앞에 제방을 쌓는 역량(비르투)까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
     tags: ['군주론', '마키아벨리', '정치철학', '현실주의', '비르투', '포르투나', '리더십']
+  },
+  {
+    slug: 'human-compatible',
+    path: './human-compatible/',
+    number: '046',
+    title: '인공지능과 인류의 공존',
+    subtitle: 'Human Compatible: Artificial Intelligence and the Problem of Control',
+    author: '스튜어트 러셀 (Stuart Russell)',
+    year: '2019',
+    categoryId: 'tech-ai',
+    category: 'AI · 테크 · 미래학',
+    readTime: '약 40분 (전 7장 + 실전·부록)',
+    addedDate: '2026-12-28',
+    sourceTier: 'oss',
+    visualMotif: 'network',
+    badge: '데이터 시각화 · 인터랙티브',
+    featuredQuote:
+      '고정된 목적을 맹목적으로 추구하는 기계는 인간을 파멸로 이끈다. 기계가 자신의 무지를 인정하고 불확실성을 품을 때 비로소 인간과 공존할 수 있다.',
+    summary:
+      '세계적인 AI 교과서 저자 스튜어트 러셀이 파헤치는 인공지능 제어 문제의 본질. 고릴라의 비극과 미다스 왕의 함정을 넘어, 기계의 겸손과 선호 불확실성을 주춧돌 삼는 유익한 기계의 3원칙을 제시한다.',
+    tags: ['인공지능', 'AI안전', '가치정렬', '스튜어트러셀', '초지능']
+  },
+  {
+    slug: 'silent-spring',
+    path: './silent-spring/',
+    number: '047',
+    title: '침묵의 봄',
+    subtitle: 'Silent Spring (1962)',
+    author: '레이첼 카슨 (Rachel Carson)',
+    year: '1962',
+    categoryId: 'science',
+    category: '자연과학 · 우주 · 뇌',
+    readTime: '약 45분 (전 7장 + 실전·부록)',
+    addedDate: '2026-12-28',
+    sourceTier: 'oss',
+    visualMotif: 'wave',
+    badge: '데이터 시각화 · 생태 고전',
+    featuredQuote:
+      '참아야 하는 의무는 진실을 알아야 할 권리를 낳는다. 소수의 화학 카르텔이 독극물의 비를 뿌리며 침묵을 명령할 권리는 어디에도 없다.',
+    summary:
+      '화학 살충제 DDT가 초래한 생태계 파괴와 조류 절멸의 비극을 고발하며 현대 환경운동을 촉발한 레이첼 카슨의 불멸의 고전. 흙과 물, 유전자를 잇는 생명의 그물망을 복원하고 생물학적 방제라는 공존의 길을 제시한다.',
+    tags: ['환경학', '생태계', 'DDT', '레이첼카슨', '생물학적방제', '환경운동']
+  },
+  {
+    slug: 'the-crowd',
+    path: './the-crowd/',
+    number: '048',
+    title: '군중심리학',
+    subtitle: 'The Crowd: A Study of the Popular Mind (Psychologie des Foules, 1895)',
+    author: '귀스타브 르 봉 (Gustave Le Bon)',
+    year: '1895',
+    categoryId: 'psychology',
+    category: '심리 · 인지 · 행동',
+    readTime: '약 45분 (전 6장 + 프롤로그·실전 적용)',
+    addedDate: '2026-12-28',
+    sourceTier: 'original',
+    visualMotif: 'prism',
+    badge: '원문 기반 · 의역 심층판',
+    featuredQuote:
+      '조직된 군중의 일원이 되는 순간 인간은 문명의 사다리에서 몇 계단이나 아래로 굴러떨어진다. 홀로 있을 때는 교양 있는 개인이었을지 모르지만, 군중 속에 들어서면 본능에 따라 움직이는 야만인이 된다.',
+    summary:
+      '군중은 지혜로운 개인들의 합이 아니다. 사람이 무리 속에 섞이는 순간 이성의 고삐는 풀리고 맹목적인 무의식과 감정의 파도가 그 자리를 차지한다. 프랑스 대혁명과 파리 코뮌의 소용돌이에서 출발해 정신적 단일성의 법칙, 익명성과 감정 전염, 피암시성의 최면 상태, 잔혹성과 숭고한 영웅주의의 양면성, 논리를 비웃는 시각적 환상의 마력, 지도자의 3대 선동 기술(단언·반복·전염)과 위세(프레스티주), 그리고 배심원단과 의회의 평범성 축적까지 번역투 없는 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['군중심리학', '귀스타브르봉', '사회심리학', '집단정신', '카리스마', '대중선동', '집단사고']
+  },
+  {
+    slug: 'general-theory-keynes',
+    path: './general-theory-keynes/',
+    number: '049',
+    title: '고용, 이자 및 화폐의 일반이론',
+    subtitle: 'The General Theory of Employment, Interest and Money (1936)',
+    author: '존 메이너드 케인스 (John Maynard Keynes)',
+    year: '1936',
+    categoryId: 'economics',
+    category: '경제 · 금융 · 자본',
+    readTime: '약 50분 (전 6장 + 핵심 발췌·실전·부록)',
+    addedDate: '2026-12-28',
+    sourceTier: 'oss',
+    visualMotif: 'orbit',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '경제학자와 정치철학자의 사상은, 그것이 옳을 때나 그를 때나, 일반에 알려진 것보다 훨씬 강력하다. 실로 세상은 그 사상에 의해서만 지배된다고 해도 지나치지 않다. 어떠한 지적 영향에서도 완전히 벗어나 있다고 믿는 실무가도 대개는 이미 세상을 떠난 어떤 경제학자의 노예다.',
+    summary:
+      '공급이 스스로 수요를 만든다는 세이의 법칙을 무너뜨리고 현대 거시경제학을 탄생시킨 불멸의 고전. 대공황의 폐허 속에서 유효수요의 원리, 저축의 역설, 야성적 충동(Animal Spirits), 유동성 선호설과 승수효과를 밝혀내고 자본주의를 구출하기 위한 국가의 역할을 제시한 케인스의 대작을 유시민식 의역 문어체로 깊이 있게 풀어냈다.',
+    tags: ['거시경제학', '케인스', '대공황', '유효수요', '화폐금융']
+  },
+  {
+    slug: 'competitive-strategy',
+    path: './competitive-strategy/',
+    number: '050',
+    title: '경쟁 전략',
+    subtitle: 'Competitive Strategy: Techniques for Analyzing Industries and Competitors (1980)',
+    author: '마이클 포터 (Michael E. Porter)',
+    year: '1980',
+    categoryId: 'business',
+    category: '비즈니스 · 전략 · 혁신',
+    readTime: '약 50분 (전 7장 + 실전 점검표·부록)',
+    addedDate: '2026-12-28',
+    sourceTier: 'oss',
+    visualMotif: 'matrix',
+    badge: '하버드 전략 경영 고전 · 의역 심층판',
+    featuredQuote:
+      '전략의 본질은 경쟁자보다 잘하는 것이 아니라, 경쟁자와 다르게 행동하여 독창적인 가치를 만드는 데 있다. 무엇을 할 것인가뿐 아니라 무엇을 하지 않을 것인가를 선택하는 트레이드오프가 전략의 핵심이다.',
+    summary:
+      '남들을 모방해 1등이 되려는 전쟁은 출혈 소모전으로 끝난다. 하버드 비즈니스 스쿨 마이클 포터 교수가 산업조직론을 미시 경영에 접목해 정립한 불멸의 고전. 산업의 이익률을 지배하는 5대 경쟁 요인(신규 진입자, 구매자, 공급자, 대체재, 기존 경쟁자)의 해부, 원가 우위·차별화·집중화의 3대 본원적 전략, 이도 저도 아닌 어정쩡한 상태(Stuck in the Middle)의 함정, 경쟁자의 맹점을 찌르는 4대 축 분석, 그리고 진입과 퇴출 장벽의 동역학까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['경쟁전략', '마이클포터', '5Forces', '본원적전략', '차별화', '원가우위', '트레이드오프', '산업분석']
+  },
+  {
+    slug: 'democracy-in-america',
+    path: './democracy-in-america/',
+    number: '051',
+    title: '미국의 민주주의',
+    subtitle: 'Democracy in America (De la démocratie en Amérique, 1835)',
+    author: '알렉시 드 토크빌 (Alexis de Tocqueville)',
+    year: '1835',
+    categoryId: 'history',
+    category: '역사 · 지정학 · 문명',
+    readTime: '약 50분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-28',
+    sourceTier: 'original',
+    visualMotif: 'compass',
+    badge: '고전 원문 기반 · 의역 심층판',
+    featuredQuote:
+      '신분의 평등화는 신의 섭리가 이끄는 거스를 수 없는 역사의 대세다. 그러나 고립된 개인이 사적 안락에 취해 공공의 일에서 물러날 때, 민주주의는 전제군주보다 더 자애롭고 온순한 노예 상태를 낳는다.',
+    summary:
+      '스물다섯 살 프랑스 청년 토크빌이 구체제의 단두대 공포를 딛고 신대륙에서 목격한 인류 문명의 거대한 미래. 7백 년을 관통해 온 신분의 평등이라는 섭리적 대세 속에서, 뉴잉글랜드 타운십에서 싹튼 자유의 습속(Mœurs), 군주의 칼보다 무서운 여론의 전제와 정신의 침묵, 고립된 개인을 일으켜 세우는 자발적 결사의 기술과 올바르게 이해한 이기심, 그리고 다정한 어버이의 탈을 쓰고 시민을 아이로 길들이는 온정적 국가 독재의 위험까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['토크빌', '미국의민주주의', '정치철학', '지방자치', '다수의전제', '시민결사', '역사고전']
+  },
+  {
+    slug: 'plato-republic',
+    path: './plato-republic/',
+    number: '052',
+    title: '국가',
+    subtitle: 'The Republic (Politeia, c. 375 BC)',
+    author: '플라톤 (Plato)',
+    year: '기원전 375년경',
+    categoryId: 'philosophy',
+    category: '철학 · 사상 · 사회',
+    readTime: '약 50분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-28',
+    sourceTier: 'original',
+    visualMotif: 'pillar',
+    badge: '원문 기반 · 의역 심층판',
+    featuredQuote:
+      '철학자들이 왕이 되거나 지금의 군주들이 진정으로 철학을 공부하지 않는 한, 그리하여 정치권력과 지혜가 온전히 하나로 합쳐지지 않는 한 인류의 불행은 끝나지 않는다.',
+    summary:
+      '피레우스 항구 축제에서 던진 "올바름이란 무엇인가"라는 물음에서 출발해, "정의는 강자의 이익"이라는 트라시마코스의 도발과 보이지 않는 "기게스의 반지"가 던지는 인간 본성의 심연을 정면 돌파한다. 개인의 영혼을 비추는 거울로서의 이상 국가 설계, 이성·기개·욕망의 삼분설과 지혜·용기·절제·정의의 4주덕, 동굴의 비유와 좋음의 이데아, 선장과 선원의 알레고리를 통해 본 철인 통치론, 그리고 귀족정에서 참주정에 이르는 5단계 정치 퇴화사까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['국가', '플라톤', '소크라테스', '철인통치', '동굴의비유', '이데아', '기게스의반지', '정의론', '정치철학']
+  },
+  {
+    slug: 'why-zebras-dont-get-ulcers',
+    path: './why-zebras-dont-get-ulcers/',
+    number: '053',
+    title: '왜 얼룩말은 궤양에 걸리지 않는가',
+    subtitle: "Why Zebras Don't Get Ulcers: The Acclaimed Guide to Stress, Stress-Related Diseases, and Coping (1994)",
+    author: '로버트 새폴스키 (Robert M. Sapolsky)',
+    year: '1994',
+    categoryId: 'health',
+    category: '건강 · 의학 · 생명',
+    readTime: '약 45분 (전 7장 + 실전·부록)',
+    addedDate: '2026-12-28',
+    sourceTier: 'oss',
+    visualMotif: 'pulse',
+    badge: '인터랙티브 생체 도식 · 실전 점검표',
+    featuredQuote:
+      '얼룩말이 사자에게 쫓길 때 잠깐 켜는 비상 탈출 장치를, 현대인은 30년 만기 주택담보대출과 인간관계를 곱씹으며 몇 달씩 끄지 못한다. 만성 스트레스 질환은 위험 그 자체가 아니라, 멈추지 않는 방어 반응이 스스로의 신체를 갉아먹는 생물학적 자멸의 결과다.',
+    summary:
+      '스탠퍼드 대학교 신경생물학자 로버트 새폴스키가 세렝게티 야생 개코원숭이 무리 관찰과 최신 신경내분비학 연구를 교차하여 밝혀낸 만성 스트레스의 생물학. 사자에게 쫓길 때 가동되는 급성 투쟁-도피 회로를 현대의 심리사회적 불안에 쉼 없이 켜 둘 때 왜 혈관이 굳고 면역과 뇌세포가 무너지는지 규명하고, 회복 탄력성을 빚어내는 4대 심리·신체 방어 전략을 제시한다.',
+    tags: ['스트레스', '신경생물학', '코르티솔', 'HPA축', '개코원숭이', '심신의학']
+  },
+  {
+    slug: 'sicp',
+    path: './sicp/',
+    number: '054',
+    title: '컴퓨터 프로그램의 구조와 해석',
+    subtitle: 'Structure and Interpretation of Computer Programs (1984)',
+    author: '해럴드 아벨슨 · 제럴드 제이 서스먼 (Harold Abelson & Gerald Jay Sussman)',
+    year: '1984',
+    categoryId: 'engineering',
+    category: '소프트웨어 · 시스템 · 수학',
+    readTime: '약 50분 (전 7장 + 실전 점검표·부록)',
+    addedDate: '2026-12-28',
+    sourceTier: 'original',
+    visualMotif: 'circuit',
+    badge: 'MIT 오픈 교재 원문 기반 · 의역 심층판',
+    featuredQuote:
+      '프로그램은 사람이 읽도록 작성해야 하며, 컴퓨터가 실행하는 일은 부차적인 문제에 지나지 않는다. 모든 컴퓨터 프로그램은 인간의 마음속에서 잉태된 현실 과정의 모형이다.',
+    summary:
+      '컴퓨터 과학은 기계를 다루는 공학이 아니라 인간의 생각을 정밀하게 조직하고 복잡성을 통제하는 추상화의 예술이다. MIT 전설의 강의 6.001과 해럴드 아벨슨·제럴드 제이 서스먼의 불멸의 고전 SICP. 블랙박스 프로시저와 일급 함수 람다, 쌍(pair)과 처치 인코딩이 밝혀낸 데이터 추상화의 본질, 할당문(set!)이 몰고 온 시간의 족쇄를 지연 평가 스트림으로 구원하는 무상태 철학, 자신을 해석하는 언어 메타서큘러 인터프리터(eval-apply), 그리고 고수준 추상을 실리콘 레지스터 머신과 스택으로 연결하는 컴파일러 원리까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['SICP', '컴퓨터과학', 'Lisp', '함수형프로그래밍', '추상화', '인터프리터', '컴파일러', '아벨슨', '서스먼']
+  },
+  {
+    slug: 'work-of-art-benjamin',
+    path: './work-of-art-benjamin/',
+    number: '055',
+    title: '기계복제시대의 예술작품',
+    subtitle: 'The Work of Art in the Age of Mechanical Reproduction (Das Kunstwerk im Zeitalter seiner technischen Reproduzierbarkeit, 1935)',
+    author: '발터 벤야민 (Walter Benjamin)',
+    year: '1935',
+    categoryId: 'culture-design',
+    category: '디자인 · 건축 · 미디어',
+    readTime: '약 45분 (전 6장 + 실전 가이드·부록)',
+    addedDate: '2026-12-28',
+    sourceTier: 'original',
+    visualMotif: 'gallery',
+    badge: '원문 기반 · 의역 심층판',
+    featuredQuote:
+      '예술작품의 기술적 복제 가능성은 예술을 종교적 제의의 기생 상태에서 해방시켰다. 아우라의 몰락은 예술의 종말이 아니라, 예술의 실천이 정치에 바탕을 두게 되는 역사적 출발점이다.',
+    summary:
+      '나치의 망령이 유럽을 뒤덮던 1935년 파리의 망명지에서 발터 벤야민이 벼려낸 미디어 미학의 기념비적 원전. 사진과 영화의 대량 복제가 무너뜨린 예술의 신비로운 분위기(아우라)와 지금-여기의 유일무이성을 해부한다. 밀실의 제의 가치에서 광장의 전시 가치를 향한 대전환, 카메라가 포착한 광학적 무의식과 몽타주의 충격 효과, 몰입을 대신한 대중의 분산적 수용과 비판적 감정가의 탄생, 그리고 파시즘의 정치 심미화에 맞서 예술을 정치화하라는 서늘한 경고까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['발터벤야민', '아우라', '기계복제시대의예술작품', '미디어비평', '시각문화', '광학적무의식', '프랑크푸르트학파']
   }
 ];
