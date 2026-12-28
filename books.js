@@ -1172,5 +1172,216 @@ window.LIBRARY_BOOKS = [
     summary:
       '나치의 망령이 유럽을 뒤덮던 1935년 파리의 망명지에서 발터 벤야민이 벼려낸 미디어 미학의 기념비적 원전. 사진과 영화의 대량 복제가 무너뜨린 예술의 신비로운 분위기(아우라)와 지금-여기의 유일무이성을 해부한다. 밀실의 제의 가치에서 광장의 전시 가치를 향한 대전환, 카메라가 포착한 광학적 무의식과 몽타주의 충격 효과, 몰입을 대신한 대중의 분산적 수용과 비판적 감정가의 탄생, 그리고 파시즘의 정치 심미화에 맞서 예술을 정치화하라는 서늘한 경고까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
     tags: ['발터벤야민', '아우라', '기계복제시대의예술작품', '미디어비평', '시각문화', '광학적무의식', '프랑크푸르트학파']
+  },
+  {
+    slug: 'algorithms-to-live-by',
+    path: './algorithms-to-live-by/',
+    number: '056',
+    title: '알고리즘, 인생을 계산하다',
+    subtitle: 'Algorithms to Live By: The Computer Science of Human Decisions',
+    author: '브라이언 크리스천 & 톰 그리피스 (Brian Christian & Tom Griffiths)',
+    year: '2016',
+    categoryId: 'tech-ai',
+    category: 'AI · 테크 · 미래학',
+    readTime: '약 45분 (전 7장 + 실전 진단표·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'oss',
+    visualMotif: 'matrix',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '인간의 삶은 시간과 공간이라는 가혹한 제약에 얽매여 있다. 컴퓨터과학자들이 지난 반세기 동안 실리콘 칩의 좁은 메모리를 쥐고 씨름해 온 알고리즘은 기계의 작동 원리가 아니라, 유한한 생을 살아가는 인간의 곤경을 명쾌하게 풀어내는 삶의 지혜다.',
+    summary:
+      '저술가 브라이언 크리스천과 프린스턴 대학교 인지과학자 톰 그리피스가 컴퓨터과학의 핵심 알고리즘과 인간 의사결정의 딜레마를 결합하여 빚어낸 현대의 교양 명저. 케플러의 배우자 찾기와 집 구하기 딜레마를 푸는 37% 최적 정지 법칙, 단골집과 새로운 모험 사이의 긴장을 다루는 멀티암드 밴딧과 기틴스 지수, 어수선한 책상 위 서류 더미가 왜 최고의 검색 효율을 자랑하는지 증명하는 LRU 캐시 이론, 멀티태스킹의 늪인 스래싱을 이겨내는 스케줄링 수학, 그리고 과적합을 막고 불확실한 미래를 꿰뚫는 베이즈 단순함의 힘까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['알고리즘', '컴퓨터과학', '최적정지', '37퍼센트법칙', '기틴스지수', 'LRU캐시', '스케줄링', '베이즈규칙']
+  },
+  {
+    slug: 'brief-history-of-time',
+    path: './brief-history-of-time/',
+    number: '057',
+    title: '시간의 역사',
+    subtitle: 'A Brief History of Time: From the Big Bang to Black Holes',
+    author: '스티븐 호킹 (Stephen Hawking)',
+    year: '1988',
+    categoryId: 'science',
+    category: '자연과학 · 우주 · 뇌',
+    readTime: '약 45분 (전 7장 + 실전 점검표·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'oss',
+    visualMotif: 'orbit',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '우리가 마침내 우주의 온전한 법칙을 밝혀낸다면, 그 원리는 소수 학자의 전유물이 아니라 보통 사람들 모두가 폭넓게 이해할 수 있어야 한다. 그때에야 비로소 우리 모두는 왜 우리와 우주가 존재하는가라는 근원적 질문을 함께 논의할 수 있을 것이다. 그때 우리는 비로소 신의 마음을 알게 될 터이기 때문이다.',
+    summary:
+      '루게릭병의 절망과 침묵의 휠체어 위에서 스티븐 호킹이 벼려낸 현대 우주론의 기념비적 고전. 정적 우주관의 도그마를 무너뜨린 에드윈 허블의 적색편이 관측부터, 일반상대성이론이 부딪힌 한계이자 시공간의 출발점인 펜로즈-호킹 특이점 정리, 사건의 지평선에서 양자 요동이 빚어낸 호킹 복사와 블랙홀 증발, 엔트로피와 시간의 3대 화살, 그리고 시공간의 경계와 창조의 외부 손길을 지워낸 허수 시간 무경계 가설까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['스티븐호킹', '시간의역사', '빅뱅', '블랙홀', '호킹복사', '특이점정리', '양자우주론', '엔트로피']
+  },
+  {
+    slug: 'flow-csikszentmihalyi',
+    path: './flow-csikszentmihalyi/',
+    number: '058',
+    title: '몰입, 인생을 바꾸는 자기발견',
+    subtitle: 'Flow: The Psychology of Optimal Experience',
+    author: '미하이 칙센트미하이 (Mihaly Csikszentmihalyi)',
+    year: '1990',
+    categoryId: 'psychology',
+    category: '심리 · 인지 · 행동',
+    readTime: '약 50분 (전 7장 + 핵심 발췌·실전 워크북·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'oss',
+    visualMotif: 'waves',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '인간의 최적 경험은 수동적으로 찾아오지 않는다. 그것은 어떤 가치 있는 목표를 성취하고자 자신의 몸과 마음을 자발적인 한계까지 밀어붙일 때 피어난다.',
+    summary:
+      '2차 세계대전의 참화 속에서 사회적 지위와 재산을 잃고 무너져 내리는 인간 군상을 목격한 미하이 칙센트미하이가 반세기 동안 추적한 최적 경험(Flow)의 심리학. 외적 안락함이 결코 행복을 보장하지 못한다는 각성에서 출발하여, 인간 중추신경계의 초당 110비트 주의력 한계와 의식의 무질서(심리적 엔트로피)를 규명한다. 도전 과제의 난이도와 개인의 실력 역량이 맞물리는 4분면 매트릭스, 신체 감각과 상징 체계가 빚어내는 정신의 네겐트로피, 대규모 경험 표집법(ESM)이 폭로한 일의 역설, 그리고 활동 자체를 목적으로 삼아 일상을 축제로 바꾸는 자기목적적 인간(Autotelic Personality)의 지혜까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['몰입', '칙센트미하이', '최적경험', '긍정심리학', '주의력', '심리적엔트로피', '자기목적성']
+  },
+  {
+    slug: 'road-to-serfdom',
+    path: './road-to-serfdom/',
+    number: '059',
+    title: '노예의 길',
+    subtitle: 'The Road to Serfdom',
+    author: '프리드리히 하이에크 (Friedrich Hayek)',
+    year: '1944',
+    categoryId: 'economics',
+    category: '경제 · 금융 · 자본',
+    readTime: '약 45분 (전 7장 + 실전 점검표·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'oss',
+    visualMotif: 'compass',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '독일이 걸어간 전체주의의 파멸은 악마적 우연이 아니라, 선한 의도로 시작한 중앙 계획이 맺은 필연적 과실이었다. 노예의 길은 악마의 계략이 아니라, 선한 이상을 품은 보통 사람들의 열광을 발판 삼아 열린다.',
+    summary:
+      '1940년대 초 런던 공습의 화염 속에서 오스트리아 출신 경제학자 프리드리히 하이에크가 영국과 서구 지식인 사회를 향해 던진 서늘한 문명사적 경고. 파시즘과 나치즘은 자본주의의 필연적 붕괴가 아니라, 선한 의도로 포장된 국가 주도 기획 경제와 집단주의가 낳은 필연적 사생아임을 밝힌다. 수천만 개인의 삶과 현장에 흩어진 암묵지를 조율하는 자생적 가격 기구의 원리, 도로 표지판처럼 모두에게 예측 가능성을 부여하는 법의 지배의 본질, 집단주의 체제에서 파렴치한 자가 정상에 오르는 권력의 역선택 법칙, 그리고 현대 디지털 행정 국가의 계획 만능주의에 맞서는 7대 실천 점검표까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['하이에크', '노예의길', '자유주의', '자생적질서', '가격기구', '법의지배', '집단주의']
+  },
+  {
+    slug: 'blue-ocean-strategy',
+    path: './blue-ocean-strategy/',
+    number: '060',
+    title: '블루오션 전략',
+    subtitle: 'Blue Ocean Strategy: How to Create Uncontested Market Space',
+    author: 'W. 찬 김 & 르네 마보안 (W. Chan Kim & Renée Mauborgne)',
+    year: '2005',
+    categoryId: 'business',
+    category: '비즈니스 · 전략 · 혁신',
+    readTime: '약 50분 (전 7장 + 실전 진단·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'oss',
+    visualMotif: 'prism',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '경쟁에서 이기는 유일한 길은 경쟁자를 이기려는 시도를 멈추는 것이다. 경쟁에 매몰되지 않고 새로운 시장 공간을 창조할 때 경쟁은 저절로 무의미해진다.',
+    summary:
+      '피 튀기는 레드오션의 제로섬 혈투를 벗어나 누구도 손대지 않은 푸른 바다를 개척하는 가치 혁신의 바이블이다. 태양의 서커스와 옐로테일 와인의 탄생, 차별화와 저비용의 동시 달성 원리, 전략 캔버스와 ERRC 4가지 행동 프레임워크, 시장 경계를 허무는 6가지 통로, 비고객 3계층 공략 및 공정한 절차(Fair Process)까지 유시민식 의역 문어체로 깊이 있게 풀어냈다.',
+    tags: ['블루오션', '경영전략', '가치혁신', '전략캔버스', '비즈니스']
+  },
+  {
+    slug: 'why-nations-fail',
+    path: './why-nations-fail/',
+    number: '061',
+    title: '국가는 왜 실패하는가',
+    subtitle: 'Why Nations Fail: The Origins of Power, Prosperity, and Poverty',
+    author: '대런 애쓰모글루 & 제임스 로빈슨 (Daron Acemoglu & James A. Robinson)',
+    year: '2012',
+    categoryId: 'history',
+    category: '역사 · 지정학 · 문명',
+    readTime: '약 50분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'oss',
+    visualMotif: 'network',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '국가의 번영과 빈곤을 가르는 결정적 요인은 지리나 기후, 인종이나 문화가 아니라 사회를 지배하는 제도다. 권력이 다원적으로 분산되고 사유재산권이 보장되는 포용적 제도는 번영을 낳지만, 소수 엘리트가 부와 권력을 독점하는 착취적 제도는 필연적으로 국가를 실패와 빈곤의 나락으로 몰아넣는다.',
+    summary:
+      '가난한 나라는 게으르거나 무지해서 가난한 것이 아니다. 사막 철조망 하나로 소득이 세 배 갈라진 노갈레스, 남북한의 극단적 격차, 흑사병 이후 갈라진 서유럽과 동유럽, 그리고 산업혁명의 요람이 된 영국의 명예혁명을 넘나들며 제도가 국가의 운명을 결정한다는 사실을 2024년 노벨경제학상 수상 원전 이론과 유시민식 의역 문어체로 깊이 있게 규명했다.',
+    tags: ['제도경제학', '국가실패', '포용적제도', '창조적파괴', '노벨경제학상', '정치경제학']
+  },
+  {
+    slug: 'theory-of-justice-rawls',
+    path: './theory-of-justice-rawls/',
+    number: '062',
+    title: '정의론',
+    subtitle: 'A Theory of Justice',
+    author: '존 롤스 (John Rawls)',
+    year: '1971',
+    categoryId: 'philosophy',
+    category: '철학 · 사상 · 사회',
+    readTime: '약 48분 (전 7장 + 실천 편 + 부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'oss',
+    visualMotif: 'scales',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '사상 체계의 제1덕목이 진리이듯, 사회 제도의 제1덕목은 정의다. 각 개인은 사회 전체의 복지라는 명분으로도 결코 짓밟을 수 없는 정의에 바탕을 둔 불가침성을 지닌다.',
+    summary:
+      '다수의 행복을 위해 소수의 권리를 희생시킬 수 있는가? 하버드의 과묵한 거인 존 롤스가 공리주의의 안락함에 던진 세기적 도전장. 무지의 베일, 정의의 두 원칙, 차등의 원칙과 최소극대화(Maximin), 반성적 평형까지 우리 삶의 불평등과 능력주의를 통찰하는 현대 정치철학의 최고 고전을 유시민식 의역 문어체로 깊이 있게 풀어냈다.',
+    tags: ['정의론', '존롤스', '무지의베일', '차등의원칙', '정치철학', '공정', '능력주의']
+  },
+  {
+    slug: 'brain-that-changes-itself',
+    path: './brain-that-changes-itself/',
+    number: '063',
+    title: '기적을 부르는 뇌',
+    subtitle: 'The Brain That Changes Itself: Stories of Personal Triumph from the Frontiers of Brain Science',
+    author: '노먼 도이지 (Norman Doidge)',
+    year: '2007',
+    categoryId: 'health',
+    category: '건강 · 의학 · 생명',
+    readTime: '약 50분 (전 7장 + 실천 점검표·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'oss',
+    visualMotif: 'helix',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '우리는 눈으로 보는 것이 아니라 뇌로 보며, 귀로 균형을 잡는 것이 아니라 뇌로 균형을 잡는다. 뇌는 고정된 기계가 아니라 스스로 구조와 기능을 바꾸는 유기체다.',
+    summary:
+      '인간의 뇌는 유년기가 지나면 배선이 끝나 손상 시 복구할 수 없는 단단한 기계라는 수백 년 의학 도그마를 무너뜨린 뇌과학의 고전. 혀로 균형을 되찾은 여인, 마비된 팔을 살려낸 강제유도운동치료(CIMT), 피아노를 상상하는 것만으로 운동 피질을 넓힌 하버드 실험 등을 통해 생각과 훈련이 뇌세포의 물리적 배선을 직접 바꾸는 신경가소성(Neuroplasticity)의 기적과 가소성의 역설을 유시민식 의역 심층 문어체로 해설한다.',
+    tags: ['신경가소성', '뇌과학', '신경재활', '감각대체', '학습과기억', '인지과학', '의학고전']
+  },
+  {
+    slug: 'how-to-solve-it',
+    path: './how-to-solve-it/',
+    number: '064',
+    title: '어떻게 문제를 풀 것인가',
+    subtitle: 'How to Solve It: A New Aspect of Mathematical Method',
+    author: '조지 폴리아 (George Pólya)',
+    year: '1945',
+    categoryId: 'engineering',
+    category: '소프트웨어 · 시스템 · 수학',
+    readTime: '약 54분 (전 7장 + 실전 점검표·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'oss',
+    visualMotif: 'mesh',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '문제를 채 이해하기도 전에 계산에 덤벼드는 자는 목적지도 모르면서 노를 젓는 뱃사공과 같다. "미지의 것은 무엇인가?", "전에 비슷한 문제를 본 적이 있는가?"라는 소박한 질문을 던질 때, 생각의 안개가 걷히고 해법의 사다리가 놓인다.',
+    summary:
+      '1945년 프린스턴 대학 출판부에서 출간된 이래 100만 부 넘게 판매되며 전 세계 수학자와 공학자, 교육자의 사고방식을 바꾼 조지 폴리아의 불멸의 고전. 유클리드식 완성된 증명 뒤에 숨겨진 발견과 탐색의 사다리를 복원한다. 문제의 이해, 계획의 수립, 계획의 실행, 반성으로 이어지는 4단계 발견법과 알렉산드리아 파푸스의 거꾸로 풀기, 발명가의 역설을 유시민식 의역 문어체로 깊이 있게 풀어낸 심층 웹북.',
+    tags: ['문제해결', '발견술', '조지폴리아', '수학적사고', '알고리즘', '디버깅', '인지과학']
+  },
+  {
+    slug: 'death-and-life-of-cities',
+    path: './death-and-life-of-cities/',
+    number: '065',
+    title: '미국 대도시의 죽음과 삶',
+    subtitle: 'The Death and Life of Great American Cities',
+    author: '제인 제이콥스 (Jane Jacobs)',
+    year: '1961',
+    categoryId: 'culture-design',
+    category: '디자인 · 건축 · 미디어',
+    readTime: '약 45분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'oss',
+    visualMotif: 'layers',
+    badge: '오픈소스 검증 · 의역 심층판',
+    featuredQuote:
+      '도시는 도면 위의 차가운 기하학이 아니라 보도 위에서 수많은 시민이 엮어내는 살아 숨 쉬는 유기체다. 도시를 살리는 힘은 거대한 불도저가 아니라 길 위의 무수한 시선과 복합적인 다양성에 있다.',
+    summary:
+      '도시는 도면 위의 추상적 기하학이 아니라 보도 위의 살아 숨 쉬는 유기체다. 로버트 모지스의 불도저에 맞서 거리의 눈(Eyes on the Street)과 보도의 발레를 지켜낸 제인 제이콥스의 고전. 복합 용도·짧은 블록·낡은 건물·밀도라는 다양성 4대 조건부터 자동차의 침식과 공원의 역설, 실전 골목 점검표까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
+    tags: ['도시계획', '제인제이콥스', '거리의눈', '보도생태계', '건축사회학']
   }
 ];
+
