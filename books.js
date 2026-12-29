@@ -1511,6 +1511,27 @@ window.LIBRARY_BOOKS = [
     tags: ['마틴파울러', '켄트벡', '리팩터링', '코드악취', '소프트웨어공학', '테스트주도개발', '클린코드', '객체지향']
   },
   {
+    slug: 'design-for-the-real-world',
+    path: './design-for-the-real-world/',
+    number: '076',
+    title: '인간을 위한 디자인',
+    subtitle: 'Design for the Real World: Human Ecology and Social Change (1971)',
+    author: '빅터 파파넥 (Victor Papanek)',
+    year: '1971',
+    categoryId: 'culture-design',
+    category: '디자인 · 건축 · 미디어',
+    readTime: '약 55분 (전 7장 + 실전 점검표·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'oss',
+    visualMotif: 'bauhaus',
+    badge: '오픈소스 검증 · 사회적 디자인의 고전',
+    featuredQuote:
+      '모든 사람은 디자이너다. 우리가 어떤 행위를 계획하고 실행하여 원하는 결과를 얻고자 할 때 우리는 이미 디자인을 하고 있다. 디자이너의 가장 큰 죄악은 쓸모없는 소비를 부추기는 일이다.',
+    summary:
+      '디자인을 단순한 상품 치장이나 자본의 마케팅 도구로 전락시킨 산업 문명에 철퇴를 가한 생태학적·사회적 디자인의 고전. 오스트리아 출신의 미국 디자이너 빅터 파파넥은 지구 자원의 유한성과 제3세계, 장애인, 빈곤층의 진짜 필요(Need)를 외면한 채 소비자의 덧없는 욕망(Want)만을 자극하는 상업주의 디자인을 고발하고, 9센트짜리 깡통 라디오와 생태학적 적정 기술을 통해 디자인의 사회적 책임을 역설했다.',
+    tags: ['빅터파파넥', '인간을위한디자인', '적정기술', '생태학적디자인', '기능콤플렉스', '텔레시스', '바이오닉스', '유니버설디자인', '사회적십일조']
+  },
+  {
     slug: 'summa-theologiae-aquinas',
     path: './summa-theologiae-aquinas/',
     number: '077',

@@ -294,8 +294,12 @@ window.BOOK_DATA = {
         <p>
           제임스는 자아를 분석하는 데 그치지 않고 인간이 느끼는 행복과 좌절의 비밀을 명쾌한 수학적 비율로 압축해 냈다.
           그것이 바로 오늘날까지 널리 인용되는 제임스의 <mark class="hl">자존감 공식</mark>이다.
+        </p>
+        <blockquote>
+          “자존감(Self-Esteem) = 성공(Success) ÷ 욕망(Pretensions)”
+        </blockquote>
+        <p>
           자존감은 성공의 크기를 허황된 욕망의 크기로 나눈 값이다.
-          $$\text{자존감(Self-Esteem)} = \frac{\text{성공(Success)}}{\text{욕망(Pretensions)}}$$
           이 공식은 삶의 근본적인 지혜를 건넨다.
           자존감을 높이는 길은 오직 두 가지뿐이다.
           분자인 성공을 키우거나, 분모인 욕망과 허세를 줄이는 것이다.
