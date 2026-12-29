@@ -1404,6 +1404,26 @@ window.LIBRARY_BOOKS = [
     summary:
       '서기 397년, 북아프리카 히포의 주교 아우구스티누스가 신 앞에서 자기 영혼의 어둠과 회심을 낱낱이 해부한 서양 최초의 내면 자서전이자 신학·철학의 기념비. 열여섯 살 배 서리 사건에서 꿰뚫은 금지된 욕망과 사랑의 질서(Ordo Amoris), 마니교를 넘어선 ‘선의 결여(Privatio Boni)’, 밀라노 정원의 분열된 의지, 기억의 광대한 궁전, 그리고 현대 물리학까지 사로잡은 제11권 ‘시간이란 무엇인가’까지 원문 기반으로 깊이 있게 읽는다.',
     tags: ['신학', '아우구스티누스', '고백록', '사랑의질서', '선의결여', '시간철학', '자유의지', '은총']
+  },
+  {
+    slug: 'computing-machinery-and-intelligence',
+    path: './computing-machinery-and-intelligence/',
+    number: '067',
+    title: '계산 기계와 지능',
+    subtitle: 'Computing Machinery and Intelligence (1950)',
+    author: '앨런 튜링 (Alan Turing)',
+    year: '1950',
+    categoryId: 'tech-ai',
+    category: 'AI · 테크 · 미래학',
+    readTime: '약 45분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'original',
+    visualMotif: 'orbit',
+    badge: '원문 기반 · AI 역사상 최고의 논문',
+    featuredQuote:
+      '기계가 생각할 수 있는가라는 원래 질문은 너무 무의미해서 토론할 가치조차 없다. 중요한 것은 기계가 인간과 구별할 수 없을 만큼 지적으로 행동할 수 있는가이다.',
+    summary:
+      '1950년 철학 학술지 《마인드(Mind)》에 발표된 인공지능 역사상 가장 위대한 논문. 튜링은 ‘기계가 생각할 수 있는가’라는 모호한 형이상학적 질문을 ‘모방 게임(튜링 테스트)’이라는 명쾌한 조작적 질문으로 바꾸고, 당대 종교·철학·수학계가 제기한 9가지 반론(신학적 반론, 러브레이스 백작부인의 반론, 불완전성 정리, 의식 논쟁 등)을 통쾌하게 반박하며 학습 기계의 출현을 예견했다.',
+    tags: ['앨런튜링', '튜링테스트', '인공지능', '보편기계', '기계학습', '의식의문제']
   }
 ];
-
