@@ -1425,5 +1425,110 @@ window.LIBRARY_BOOKS = [
     summary:
       '1950년 철학 학술지 《마인드(Mind)》에 발표된 인공지능 역사상 가장 위대한 논문. 튜링은 ‘기계가 생각할 수 있는가’라는 모호한 형이상학적 질문을 ‘모방 게임(튜링 테스트)’이라는 명쾌한 조작적 질문으로 바꾸고, 당대 종교·철학·수학계가 제기한 9가지 반론(신학적 반론, 러브레이스 백작부인의 반론, 불완전성 정리, 의식 논쟁 등)을 통쾌하게 반박하며 학습 기계의 출현을 예견했다.',
     tags: ['앨런튜링', '튜링테스트', '인공지능', '보편기계', '기계학습', '의식의문제']
+  },
+  {
+    slug: 'principles-of-psychology',
+    path: './principles-of-psychology/',
+    number: '069',
+    title: '심리학의 원리',
+    subtitle: 'The Principles of Psychology (1890)',
+    author: '윌리엄 제임스 (William James)',
+    year: '1890',
+    categoryId: 'psychology',
+    category: '심리 · 인지 · 행동',
+    readTime: '약 55분 (전 7장 + 실전 점검표·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'original',
+    visualMotif: 'waves',
+    badge: '원문 기반 · 현대 심리학의 모태',
+    featuredQuote:
+      '나의 경험은 내가 주의를 기울이기로 동의한 것이다. 인간은 마음의 태도를 바꿈으로써 자신의 삶을 바꿀 수 있다.',
+    summary:
+      '하버드 대학 교수 윌리엄 제임스가 12년에 걸친 집필 끝에 완성한 현대 심리학의 모태이자 기념비적 명저. ‘의식의 흐름(Stream of Consciousness)’, ‘습관의 신경학적 가소성’, ‘자아의 다층 구조(물질적·사회적·영적 자아)’, 그리고 ‘제임스-랑게 감정 이론(슬퍼서 우는 것이 아니라 울기 때문에 슬프다)’을 유려한 산문과 날카로운 실험 관찰로 펼쳐 보인다.',
+    tags: ['윌리엄제임스', '의식의흐름', '신경가소성', '습관형성', '자아구조', '제임스랑게이론', '주의집중', '인지과학']
+  },
+  {
+    slug: 'thus-spoke-zarathustra',
+    path: './thus-spoke-zarathustra/',
+    number: '073',
+    title: '차라투스트라는 이렇게 말했다',
+    subtitle: 'Also sprach Zarathustra (Thus Spoke Zarathustra, 1883–1885)',
+    author: '프리드리히 니체 (Friedrich Nietzsche)',
+    year: '1883–1885',
+    categoryId: 'philosophy',
+    category: '철학 · 사상 · 사회',
+    readTime: '약 55분 (전 7장 + 실전 점검표·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'original',
+    visualMotif: 'compass',
+    badge: '원문 기반 · 유시민식 의역 심층판',
+    featuredQuote:
+      '인간은 짐승과 위버멘쉬 사이에 놓인 밧줄, 심연 위에 걸쳐 있는 밧줄이다. 인간 안에서 위대한 것은 그가 목적이 아니라 하나의 건너감이자 내려감이라는 점이다.',
+    summary:
+      '서양 형이상학의 근본을 도끼로 내리친 프리드리히 니체의 대표작이자 시적 철학의 최고봉. 10년의 산중 은둔을 마치고 내려온 차라투스트라의 입을 통해 ‘신의 죽음’ 이후 도래한 허무주의의 늪에서 어떻게 삶을 긍정할 것인가를 묻고, ‘정신의 세 가지 변화(낙타-사자-아이)’, ‘위버멘쉬(Übermensch)’, ‘권력에의 의지’, 그리고 자신의 운명을 무한히 긍정하는 ‘영원회귀와 운명애(Amor Fati)’를 장엄하게 선언한다.',
+    tags: ['니체', '차라투스트라', '위버멘쉬', '초인', '권력에의의지', '영원회귀', '운명애', '허무주의', '철학고전']
+  },
+  {
+    slug: 'wisdom-of-the-body-cannon',
+    path: './wisdom-of-the-body-cannon/',
+    number: '074',
+    title: '몸의 지혜',
+    subtitle: 'The Wisdom of the Body (1932)',
+    author: '월터 B. 캐넌 (Walter B. Cannon)',
+    year: '1932',
+    categoryId: 'health',
+    category: '건강 · 의학 · 생명',
+    readTime: '약 50분 (전 7장 + 실전 점검표·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'original',
+    visualMotif: 'helix',
+    badge: '원문 기반 · 생리학 역사상 최고의 명저',
+    featuredQuote:
+      '유기체가 외부 세계의 격변 속에서도 독립된 자유를 누릴 수 있는 까닭은, 내부 환경의 안정성을 끊임없이 회복하는 항상성의 기적 덕분이다.',
+    summary:
+      '하버드 의과대학 생리학과 주임교수 월터 캐넌이 클로드 베르나르의 ‘내부 환경’ 개념을 발전시켜 현대 의학과 생리학의 주춧돌인 ‘항상성(Homeostasis)’과 ‘투쟁-도피 반응(Fight-or-Flight Response)’을 정립한 고전. 혈당, 체온, 산소, 수분과 염분 농도를 정밀하게 조절하는 자율신경계와 교감신경-부신 수질 축의 경이로운 메커니즘을 밝히고, 만성 스트레스에 시달리는 현대인에게 신체 지혜의 복원 원리를 제시한다.',
+    tags: ['월터캐넌', '항상성', '투쟁도피반응', '자율신경계', '교감신경', '부교감신경', '밀리외앵테리외르', '아드레날린', '스트레스', '생리학']
+  },
+  {
+    slug: 'refactoring-fowler',
+    path: './refactoring-fowler/',
+    number: '075',
+    title: '리팩터링',
+    subtitle: 'Refactoring: Improving the Design of Existing Code (1999 / 2018)',
+    author: '마틴 파울러 (Martin Fowler)',
+    year: '1999',
+    categoryId: 'engineering',
+    category: '소프트웨어 · 시스템 · 수학',
+    readTime: '약 50분 (전 7장 + 실전 점검표·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'oss',
+    visualMotif: 'grid',
+    badge: '오픈소스 검증 · 현대 소프트웨어 공학의 성전',
+    featuredQuote:
+      '누구나 컴퓨터가 이해할 수 있는 코드를 짤 수 있다. 훌륭한 프로그래머는 사람이 이해할 수 있는 코드를 짠다.',
+    summary:
+      '소프트웨어 공학의 대가 마틴 파울러가 켄트 벡과 함께 집대성한 현대 소프트웨어 개발의 성전. 겉으로 드러나는 프로그램의 동작을 바꾸지 않으면서 내부 구조를 개선하여 버그를 줄이고 가독성을 높이는 ‘리팩터링’의 과학을 정립했다. ‘코드에서 풍기는 냄새(Code Smells)’, 2개의 모자(기능 추가 vs 리팩터링), 작은 보폭의 안전한 테스트 규율을 해부한다.',
+    tags: ['마틴파울러', '켄트벡', '리팩터링', '코드악취', '소프트웨어공학', '테스트주도개발', '클린코드', '객체지향']
+  },
+  {
+    slug: 'summa-theologiae-aquinas',
+    path: './summa-theologiae-aquinas/',
+    number: '077',
+    title: '신학대전',
+    subtitle: 'Summa Theologiae (1265–1274)',
+    author: '토마스 아퀴나스 (Thomas Aquinas)',
+    year: '1265–1274',
+    categoryId: 'theology',
+    category: '신학 · 종교 · 영성',
+    readTime: '약 55분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'original',
+    visualMotif: 'rosewindow',
+    badge: '원문 기반 · 스콜라 철학의 정점',
+    featuredQuote:
+      '은총은 본성을 파괴하지 않고 오히려 완성한다. 이성과 신앙은 모순되지 않으며, 인간의 지성은 자연 세계를 깊이 탐구할수록 창조의 신비에 다가선다.',
+    summary:
+      '중세 스콜라 철학과 그리스도교 신학을 집대성한 ‘천사 박사(Doctor Angelicus)’ 토마스 아퀴나스의 위대한 유산. 아리스토텔레스 철학의 엄밀한 논리학과 성서의 계시를 결합하여 신앙과 이성의 완벽한 조화를 꾀했다. 운동, 동력인, 우연과 필연, 완전성의 등급, 자연의 질서라는 다섯 가지 길(Quinque Viae)을 통한 신 존재 증명, 자연법 이론, 그리고 인간 행위와 덕의 체계를 스콜라 문답법(Quaestio)으로 장엄하게 논증한다.',
+    tags: ['토마스아퀴나스', '신학대전', '스콜라철학', '다섯가지길', '자연법', '은총과본성', '유비', '덕윤리', '신학고전']
   }
 ];
