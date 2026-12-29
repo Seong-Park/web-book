@@ -36,6 +36,9 @@
     },
     'culture-design': {
       bg1: '#2A1420', bg2: '#6B1D3A', ink: '#FFF1F2', accent: '#FB7185', warm: '#FBBF24', motif: 'bauhaus', label: '디자인 · 미디어'
+    },
+    'theology': {
+      bg1: '#1C1427', bg2: '#432042', ink: '#FDFBF7', accent: '#F59E0B', warm: '#FDE68A', motif: 'rosewindow', label: '신학 · 종교'
     }
   };
 
@@ -197,6 +200,24 @@
             <path d="M 175 348 C 195 352, 215 362, 230 376" stroke="${warm}" stroke-opacity="0.6" stroke-width="1.2"/>
             <path d="M 205 304 C 220 308, 238 316, 252 328" stroke="${warm}" stroke-opacity="0.6" stroke-width="1.2"/>
             <circle cx="${200 + dx}" cy="${330 + dy}" r="50" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="3 3"/>
+          </g>`;
+      case 'rosewindow':
+        return `
+          <g transform="translate(${200 + dx}, ${352 + dy})" fill="none">
+            <circle r="108" stroke="${accent}" stroke-opacity="0.45" stroke-width="1.6"/>
+            <circle r="84" stroke="${warm}" stroke-opacity="0.58" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <circle r="54" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="1.5"/>
+            <circle r="22" fill="${warm}" fill-opacity="0.22" stroke="${warm}" stroke-width="1.4"/>
+            <line x1="0" y1="-108" x2="0" y2="108" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.4"/>
+            <line x1="-108" y1="0" x2="108" y2="0" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.4"/>
+            <line x1="-76" y1="-76" x2="76" y2="76" stroke="${warm}" stroke-opacity="0.38" stroke-width="1.1"/>
+            <line x1="76" y1="-76" x2="-76" y2="76" stroke="${warm}" stroke-opacity="0.38" stroke-width="1.1"/>
+            <polygon points="0,-54 14,-14 54,0 14,14 0,54 -14,14 -54,0 -14,-14" fill="${accent}" fill-opacity="0.24" stroke="${warm}" stroke-width="1.2"/>
+            <circle cx="0" cy="-84" r="5" fill="${warm}"/>
+            <circle cx="0" cy="84" r="5" fill="${warm}"/>
+            <circle cx="-84" cy="0" r="5" fill="${warm}"/>
+            <circle cx="84" cy="0" r="5" fill="${warm}"/>
+            <circle r="6" fill="${warm}"/>
           </g>`;
       case 'bauhaus':
       default:

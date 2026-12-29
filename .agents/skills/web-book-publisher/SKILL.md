@@ -56,7 +56,7 @@ All programmatic helpers live in `scripts/webbook_cli.py` (stdlib-only Python, e
 
 ### Stage 1: 3-Tier Source Acquisition & Topic Selection
 1. Read `books.js` to confirm existing slugs and determine the next 3-digit book number (`004`, `005`, ...). Never duplicate an existing slug or title.
-2. Pick an informative non-fiction book belonging to one of the 10 categories in `books.js` (`tech-ai`, `science`, `psychology`, `economics`, `business`, `history`, `philosophy`, `health`, `engineering`, `culture-design`).
+2. Pick an informative non-fiction book belonging to one of the 11 categories in `books.js` (`tech-ai`, `science`, `psychology`, `economics`, `business`, `history`, `philosophy`, `health`, `engineering`, `culture-design`, `theology`).
 3. Acquire verified primary/open material strictly by tier:
    - **Tier 1 (`sourceTier: 'original'`)**: Legally open full texts (Project Gutenberg via `webbook_cli.py`, Standard Ebooks, OpenStax, LibreTexts, MIT Press Open, author-published web/GitHub books). Read the actual chapters and extract real chapter structure, numbers, and verbatim public-domain passages.
    - **Tier 2 (`sourceTier: 'oss'`)**: For copyrighted modern classics, NEVER copy copyrighted prose verbatim. Cross-verify at least 3 independent open sources (`gh search repos`, Wikipedia, author lectures/Nobel lectures, official TOC, academic reviews).

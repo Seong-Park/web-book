@@ -1,6 +1,6 @@
 /* ==========================================================================
    웹북 서재 카탈로그 (books.js)
-   - 10대 정보전달 논픽션 카테고리 (window.LIBRARY_CATEGORIES)
+   - 11대 정보전달 논픽션 카테고리 (window.LIBRARY_CATEGORIES)
    - 전체 웹북 목록 (window.LIBRARY_BOOKS)
    ========================================================================== */
 
@@ -14,7 +14,8 @@ window.LIBRARY_CATEGORIES = [
   { id: 'philosophy', name: '철학 · 사상 · 사회', short: '철학·사회' },
   { id: 'health', name: '건강 · 의학 · 생명', short: '건강·의학' },
   { id: 'engineering', name: '소프트웨어 · 시스템 · 수학', short: '시스템·수학' },
-  { id: 'culture-design', name: '디자인 · 건축 · 미디어', short: '디자인·미디어' }
+  { id: 'culture-design', name: '디자인 · 건축 · 미디어', short: '디자인·미디어' },
+  { id: 'theology', name: '신학 · 종교 · 영성', short: '신학·종교' }
 ];
 
 window.LIBRARY_BOOKS = [
@@ -1382,6 +1383,27 @@ window.LIBRARY_BOOKS = [
     summary:
       '도시는 도면 위의 추상적 기하학이 아니라 보도 위의 살아 숨 쉬는 유기체다. 로버트 모지스의 불도저에 맞서 거리의 눈(Eyes on the Street)과 보도의 발레를 지켜낸 제인 제이콥스의 고전. 복합 용도·짧은 블록·낡은 건물·밀도라는 다양성 4대 조건부터 자동차의 침식과 공원의 역설, 실전 골목 점검표까지 유시민식 의역 문어체로 깊이 있게 읽는다.',
     tags: ['도시계획', '제인제이콥스', '거리의눈', '보도생태계', '건축사회학']
+  },
+  {
+    slug: 'confessions-augustine',
+    path: './confessions-augustine/',
+    number: '066',
+    title: '고백록',
+    subtitle: 'Confessions (Confessiones)',
+    author: '성 아우구스티누스 (Saint Augustine)',
+    year: '397–400',
+    categoryId: 'theology',
+    category: '신학 · 종교 · 영성',
+    readTime: '약 50분 (전 7장 + 핵심 발췌·부록)',
+    addedDate: '2026-12-29',
+    sourceTier: 'original',
+    visualMotif: 'rosewindow',
+    badge: '원문 기반 · 신학 분야 첫 웹북',
+    featuredQuote:
+      '주님, 당신은 우리를 당신을 향하도록 지으셨기에, 우리 마음은 당신 안에서 쉬기까지 불안합니다. 시간은 바깥 시계가 아니라 기억과 직관과 기대가 영혼 속에서 팽창하는 체험이다.',
+    summary:
+      '서기 397년, 북아프리카 히포의 주교 아우구스티누스가 신 앞에서 자기 영혼의 어둠과 회심을 낱낱이 해부한 서양 최초의 내면 자서전이자 신학·철학의 기념비. 열여섯 살 배 서리 사건에서 꿰뚫은 금지된 욕망과 사랑의 질서(Ordo Amoris), 마니교를 넘어선 ‘선의 결여(Privatio Boni)’, 밀라노 정원의 분열된 의지, 기억의 광대한 궁전, 그리고 현대 물리학까지 사로잡은 제11권 ‘시간이란 무엇인가’까지 원문 기반으로 깊이 있게 읽는다.',
+    tags: ['신학', '아우구스티누스', '고백록', '사랑의질서', '선의결여', '시간철학', '자유의지', '은총']
   }
 ];
 

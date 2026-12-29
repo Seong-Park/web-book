@@ -1055,7 +1055,7 @@
       </div>
       <div class="wb-heatmap-grid" aria-label="최근 28일 독서 히트맵">${cells.join('')}</div>
       <div class="wb-radar-wrap">
-        <svg class="wb-radar-svg" viewBox="0 0 240 230" role="img" aria-label="10대 분야 독서 밸런스 레이더 차트">
+        <svg class="wb-radar-svg" viewBox="0 0 240 230" role="img" aria-label="${n}대 분야 독서 밸런스 레이더 차트">
           ${ringPolys.join('')}
           ${axes.join('')}
           <polygon points="${dataPts.join(' ')}" fill="var(--brand, #1e40af)" fill-opacity="0.22" stroke="var(--brand, #1e40af)" stroke-width="2"/>

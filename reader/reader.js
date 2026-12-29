@@ -370,7 +370,7 @@
           <div class="book-end-card" id="bookEndCard">
             <p class="book-end-kicker">완독을 축하합니다</p>
             <h3>《${esc(book.title)}》을 모두 읽었습니다</h3>
-            <p>서재로 돌아가 다른 10대 분야의 지식 웹북도 이어서 읽어보세요.</p>
+            <p>서재로 돌아가 다른 11대 분야의 지식 웹북도 이어서 읽어보세요.</p>
             <div class="book-end-actions">
               <a href="../" class="btn-primary">서재로 돌아가기</a>
               <button type="button" class="btn-secondary" id="backToTopEndBtn">맨 위로 올라가기</button>
