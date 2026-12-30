@@ -4,7 +4,10 @@
      1) 상단 Sticky 해석 렌즈 스위처 바 (객관 요약 / 개혁주의 / 가톨릭 / 성서비평학 / 개신교 분파 / 전체 비교)
      2) localStorage('webbook_bible_lens')에 독자 선택 자동 저장 (첫 진입 기본값: 'neutral')
      3) 각 장 상단 히브리어·헬라어 핵심 원어 키워드 블록
-     4) 각 장 하단 학파·종파별 해석 레이어 (중립 접이식 힌트 / 단일 렌즈 카드 / 2×2 전체 비교)
+     4) 각 장 하단 구조화된 학파·종파별 해석 레이어:
+        - 안전한 인라인 하이라이트(<mark class="hl">, <mark class="hl-key">, <strong>) 렌더링
+        - 한 줄 핵심 요약(summary) + 라벨별 핵심 포인트 목록(points) + 핵심 쟁점(keyPoint)
+        - '전체 비교' 모드에서는 3초 대조용 요약 매트릭스 표 + 2×2 구조화 카드 동시 제공
      5) 완독 카드 내 성경 66권 이전/다음 발행 권 네비게이션
    ========================================================================== */
 
@@ -31,6 +34,18 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  // Safely render editorial highlight markup (<mark class="hl">, <mark class="hl-key">, <strong>, <em>)
+  function safeRich(str) {
+    return esc(str)
+      .replace(/&lt;mark class=&quot;hl&quot;&gt;/g, '<mark class="hl">')
+      .replace(/&lt;mark class=&quot;hl-key&quot;&gt;/g, '<mark class="hl-key">')
+      .replace(/&lt;\/mark&gt;/g, '</mark>')
+      .replace(/&lt;strong&gt;/g, '<strong>')
+      .replace(/&lt;\/strong&gt;/g, '</strong>')
+      .replace(/&lt;em&gt;/g, '<em>')
+      .replace(/&lt;\/em&gt;/g, '</em>');
   }
 
   function getSavedLens() {
@@ -85,7 +100,6 @@
     const bodyEl = sec.querySelector('.chapter-body');
     if (!bodyEl) return;
 
-    // 2a. Original Hebrew / Greek Key Terms block near top of chapter body
     if (Array.isArray(ch.keyTerms) && ch.keyTerms.length) {
       const termBox = document.createElement('div');
       termBox.className = 'bible-terms-box';
@@ -109,7 +123,6 @@
       bodyEl.insertBefore(termBox, bodyEl.firstChild);
     }
 
-    // 2b. Perspective layer slot at bottom of chapter body
     if (ch.perspectives && typeof ch.perspectives === 'object') {
       const slot = document.createElement('div');
       slot.className = 'bible-lens-slot';
@@ -122,6 +135,24 @@
   function renderSingleLensCard(lensId, data, compact) {
     const meta = LENSES.find((l) => l.id === lensId);
     if (!meta || !data) return '';
+
+    const hasStructured = Array.isArray(data.points) && data.points.length > 0;
+    const bodyContent = hasStructured
+      ? `
+        ${data.summary ? `<p class="bible-lens-summary">${safeRich(data.summary)}</p>` : ''}
+        <ul class="bible-lens-points">
+          ${data.points
+            .map(
+              (pt) => `
+            <li class="bible-lens-point">
+              <span class="bible-point-label">${esc(pt.label)}</span>
+              <div class="bible-point-text">${safeRich(pt.text)}</div>
+            </li>`
+            )
+            .join('')}
+        </ul>`
+      : `<p class="bible-lens-body">${safeRich(data.body || '')}</p>`;
+
     return `
       <div class="bible-lens-card" data-tone="${esc(meta.tone)}">
         <div class="bible-lens-card-head">
@@ -129,13 +160,13 @@
           ${data.anchor ? `<span class="bible-lens-source">${esc(data.anchor)}</span>` : ''}
         </div>
         <h4 class="bible-lens-heading">${esc(data.title || meta.tagline)}</h4>
-        <p class="bible-lens-body">${esc(data.body || '')}</p>
-        ${data.keyPoint ? `<div class="bible-lens-keypoint"><strong>핵심 쟁점:</strong> ${esc(data.keyPoint)}</div>` : ''}
+        ${bodyContent}
+        ${data.keyPoint ? `<div class="bible-lens-keypoint"><strong>핵심 쟁점</strong>${safeRich(data.keyPoint)}</div>` : ''}
         ${
           !compact
             ? `
           <div class="bible-lens-card-foot">
-            <span class="bible-lens-source">다른 학파의 해석도 바로 대조해 보세요.</span>
+            <span class="bible-lens-source">다른 학파의 해석도 한 화면에서 대조해 보세요.</span>
             <div class="bible-neutral-actions">
               <button type="button" class="bible-quick-btn primary" data-set-lens="compare">4대 관점 나란히 비교</button>
               <button type="button" class="bible-quick-btn" data-set-lens="neutral">객관 요약만 보기</button>
@@ -143,6 +174,36 @@
           </div>`
             : ''
         }
+      </div>
+    `;
+  }
+
+  function renderCompareMatrix(perspectives) {
+    const rows = SINGLE_LENS_IDS.map((id) => {
+      const meta = LENSES.find((l) => l.id === id);
+      const data = perspectives[id];
+      if (!meta || !data) return '';
+      const oneLine = data.keyPoint || data.title || '';
+      return `
+        <tr>
+          <td class="bible-matrix-school" data-tone="${esc(meta.tone)}">${esc(meta.short)}</td>
+          <td>${safeRich(oneLine)}</td>
+          <td class="bible-lens-source">${esc(data.anchor || '')}</td>
+        </tr>`;
+    }).join('');
+
+    return `
+      <div class="bible-compare-matrix" aria-label="4대 학파 핵심 요약 대조표">
+        <table>
+          <thead>
+            <tr>
+              <th>학파 · 종파</th>
+              <th>핵심 입장 한눈에 보기</th>
+              <th>대표 근거 · 문헌</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
       </div>
     `;
   }
@@ -169,7 +230,7 @@
         slot.innerHTML = `
           <div class="bible-neutral-hint">
             <div class="bible-neutral-hint-text">
-              <strong>학파 · 종파별 해석 레이어</strong> — 개혁주의 · 가톨릭 · 성서비평학 · 개신교 세부 분파는 이 장을 어떻게 읽을까?
+              <strong>학파 · 종파별 해석 레이어</strong> — 개혁주의 · 가톨릭 · 성서비평학 · 개신교 세부 분파의 관점을 구조화해 비교합니다.
             </div>
             <div class="bible-neutral-actions">
               <button type="button" class="bible-quick-btn" data-set-lens="reformed">개혁주의</button>
@@ -181,13 +242,15 @@
           </div>
         `;
       } else if (activeLens === 'compare') {
+        const matrix = renderCompareMatrix(p);
         const cards = SINGLE_LENS_IDS.map((id) => renderSingleLensCard(id, p[id], true)).join('');
         slot.innerHTML = `
           <div class="bible-compare-wrap">
             <div class="bible-compare-head">
-              <h4 class="bible-compare-title">${esc(ch.badge)} · 4대 학파 · 종파 해석 나란히 비교</h4>
+              <h4 class="bible-compare-title">${esc(ch.badge)} · 4대 학파 · 종파 해석 한눈에 비교</h4>
               <button type="button" class="bible-quick-btn" data-set-lens="neutral">접기 (객관 요약만)</button>
             </div>
+            ${matrix}
             <div class="bible-compare-grid">${cards}</div>
           </div>
         `;

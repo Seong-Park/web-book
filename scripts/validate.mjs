@@ -357,8 +357,9 @@ if (fs.existsSync(bibleCatalogPath)) {
             } else {
               for (const pid of REQUIRED_PERSPECTIVES) {
                 const pv = ch.perspectives[pid];
-                if (!pv || !pv.title || !pv.body) {
-                  fail(`${bPrefix} Chapter "${ch.id}" missing perspective "${pid}" (title & body)`);
+                const hasPoints = pv && Array.isArray(pv.points) && pv.points.length >= 2 && pv.points.every((pt) => pt.label && pt.text);
+                if (!pv || !pv.title || (!hasPoints && !pv.body)) {
+                  fail(`${bPrefix} Chapter "${ch.id}" missing structured perspective "${pid}" (title & points/body)`);
                 }
               }
             }
