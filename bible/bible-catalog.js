@@ -85,7 +85,7 @@ window.BIBLE_CATALOG = {
       title: '출애굽기', engTitle: 'Exodus', abbr: '출', chaptersCount: 40,
       era: '기원전 15~13세기경 배경', authorTradition: '전통: 모세 / 비평학: 복합 전승',
       coreTheme: '이집트 노예 해방, 유월절, 시내산 십계명 언약과 성막의 임재',
-      status: 'planned', visualMotif: 'scroll'
+      status: 'published', visualMotif: 'scroll', readTime: '약 55분 (전 7장 + 4대 렌즈·부록)'
     },
     {
       number: '03', slug: 'leviticus', testament: 'old', groupId: 'pentateuch', groupName: '모세오경',
@@ -99,14 +99,14 @@ window.BIBLE_CATALOG = {
       title: '민수기', engTitle: 'Numbers', abbr: '민', chaptersCount: 36,
       era: '광야 40년 여정', authorTradition: '전통: 모세 / 비평학: J·E·P 전승',
       coreTheme: '시내산에서 모압 평지까지 광야 40년의 불신앙, 세대 교체와 언약의 지속',
-      status: 'planned', visualMotif: 'scroll'
+      status: 'published', visualMotif: 'scroll', readTime: '약 45분 (전 6장 + 4대 렌즈·부록)'
     },
     {
       number: '05', slug: 'deuteronomy', testament: 'old', groupId: 'pentateuch', groupName: '모세오경',
       title: '신명기', engTitle: 'Deuteronomy', abbr: '신', chaptersCount: 34,
       era: '요단 동편 모압 평지 (기원전 7세기 요시야 개혁과 연계 논의)', authorTradition: '전통: 모세 / 비평학: 신명기학파(D)',
       coreTheme: '쉐마(유일신 사랑), 언약의 축복과 저주, 약속의 땅 입성을 앞둔 고별 설교',
-      status: 'planned', visualMotif: 'scroll'
+      status: 'published', visualMotif: 'scroll', readTime: '약 45분 (전 6장 + 4대 렌즈·부록)'
     },
 
     // ===== 구약 역사서 (06-17) =====
@@ -115,35 +115,35 @@ window.BIBLE_CATALOG = {
       title: '여호수아', engTitle: 'Joshua', abbr: '수', chaptersCount: 24,
       era: '가나안 정착기', authorTradition: '전통: 여호수아 / 비평학: 신명기 역사서',
       coreTheme: '요단강 도하, 가나안 정복과 12지파 땅 분배, 세겜 언약 갱신',
-      status: 'planned', visualMotif: 'arch'
+      status: 'published', visualMotif: 'arch', readTime: '약 45분 (전 6장 + 4대 렌즈·부록)'
     },
     {
       number: '07', slug: 'judges', testament: 'old', groupId: 'ot-history', groupName: '구약 역사서',
       title: '사사기', engTitle: 'Judges', abbr: '삿', chaptersCount: 21,
       era: '기원전 12~11세기경', authorTradition: '전통: 사무엘 / 비평학: 신명기 역사서',
       coreTheme: '왕이 없던 시대, 배교·압제·부르짖음·구원의 악순환과 도덕적 붕괴',
-      status: 'planned', visualMotif: 'arch'
+      status: 'published', visualMotif: 'arch', readTime: '약 45분 (전 6장 + 4대 렌즈·부록)'
     },
     {
       number: '08', slug: 'ruth', testament: 'old', groupId: 'ot-history', groupName: '구약 역사서',
       title: '룻기', engTitle: 'Ruth', abbr: '룻', chaptersCount: 4,
       era: '사사 시대 배경', authorTradition: '작자 미상',
       coreTheme: '이방 여인 룻의 헤세드(인애)와 기업 무를 자(고엘) 보아스, 다윗 가문의 뿌리',
-      status: 'planned', visualMotif: 'arch'
+      status: 'published', visualMotif: 'arch', readTime: '약 40분 (전 6장 + 4대 렌즈·부록)'
     },
     {
       number: '09', slug: '1-samuel', testament: 'old', groupId: 'ot-history', groupName: '구약 역사서',
       title: '사무엘상', engTitle: '1 Samuel', abbr: '삼상', chaptersCount: 31,
       era: '기원전 11세기', authorTradition: '전통: 사무엘·갓·나단 / 비평학: 신명기 역사서',
       coreTheme: '사사 시대에서 왕정으로의 전환, 사무엘과 초대 왕 사울의 몰락, 다윗의 부상',
-      status: 'planned', visualMotif: 'arch'
+      status: 'published', visualMotif: 'arch', readTime: '약 45분 (전 6장 + 4대 렌즈·부록)'
     },
     {
       number: '10', slug: '2-samuel', testament: 'old', groupId: 'ot-history', groupName: '구약 역사서',
       title: '사무엘하', engTitle: '2 Samuel', abbr: '삼하', chaptersCount: 24,
       era: '기원전 1010~970년경', authorTradition: '신명기 역사서',
       coreTheme: '다윗 왕국의 절정과 다윗 언약(7장), 밧세바 사건 이후 가문을 휩쓴 비극',
-      status: 'planned', visualMotif: 'arch'
+      status: 'published', visualMotif: 'arch', readTime: '약 45분 (전 6장 + 4대 렌즈·부록)'
     },
     {
       number: '11', slug: '1-kings', testament: 'old', groupId: 'ot-history', groupName: '구약 역사서',
