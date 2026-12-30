@@ -252,6 +252,64 @@
             <line x1="22" y1="2" x2="70" y2="2" stroke="${accent}" stroke-opacity="0.5" stroke-width="1.4"/>
             <line x1="22" y1="30" x2="64" y2="30" stroke="${warm}" stroke-opacity="0.45" stroke-width="1.4"/>
           </g>`;
+      case 'cybernetic':
+        return `
+          <g>
+            <circle cx="${200 + dx}" cy="${340 + dy}" r="88" fill="none" stroke="${accent}" stroke-width="1.2" stroke-dasharray="4 6" stroke-opacity="0.4"/>
+            <circle cx="${200 + dx}" cy="${340 + dy}" r="48" fill="${accent}" fill-opacity="0.12" stroke="${warm}" stroke-width="1.4"/>
+            <circle cx="${200 + dx}" cy="${340 + dy}" r="8" fill="${warm}"/>
+            <line x1="${120 + dx}" y1="${340 + dy}" x2="${280 + dx}" y2="${340 + dy}" stroke="${accent}" stroke-width="1" stroke-opacity="0.5"/>
+            <line x1="${200 + dx}" y1="${260 + dy}" x2="${200 + dx}" y2="${420 + dy}" stroke="${accent}" stroke-width="1" stroke-opacity="0.5"/>
+            <circle cx="${120 + dx}" cy="${340 + dy}" r="5" fill="${accent}"/>
+            <circle cx="${280 + dx}" cy="${340 + dy}" r="5" fill="${accent}"/>
+            <circle cx="${200 + dx}" cy="${260 + dy}" r="5" fill="${warm}"/>
+            <circle cx="${200 + dx}" cy="${420 + dy}" r="5" fill="${warm}"/>
+            <rect x="${186 + dx}" y="${326 + dy}" width="28" height="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2" transform="rotate(45 ${200 + dx} ${340 + dy})"/>
+          </g>`;
+      case 'geometric':
+        return `
+          <g>
+            <circle cx="${200 + dx}" cy="${340 + dy}" r="82" fill="none" stroke="${accent}" stroke-width="1.4" stroke-opacity="0.45"/>
+            <polygon points="${200 + dx},${255 + dy} ${272 + dx},${382 + dy} ${128 + dx},${382 + dy}" fill="${accent}" fill-opacity="0.16" stroke="${warm}" stroke-width="1.4"/>
+            <rect x="${160 + dx}" y="${300 + dy}" width="80" height="80" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2" transform="rotate(45 ${200 + dx} ${340 + dy})"/>
+            <circle cx="${200 + dx}" cy="${340 + dy}" r="7" fill="${warm}"/>
+          </g>`;
+      case 'system':
+        return `
+          <g>
+            <rect x="${125 + dx}" y="${280 + dy}" width="65" height="42" rx="4" fill="${accent}" fill-opacity="0.18" stroke="${accent}" stroke-width="1.4"/>
+            <rect x="${210 + dx}" y="${280 + dy}" width="65" height="42" rx="4" fill="${warm}" fill-opacity="0.22" stroke="${warm}" stroke-width="1.4"/>
+            <rect x="${165 + dx}" y="${360 + dy}" width="70" height="44" rx="4" fill="${accent}" fill-opacity="0.28" stroke="${accent}" stroke-width="1.4"/>
+            <line x1="${190 + dx}" y1="${301 + dy}" x2="${210 + dx}" y2="${301 + dy}" stroke="${warm}" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <path d="M ${157 + dx} ${322 + dy} L ${157 + dx} ${382 + dy} L ${165 + dx} ${382 + dy}" fill="none" stroke="${accent}" stroke-width="1.4"/>
+            <path d="M ${242 + dx} ${322 + dy} L ${242 + dx} ${382 + dy} L ${235 + dx} ${382 + dy}" fill="none" stroke="${warm}" stroke-width="1.4"/>
+            <circle cx="${157 + dx}" cy="${301 + dy}" r="4" fill="${accent}"/>
+            <circle cx="${242 + dx}" cy="${301 + dy}" r="4" fill="${warm}"/>
+            <circle cx="${200 + dx}" cy="${382 + dy}" r="4" fill="${accent}"/>
+          </g>`;
+      case 'editorial':
+        return `
+          <g transform="translate(${200 + dx}, ${352 + dy})" fill="none">
+            <rect x="-92" y="-92" width="184" height="184" rx="4" stroke="${accent}" stroke-opacity="0.45" stroke-width="1.4"/>
+            <rect x="-82" y="-82" width="164" height="164" stroke="${warm}" stroke-opacity="0.35" stroke-width="1.1" stroke-dasharray="4 4"/>
+            <circle r="46" fill="${accent}" fill-opacity="0.14" stroke="${warm}" stroke-width="1.4"/>
+            <line x1="-104" y1="0" x2="104" y2="0" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.2"/>
+            <line x1="0" y1="-104" x2="0" y2="104" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.2"/>
+            <polygon points="0,-36 10,-10 36,0 10,10 0,36 -10,10 -36,0 -10,-10" fill="${warm}" fill-opacity="0.25" stroke="${warm}" stroke-width="1.2"/>
+            <circle cx="0" cy="0" r="5" fill="${accent}"/>
+            <circle cx="-62" cy="-62" r="3.5" fill="${warm}"/>
+            <circle cx="62" cy="-62" r="3.5" fill="${warm}"/>
+            <circle cx="-62" cy="62" r="3.5" fill="${warm}"/>
+            <circle cx="62" cy="62" r="3.5" fill="${warm}"/>
+          </g>`;
+      case 'minimal':
+        return `
+          <g>
+            <circle cx="${200 + dx}" cy="${340 + dy}" r="68" fill="none" stroke="${accent}" stroke-width="1.6" stroke-opacity="0.5"/>
+            <circle cx="${200 + dx}" cy="${340 + dy}" r="26" fill="${warm}" fill-opacity="0.25" stroke="${warm}" stroke-width="1.4"/>
+            <line x1="${125 + dx}" y1="${340 + dy}" x2="${275 + dx}" y2="${340 + dy}" stroke="${accent}" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+            <circle cx="${200 + dx}" cy="${340 + dy}" r="5" fill="${accent}"/>
+          </g>`;
       case 'bauhaus':
       default:
         return `
