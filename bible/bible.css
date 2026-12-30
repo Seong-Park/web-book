@@ -445,105 +445,114 @@
    ========================================================================== */
 
 .bible-hub-page {
-  background: var(--bg, #f8fafc);
-  color: var(--ink, #0f172a);
+  background: var(--bg, #ffffff);
+  color: var(--ink, #111315);
   min-height: 100vh;
 }
 
 .bible-hub-main {
   max-width: 1160px;
   margin: 0 auto;
-  padding: 28px 20px 80px;
+  padding: 24px 20px 80px;
 }
 
 .bible-hero-banner {
-  border-radius: 22px;
-  padding: 32px 30px;
-  background: linear-gradient(135deg, #1b1629 0%, #372043 52%, #1d2c4f 100%);
-  color: #fdfbf7;
+  border-radius: 14px;
+  padding: 26px 28px;
+  background: var(--bg-subtle, #f6f7f9);
+  border: 1px solid var(--line, #e6e8ec);
+  color: var(--ink, #111315);
   position: relative;
-  overflow: hidden;
-  margin-bottom: 24px;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+  margin-bottom: 22px;
 }
 
 .bible-hero-kicker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 0.76rem;
   font-weight: 700;
-  color: #fde68a;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
+  color: var(--brand, #1e40af);
+  letter-spacing: 0.01em;
+  margin-bottom: 8px;
 }
 
 .bible-hero-title {
-  margin: 0 0 10px;
-  font-family: 'Noto Serif KR', Georgia, serif;
-  font-size: clamp(26px, 4vw, 36px);
-  line-height: 1.28;
+  margin: 0 0 8px;
+  font-family: var(--font-serif, 'Noto Serif KR', Georgia, serif);
+  font-size: clamp(24px, 3.4vw, 32px);
+  line-height: 1.3;
   letter-spacing: -0.02em;
+  color: var(--ink, #111315);
+  word-break: keep-all;
 }
 
 .bible-hero-desc {
   margin: 0;
   max-width: 720px;
-  font-size: 15px;
-  line-height: 1.7;
-  color: rgba(253, 251, 247, 0.86);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-secondary, #525866);
+  word-break: keep-all;
+}
+
+.bible-hero-desc strong {
+  color: var(--ink, #111315);
 }
 
 .bible-hero-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
+  gap: 8px;
+  margin-top: 18px;
 }
 
 .bible-hero-stat {
-  padding: 8px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.10);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--bg-elevated, #ffffff);
+  border: 1px solid var(--line, #e6e8ec);
+  font-size: 0.8rem;
   font-weight: 600;
+  color: var(--ink-secondary, #525866);
 }
 
 .bible-hero-stat strong {
-  color: #fde68a;
+  color: var(--brand, #1e40af);
   margin-right: 4px;
+  font-weight: 800;
 }
 
 .bible-lens-guide {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
   gap: 12px;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .bible-lens-guide-card {
   padding: 14px 16px;
-  border-radius: 14px;
-  background: var(--surface, #ffffff);
-  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 12px;
+  background: var(--bg-elevated, #ffffff);
+  border: 1px solid var(--line, #e6e8ec);
 }
 
 .bible-lens-guide-head {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 13.5px;
+  font-size: 0.85rem;
   font-weight: 800;
+  color: var(--ink, #111315);
   margin-bottom: 5px;
 }
 
 .bible-lens-guide-card p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 0.8rem;
   line-height: 1.55;
-  color: var(--ink-secondary, #475569);
+  color: var(--ink-secondary, #525866);
+  word-break: keep-all;
 }
 
 .bible-hub-controls {
@@ -552,40 +561,47 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .bible-filter-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .bible-filter-btn {
   appearance: none;
-  border: 1px solid var(--line, #e2e8f0);
-  background: var(--surface, #ffffff);
-  color: var(--ink-secondary, #475569);
+  border: 1px solid var(--line, #e6e8ec);
+  background: var(--bg-elevated, #ffffff);
+  color: var(--ink-secondary, #525866);
   font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 7px 13px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  height: 36px;
+  padding: 0 13px;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: all 0.14s ease;
+}
+
+.bible-filter-btn:hover {
+  border-color: var(--brand, #1e40af);
+  color: var(--brand, #1e40af);
 }
 
 .bible-filter-btn.active {
-  background: var(--brand, #1e40af);
-  border-color: var(--brand, #1e40af);
-  color: #ffffff;
+  background: var(--ink, #111315);
+  border-color: var(--ink, #111315);
+  color: var(--bg, #ffffff);
+  font-weight: 700;
 }
 
 .bible-published-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 18px;
-  margin-bottom: 34px;
+  gap: 16px;
+  margin-bottom: 32px;
 }
 
 .bible-featured-card {
@@ -593,18 +609,18 @@
   grid-template-columns: 112px 1fr;
   gap: 16px;
   padding: 16px;
-  border-radius: 18px;
-  background: var(--surface, #ffffff);
-  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 14px;
+  background: var(--bg-elevated, #ffffff);
+  border: 1px solid var(--line, #e6e8ec);
   text-decoration: none;
   color: inherit;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .bible-featured-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--brand, #1e40af);
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-book, 0 10px 24px rgba(17, 19, 21, 0.1));
 }
 
 .bible-featured-cover {
@@ -639,8 +655,8 @@
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 999px;
-  background: var(--bg-soft, #f1f5f9);
-  color: var(--ink-secondary, #475569);
+  background: var(--bg-subtle, var(--bg-soft, #f6f7f9));
+  color: var(--ink-secondary, #525866);
 }
 
 .bible-pill.live {
@@ -655,15 +671,15 @@
 
 .bible-featured-title {
   margin: 0;
-  font-family: 'Noto Serif KR', Georgia, serif;
+  font-family: var(--font-serif, 'Noto Serif KR', Georgia, serif);
   font-size: 19px;
   line-height: 1.3;
-  color: var(--ink, #0f172a);
+  color: var(--ink, #111315);
 }
 
 .bible-featured-sub {
   font-size: 12.5px;
-  color: var(--ink-muted, #64748b);
+  color: var(--ink-muted, #868c98);
   margin: 2px 0 8px;
 }
 
@@ -671,7 +687,8 @@
   margin: 0;
   font-size: 13.5px;
   line-height: 1.55;
-  color: var(--ink-secondary, #475569);
+  color: var(--ink-secondary, #525866);
+  word-break: keep-all;
   flex: 1;
 }
 
@@ -720,17 +737,17 @@
   display: flex;
   flex-direction: column;
   padding: 13px 14px;
-  border-radius: 14px;
-  background: var(--surface, #ffffff);
-  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 12px;
+  background: var(--bg-elevated, #ffffff);
+  border: 1px solid var(--line, #e6e8ec);
   text-decoration: none;
   color: inherit;
   transition: border-color 0.16s ease, transform 0.16s ease;
 }
 
 .bible-canon-card.published {
-  border-color: color-mix(in srgb, var(--brand, #1e40af) 42%, var(--line, #e2e8f0));
-  background: linear-gradient(180deg, var(--surface, #ffffff), color-mix(in srgb, var(--brand, #1e40af) 4%, var(--surface, #ffffff)));
+  border-color: color-mix(in srgb, var(--brand, #1e40af) 42%, var(--line, #e6e8ec));
+  background: linear-gradient(180deg, var(--bg-elevated, #ffffff), color-mix(in srgb, var(--brand, #1e40af) 4%, var(--bg-elevated, #ffffff)));
 }
 
 .bible-canon-card.published:hover {
@@ -755,19 +772,19 @@
   font-family: ui-monospace, SFMono-Regular, monospace;
   font-size: 11.5px;
   font-weight: 700;
-  color: var(--ink-muted, #64748b);
+  color: var(--ink-muted, #868c98);
 }
 
 .bible-canon-title {
   margin: 0;
   font-size: 15.5px;
   font-weight: 800;
-  color: var(--ink, #0f172a);
+  color: var(--ink, #111315);
 }
 
 .bible-canon-eng {
   font-size: 12px;
-  color: var(--ink-muted, #64748b);
+  color: var(--ink-muted, #868c98);
   margin: 2px 0 7px;
 }
 
@@ -775,61 +792,78 @@
   margin: 0;
   font-size: 12.5px;
   line-height: 1.5;
-  color: var(--ink-secondary, #475569);
+  color: var(--ink-secondary, #525866);
+  word-break: keep-all;
 }
 
-/* Main Library Archive Banner (in root index.html) */
+/* Main Library Archive Banner (in root index.html — matches .spotlight-card & .btn-solid) */
 .bible-promo-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
   flex-wrap: wrap;
-  padding: 18px 20px;
-  margin: 10px 0 18px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #1b1629 0%, #372043 60%, #1d2c4f 100%);
-  color: #fdfbf7;
+  padding: 20px 22px;
+  margin: 0 0 22px;
+  border-radius: 14px;
+  background: var(--bg-subtle, #f6f7f9);
+  border: 1px solid var(--line, #e6e8ec);
+  color: var(--ink, #111315);
   text-decoration: none;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .bible-promo-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+  border-color: var(--brand, #1e40af);
 }
 
 .bible-promo-kicker {
-  font-size: 11.5px;
+  font-size: 0.76rem;
   font-weight: 700;
-  color: #fde68a;
-  letter-spacing: 0.03em;
+  color: var(--brand, #1e40af);
+  letter-spacing: 0.01em;
 }
 
 .bible-promo-title {
-  margin: 4px 0 5px;
-  font-family: 'Noto Serif KR', Georgia, serif;
-  font-size: 18.5px;
-  color: #ffffff;
+  margin: 5px 0 6px;
+  font-family: var(--font-serif, 'Noto Serif KR', Georgia, serif);
+  font-size: 1.24rem;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--ink, #111315);
+  word-break: keep-all;
 }
 
 .bible-promo-desc {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.55;
-  color: rgba(253, 251, 247, 0.84);
-  max-width: 520px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-secondary, #525866);
+  max-width: 540px;
+  word-break: keep-all;
 }
 
 .bible-promo-cta {
-  padding: 9px 15px;
-  border-radius: 999px;
-  background: #f59e0b;
-  color: #1c1427;
-  font-size: 13px;
-  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--brand, #1e40af);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
   white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.bible-promo-card:hover .bible-promo-cta {
+  background: var(--brand-hover, #1e3a8a);
+}
+
+[data-theme="dark"] .bible-promo-cta {
+  color: #0b1220;
 }
 
 @media (max-width: 760px) {
