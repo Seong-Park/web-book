@@ -39,6 +39,12 @@
     },
     'theology': {
       bg1: '#1C1427', bg2: '#432042', ink: '#FDFBF7', accent: '#F59E0B', warm: '#FDE68A', motif: 'rosewindow', label: '신학 · 종교'
+    },
+    'bible-ot': {
+      bg1: '#1E1813', bg2: '#47301E', ink: '#FEFCE8', accent: '#EAB308', warm: '#FDE68A', motif: 'scroll', label: '구약성경'
+    },
+    'bible-nt': {
+      bg1: '#131A2C', bg2: '#2C214A', ink: '#F8FAFC', accent: '#F59E0B', warm: '#93C5FD', motif: 'codex', label: '신약성경'
     }
   };
 
@@ -218,6 +224,33 @@
             <circle cx="-84" cy="0" r="5" fill="${warm}"/>
             <circle cx="84" cy="0" r="5" fill="${warm}"/>
             <circle r="6" fill="${warm}"/>
+          </g>`;
+      case 'scroll':
+        return `
+          <g transform="translate(${200 + dx}, ${352 + dy})" fill="none">
+            <rect x="-86" y="-82" width="172" height="164" rx="8" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.6"/>
+            <rect x="-106" y="-92" width="20" height="184" rx="10" fill="${accent}" fill-opacity="0.24" stroke="${warm}" stroke-width="1.5"/>
+            <rect x="86" y="-92" width="20" height="184" rx="10" fill="${accent}" fill-opacity="0.24" stroke="${warm}" stroke-width="1.5"/>
+            <line x1="-58" y1="-44" x2="58" y2="-44" stroke="${warm}" stroke-opacity="0.72" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="-58" y1="-16" x2="46" y2="-16" stroke="${accent}" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="-58" y1="12" x2="58" y2="12" stroke="${warm}" stroke-opacity="0.58" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="-58" y1="40" x2="36" y2="40" stroke="${accent}" stroke-opacity="0.52" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="0" cy="-64" r="4.5" fill="${warm}"/>
+          </g>`;
+      case 'codex':
+        return `
+          <g transform="translate(${200 + dx}, ${352 + dy})" fill="none">
+            <path d="M -98 -68 C -56 -82, -22 -78, 0 -62 C 22 -78, 56 -82, 98 -68 L 98 76 C 56 62, 22 66, 0 82 C -22 66, -56 62, -98 76 Z" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-width="1.7"/>
+            <line x1="0" y1="-62" x2="0" y2="82" stroke="${warm}" stroke-width="1.8"/>
+            <circle cx="0" cy="-86" r="18" stroke="${warm}" stroke-opacity="0.68" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <line x1="0" y1="-108" x2="0" y2="-64" stroke="${warm}" stroke-width="1.5"/>
+            <line x1="-18" y1="-86" x2="18" y2="-86" stroke="${warm}" stroke-width="1.5"/>
+            <line x1="-74" y1="-26" x2="-22" y2="-26" stroke="${warm}" stroke-opacity="0.55" stroke-width="1.4"/>
+            <line x1="-74" y1="2" x2="-26" y2="2" stroke="${accent}" stroke-opacity="0.5" stroke-width="1.4"/>
+            <line x1="-74" y1="30" x2="-30" y2="30" stroke="${warm}" stroke-opacity="0.45" stroke-width="1.4"/>
+            <line x1="22" y1="-26" x2="74" y2="-26" stroke="${warm}" stroke-opacity="0.55" stroke-width="1.4"/>
+            <line x1="22" y1="2" x2="70" y2="2" stroke="${accent}" stroke-opacity="0.5" stroke-width="1.4"/>
+            <line x1="22" y1="30" x2="64" y2="30" stroke="${warm}" stroke-opacity="0.45" stroke-width="1.4"/>
           </g>`;
       case 'bauhaus':
       default:

@@ -9,6 +9,10 @@
   if (!book) return;
 
   const slug = book.slug || 'book';
+  const BASE_PREFIX = typeof window.BOOK_BASE_PREFIX === 'string' ? window.BOOK_BASE_PREFIX : '../';
+  const BACK_HREF = typeof window.BOOK_BACK_HREF === 'string' ? window.BOOK_BACK_HREF : BASE_PREFIX;
+  const BACK_LABEL = typeof window.BOOK_BACK_LABEL === 'string' ? window.BOOK_BACK_LABEL : '서재';
+  const BACK_END_LABEL = typeof window.BOOK_BACK_END_LABEL === 'string' ? window.BOOK_BACK_END_LABEL : '서재로 돌아가기';
   const STORAGE_KEYS = {
     theme: 'webbook_theme',
     fontSize: 'webbook_font_size',
@@ -299,7 +303,7 @@
     <header class="topbar" id="topbar">
       <div class="topbar-left">
         <button class="icon-btn" id="menuToggle" aria-label="목차 열기" title="목차 열기">${ICONS.menu}</button>
-        <a href="../" class="library-back-btn" title="전체 서재로 돌아가기">${ICONS.back} 서재</a>
+        <a href="${esc(BACK_HREF)}" class="library-back-btn" title="${esc(BACK_END_LABEL)}">${ICONS.back} ${esc(BACK_LABEL)}</a>
         <a href="#cover" class="brand" id="brandLink">
           <span class="brand-title">${esc(book.title)}</span>
         </a>
@@ -370,9 +374,9 @@
           <div class="book-end-card" id="bookEndCard">
             <p class="book-end-kicker">완독을 축하합니다</p>
             <h3>《${esc(book.title)}》을 모두 읽었습니다</h3>
-            <p>서재로 돌아가 다른 11대 분야의 지식 웹북도 이어서 읽어보세요.</p>
+            <p>${book.isBibleBook ? '성경 66권 아카이브로 돌아가 다른 성경 권과 학파별 해석을 이어서 탐험해 보세요.' : '서재로 돌아가 다른 11대 분야의 지식 웹북도 이어서 읽어보세요.'}</p>
             <div class="book-end-actions">
-              <a href="../" class="btn-primary">서재로 돌아가기</a>
+              <a href="${esc(BACK_HREF)}" class="btn-primary">${esc(BACK_END_LABEL)}</a>
               <button type="button" class="btn-secondary" id="backToTopEndBtn">맨 위로 올라가기</button>
             </div>
           </div>
@@ -918,11 +922,15 @@
     if (remoteTtsBtn) remoteTtsBtn.addEventListener('click', () => tts.toggle());
 
     // Feature 5: Related Books inside Book End Card
-    features.renderRelatedBooks(document.getElementById('bookEndCard'), slug);
+    features.renderRelatedBooks(document.getElementById('bookEndCard'), slug, {
+      basePrefix: BASE_PREFIX,
+      fallbackCategoryId: book.isBibleBook ? 'theology' : undefined
+    });
 
     // Feature 6: Unified Command Palette (In-book chapters + glossary + excerpts + all books)
     const cmd = features.initCommandPalette({
       isSubpage: true,
+      basePrefix: BASE_PREFIX,
       placeholder: `《${book.title}》 챕터·용어·발췌 및 전체 서재 검색...`,
       getLocalItems: () => {
         const local = [];
@@ -954,7 +962,7 @@
     if (topSearchBtn) topSearchBtn.addEventListener('click', () => cmd.open());
 
     // Feature 9: PWA offline support
-    features.initPWA('../sw.js');
+    features.initPWA(`${BASE_PREFIX}sw.js`);
   }
 
   const initialHash = location.hash.replace('#', '');

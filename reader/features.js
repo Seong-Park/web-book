@@ -777,8 +777,10 @@
   /* ========================================================================
      FEATURE 5: Related Books Recommendation Grid (inside Book End Card)
      ======================================================================== */
-  function renderRelatedBooks(endCardEl, currentSlug) {
+  function renderRelatedBooks(endCardEl, currentSlug, options) {
     if (!endCardEl || !Array.isArray(window.LIBRARY_BOOKS)) return;
+    const opts = options || {};
+    const prefix = typeof opts.basePrefix === 'string' ? opts.basePrefix : '../';
     const all = window.LIBRARY_BOOKS;
     const current = all.find((b) => b.slug === currentSlug);
     const others = all.filter((b) => b.slug !== currentSlug);
@@ -789,6 +791,8 @@
       .map((b) => {
         let score = 1;
         if (current && b.categoryId === current.categoryId) score += 4;
+        else if (opts.fallbackCategoryId && b.categoryId === opts.fallbackCategoryId) score += 5;
+        else if (opts.fallbackCategoryId === 'theology' && (b.categoryId === 'philosophy' || b.categoryId === 'history')) score += 2;
         (b.tags || []).forEach((t) => {
           if (curTags.has(t)) score += 2;
         });
@@ -804,13 +808,15 @@
       <div class="wb-related-grid">
         ${scored
           .map(({ book: b }) => {
-            const cover = b.cover
-              ? `<img src="../${esc(b.cover)}" alt="${esc(b.title)}" loading="lazy" />`
+            const cleanCover = String(b.cover || '').replace(/^\.\//, '');
+            const cleanPath = String(b.path || '').replace(/^\.\//, '');
+            const cover = cleanCover
+              ? `<img src="${prefix}${esc(cleanCover)}" alt="${esc(b.title)}" loading="lazy" />`
               : window.WebBookVisuals
               ? window.WebBookVisuals.renderCoverSVG(b)
               : '';
             return `
-              <a class="wb-related-card" href="../${esc(b.path)}">
+              <a class="wb-related-card" href="${prefix}${esc(cleanPath)}">
                 <div class="wb-related-cover">${cover}</div>
                 <div style="min-width:0;">
                   <div class="wb-related-cat">${esc(b.category)}</div>
@@ -863,7 +869,22 @@
         items.push(...opts.getLocalItems());
       }
       const books = window.LIBRARY_BOOKS || [];
-      const prefix = opts.isSubpage ? '../' : '';
+      const prefix = typeof opts.basePrefix === 'string' ? opts.basePrefix : (opts.isSubpage ? '../' : '');
+      if (window.BIBLE_CATALOG && Array.isArray(window.BIBLE_CATALOG.books)) {
+        window.BIBLE_CATALOG.books
+          .filter((bb) => bb.status === 'published')
+          .forEach((bb) => {
+            items.push({
+              title: `성경 ${bb.number} · ${bb.title} (${bb.engTitle})`,
+              sub: `${bb.groupName} · ${bb.coreTheme}`,
+              badge: '성경 66권',
+              keywords: [bb.title, bb.engTitle, bb.abbr, bb.groupName, bb.coreTheme, '성경', 'bible'].join(' ').toLowerCase(),
+              onSelect: () => {
+                window.location.href = `${prefix}bible/${bb.slug}/`;
+              }
+            });
+          });
+      }
       books.forEach((b) => {
         items.push({
           title: b.title,

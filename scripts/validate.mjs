@@ -265,6 +265,140 @@ if (!fs.existsSync(booksPath)) {
   }
 }
 
+// 3. Validate Bible 66 Multi-Tradition Archive (/bible/) if present
+const bibleCatalogPath = path.join(ROOT, 'bible', 'bible-catalog.js');
+if (fs.existsSync(bibleCatalogPath)) {
+  const bibleReaderPath = path.join(ROOT, 'bible', 'bible-reader.js');
+  if (!fs.existsSync(bibleReaderPath)) {
+    fail('Missing bible/bible-reader.js');
+  } else {
+    checkSyntaxOnly(bibleReaderPath);
+  }
+  const bsb = runScriptInSandbox(bibleCatalogPath);
+  if (bsb) {
+    const catalog = bsb.window.BIBLE_CATALOG;
+    const lenses = bsb.window.BIBLE_LENSES || [];
+    const bibleBooks = (catalog && catalog.books) || [];
+    if (bibleBooks.length !== 66) {
+      fail(`[bible] Expected 66 books in BIBLE_CATALOG.books, got ${bibleBooks.length}`);
+    }
+    const otCount = bibleBooks.filter((b) => b.testament === 'old').length;
+    const ntCount = bibleBooks.filter((b) => b.testament === 'new').length;
+    if (otCount !== 39 || ntCount !== 27) {
+      fail(`[bible] Expected 39 OT + 27 NT books, got ${otCount} OT + ${ntCount} NT`);
+    }
+    if (lenses.length < 5) {
+      fail(`[bible] Expected at least 5 interpretation lenses in BIBLE_LENSES, got ${lenses.length}`);
+    }
+
+    const REQUIRED_PERSPECTIVES = ['reformed', 'catholic', 'critical', 'protestant-sub'];
+    let publishedCount = 0;
+    const seenBibleSlugs = new Set();
+
+    for (const bb of bibleBooks) {
+      const bPrefix = `[bible:${bb.slug || 'unknown'}]`;
+      if (seenBibleSlugs.has(bb.slug)) fail(`${bPrefix} Duplicate Bible slug`);
+      seenBibleSlugs.add(bb.slug);
+      if (bb.status !== 'published') continue;
+      publishedCount += 1;
+
+      const bDir = path.join(ROOT, 'bible', bb.slug);
+      const bHtml = path.join(bDir, 'index.html');
+      const bContent = path.join(bDir, 'content.js');
+
+      if (!fs.existsSync(bDir)) { fail(`${bPrefix} Missing directory bible/${bb.slug}/`); continue; }
+      if (!fs.existsSync(bHtml)) fail(`${bPrefix} Missing bible/${bb.slug}/index.html`);
+      if (!fs.existsSync(bContent)) { fail(`${bPrefix} Missing bible/${bb.slug}/content.js`); continue; }
+
+      const rasters = findRasterImages(bDir);
+      if (rasters.length > 0) {
+        fail(`${bPrefix} Raster images are disallowed: ${rasters.join(', ')}`);
+      }
+
+      if (fs.existsSync(bHtml)) {
+        const htmlStr = fs.readFileSync(bHtml, 'utf8');
+        for (const needle of ['../bible-catalog.js', '../bible-reader.js', '../bible.css', '../../reader/reader.js', 'content.js']) {
+          if (!htmlStr.includes(needle)) fail(`${bPrefix} index.html missing reference to "${needle}"`);
+        }
+      }
+
+      const csb = runScriptInSandbox(bContent);
+      if (!csb) continue;
+      const bd = csb.window.BOOK_DATA;
+      if (!bd) { fail(`${bPrefix} content.js must define window.BOOK_DATA`); continue; }
+      if (!bd.isBibleBook) fail(`${bPrefix} BOOK_DATA.isBibleBook must be true`);
+      if (bd.bibleSlug !== bb.slug) fail(`${bPrefix} BOOK_DATA.bibleSlug ("${bd.bibleSlug}") !== "${bb.slug}"`);
+      if (!bd.number) fail(`${bPrefix} BOOK_DATA.number is required`);
+
+      if (!bd.cover || !bd.cover.thesis) fail(`${bPrefix} cover.thesis is required`);
+      if (!Array.isArray(bd.chapters) || bd.chapters.length < 6) {
+        fail(`${bPrefix} chapters needs at least 6 chapters`);
+      } else {
+        let totalW = 0;
+        let totalHl = 0;
+        const wTypes = new Set();
+        for (const ch of bd.chapters) {
+          if (!ch.id || !ch.badge || !ch.shortTitle || !ch.title || !ch.html) {
+            fail(`${bPrefix} Chapter "${ch.id || 'unnamed'}" missing required fields`);
+          }
+          totalHl += [...(ch.html || '').matchAll(/<mark[\s>]/g)].length;
+          const ws = ch.widgets || [];
+          totalW += ws.length;
+          ws.forEach((w, wi) => {
+            if (!VALID_WIDGET_TYPES.has(w.type)) fail(`${bPrefix} Chapter "${ch.id}" widget[${wi}] invalid type "${w.type}"`);
+            else wTypes.add(w.type);
+          });
+          for (const m of [...(ch.html || '').matchAll(/\{\{WIDGET_(\d+)\}\}/g)]) {
+            if (!ws[Number(m[1])]) fail(`${bPrefix} Chapter "${ch.id}" references missing {{WIDGET_${m[1]}}}`);
+          }
+          if (ch.id !== 'playbook') {
+            if (!ch.perspectives || typeof ch.perspectives !== 'object') {
+              fail(`${bPrefix} Chapter "${ch.id}" missing perspectives object`);
+            } else {
+              for (const pid of REQUIRED_PERSPECTIVES) {
+                const pv = ch.perspectives[pid];
+                if (!pv || !pv.title || !pv.body) {
+                  fail(`${bPrefix} Chapter "${ch.id}" missing perspective "${pid}" (title & body)`);
+                }
+              }
+            }
+            if (!Array.isArray(ch.keyTerms) || ch.keyTerms.length < 1) {
+              fail(`${bPrefix} Chapter "${ch.id}" needs at least 1 Hebrew/Greek keyTerm`);
+            }
+          }
+        }
+        if (totalW < 4) fail(`${bPrefix} Expected at least 4 widgets, got ${totalW}`);
+        if (wTypes.size < 3) fail(`${bPrefix} Expected at least 3 widget types, got ${wTypes.size}`);
+        if (totalHl < 10) fail(`${bPrefix} Expected at least 10 highlights, got ${totalHl}`);
+      }
+
+      if (!Array.isArray(bd.excerpts) || bd.excerpts.length < 3) {
+        fail(`${bPrefix} excerpts needs at least 3 passages`);
+      }
+      const app = bd.appendix;
+      if (!app) {
+        fail(`${bPrefix} appendix is required`);
+      } else {
+        if (!Array.isArray(app.glossary) || app.glossary.length < 6) {
+          fail(`${bPrefix} appendix.glossary needs at least 6 terms`);
+        } else {
+          app.glossary.forEach((g, gi) => {
+            if (!g.term || !g.def) fail(`${bPrefix} appendix.glossary[${gi}] must have both "term" and "def"`);
+          });
+        }
+        if (!Array.isArray(app.quiz) || app.quiz.length < 4) {
+          fail(`${bPrefix} appendix.quiz needs at least 4 questions`);
+        }
+        if (!Array.isArray(app.references) || app.references.length < 2) {
+          fail(`${bPrefix} appendix.references needs at least 2 references`);
+        }
+      }
+    }
+
+    console.log(`Validated Bible 66 Archive (${publishedCount}/66 published, ${lenses.length} lenses).`);
+  }
+}
+
 if (warnings.length) {
   console.warn('\nWarnings:');
   warnings.forEach((w) => console.warn('  ⚠ ' + w));

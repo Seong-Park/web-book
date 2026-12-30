@@ -18,6 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="library.css" />
+  <link rel="stylesheet" href="bible/bible.css" />
 </head>
 <body>
   <header class="top-header">
@@ -65,6 +66,11 @@
         <span>내 서재</span>
         <span class="nav-rail-badge" id="railSavedCount">0</span>
       </button>
+      <a class="nav-rail-btn" href="./bible/" style="text-decoration:none;" title="성경 66권 다중 해석 아카이브">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="12" y1="6" x2="12" y2="13"/><line x1="9" y1="9" x2="15" y2="9"/></svg>
+        <span>성경 66권</span>
+        <span class="nav-rail-badge">66</span>
+      </a>
 
       <div class="rail-divider"></div>
 
@@ -77,6 +83,15 @@
     <!-- Center Main Feed & Bookstore Column -->
     <main class="main-col">
       <nav class="category-strip" id="categoryStrip" aria-label="11대 분야 필터"></nav>
+
+      <a class="bible-promo-card" href="./bible/" aria-label="성경 66권 다중 해석 아카이브 열기">
+        <div>
+          <div class="bible-promo-kicker">SPECIAL ARCHIVE · 구약 39권 + 신약 27권</div>
+          <h2 class="bible-promo-title">성경 66권 다중 해석 아카이브</h2>
+          <p class="bible-promo-desc">객관적 역사·문학·원어 요약을 기본으로 읽고, 개혁주의 · 가톨릭 · 현대 성서비평학 · 개신교 세부 분파 해석 렌즈를 실시간 전환·비교합니다. (파일럿: 창세기 · 욥기 · 로마서 공개 중)</p>
+        </div>
+        <span class="bible-promo-cta">66권 아카이브 열기 →</span>
+      </a>
 
       <section id="continueSlot" aria-label="이어 읽기"></section>
 
@@ -149,12 +164,17 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
       <span>내 서재</span>
     </button>
+    <a class="mobile-tab-btn" href="./bible/" style="text-decoration:none;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>성경 66</span>
+    </a>
   </nav>
 
   <script src="reader/motion.js"></script>
   <script src="reader/features.js"></script>
   <script src="reader/visuals.js"></script>
   <script src="books.js"></script>
+  <script src="bible/bible-catalog.js"></script>
   <script>
     (function () {
       const books = window.LIBRARY_BOOKS || [];

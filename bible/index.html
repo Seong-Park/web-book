@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>성경 66권 다중 해석 아카이브 — 북피드 서재</title>
+  <meta name="description" content="구약 39권과 신약 27권 성경 66권을 객관적 역사·문학 요약과 4대 학파·종파(개혁주의·가톨릭·현대 성서비평학·개신교 세부 분파) 해석 렌즈로 비교해 읽는 오픈 아카이브" />
+  <meta property="og:title" content="성경 66권 다중 해석 아카이브 — 북피드 서재" />
+  <meta property="og:description" content="객관적 요약 + 개혁주의·가톨릭·성서비평학·개신교 분파 해석 렌즈 실시간 스위처" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23432042'/%3E%3Cpath d='M18 18h20a8 8 0 0 1 8 8v20H26a8 8 0 0 0-8 8V18z' fill='%23fdfbf7'/%3E%3Ccircle cx='34' cy='31' r='5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#372043" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../library.css" />
+  <link rel="stylesheet" href="./bible.css" />
+</head>
+<body class="bible-hub-page">
+  <header class="top-header">
+    <div class="top-header-inner">
+      <a href="../" class="brand-mark" title="북피드 서재 홈으로 돌아가기">
+        <span class="brand-logo-box" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </span>
+        <span class="brand-text">북피드 서재</span>
+      </a>
+
+      <div class="global-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="bibleSearch" placeholder="성경 권명(예: 창세기, 욥기, 로마서), 약자, 주제 검색..." aria-label="성경 66권 검색" />
+      </div>
+
+      <div class="header-right">
+        <a href="../" class="wb-pwa-btn" style="display:inline-flex;text-decoration:none;align-items:center;">전체 서재</a>
+        <button class="icon-action-btn" id="themeToggle" type="button" aria-label="화면 테마 전환"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="bible-hub-main">
+    <section class="bible-hero-banner" aria-label="성경 66권 아카이브 소개">
+      <div class="bible-hero-kicker">66 Books · Objective Base + 4-School Interpretation Switcher</div>
+      <h1 class="bible-hero-title">성경 66권 다중 해석 아카이브</h1>
+      <p class="bible-hero-desc">
+        구약 39권과 신약 27권을 먼저 역사·문학·원어 중심의 <strong>객관적 요약</strong>으로 담백하게 읽고,
+        상단 <strong>해석 렌즈 스위처</strong>를 눌러 개혁주의·가톨릭·현대 성서비평학·개신교 세부 분파가 같은 본문을 어떻게 다르게 읽어 내는지 한 화면에서 비교합니다.
+      </p>
+      <div class="bible-hero-stats" id="bibleHeroStats"></div>
+    </section>
+
+    <section class="bible-lens-guide" id="bibleLensGuide" aria-label="5대 해석 렌즈 안내"></section>
+
+    <section id="publishedSection" aria-label="지금 읽을 수 있는 성경 웹북">
+      <div class="bible-group-header">
+        <h2 class="bible-group-title">지금 읽을 수 있는 성경 웹북 (파일럿 · 심층판)</h2>
+        <span class="bible-group-eng" id="publishedCountLabel"></span>
+      </div>
+      <div class="bible-published-grid" id="publishedGrid"></div>
+    </section>
+
+    <section aria-label="성경 66권 전체 정경 지도">
+      <div class="bible-hub-controls">
+        <div class="bible-filter-row" id="testamentFilterRow" role="tablist" aria-label="구약 신약 필터">
+          <button type="button" class="bible-filter-btn active" data-filter="all">전체 66권</button>
+          <button type="button" class="bible-filter-btn" data-filter="old">구약 39권</button>
+          <button type="button" class="bible-filter-btn" data-filter="new">신약 27권</button>
+          <button type="button" class="bible-filter-btn" data-filter="published">발간 완료만</button>
+        </div>
+        <div class="bible-filter-row" id="groupFilterRow" aria-label="성경 권군 필터"></div>
+      </div>
+
+      <div id="canonGroupsContainer"></div>
+    </section>
+  </main>
+
+  <script src="../books.js"></script>
+  <script src="./bible-catalog.js"></script>
+  <script src="../reader/visuals.js"></script>
+  <script src="../reader/motion.js"></script>
+  <script src="../reader/features.js"></script>
+  <script>
+    (function () {
+      const catalog = window.BIBLE_CATALOG;
+      const lenses = window.BIBLE_LENSES || [];
+      if (!catalog) return;
+
+      const books = catalog.books || [];
+      const groups = catalog.groups || [];
+
+      let activeFilter = 'all';
+      let activeGroup = 'all';
+      let searchQuery = '';
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Theme persistence (shared with main library)
+      const THEME_KEY = 'webbook_theme';
+      const themeBtn = document.getElementById('themeToggle');
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        if (themeBtn) {
+          themeBtn.innerHTML = t === 'dark'
+            ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>'
+            : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        }
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          localStorage.setItem(THEME_KEY, next);
+          applyTheme(next);
+        });
+      }
+
+      // Hero stats
+      const publishedBooks = books.filter((b) => b.status === 'published');
+      const totalChapters = books.reduce((sum, b) => sum + (b.chaptersCount || 0), 0);
+      document.getElementById('bibleHeroStats').innerHTML = `
+        <span class="bible-hero-stat"><strong>66권</strong> 구약 39 · 신약 27</span>
+        <span class="bible-hero-stat"><strong>${totalChapters.toLocaleString('ko-KR')}장</strong> 전체 성경 장 수</span>
+        <span class="bible-hero-stat"><strong>${publishedBooks.length}권</strong> 심층판 발간 완료</span>
+        <span class="bible-hero-stat"><strong>5종</strong> 학파·종파 해석 렌즈</span>
+      `;
+
+      // Lens guide cards
+      document.getElementById('bibleLensGuide').innerHTML = lenses
+        .filter((l) => l.id !== 'compare')
+        .map(
+          (l) => `
+          <div class="bible-lens-guide-card">
+            <div class="bible-lens-guide-head">
+              <span class="bible-lens-dot" style="background:var(--lens-${esc(l.tone)});"></span>
+              <span>${esc(l.label)}</span>
+            </div>
+            <p>${esc(l.desc)}</p>
+          </div>`
+        )
+        .join('');
+
+      // Published pilot showcase cards
+      document.getElementById('publishedCountLabel').textContent = `${publishedBooks.length} / 66권 공개 중`;
+      document.getElementById('publishedGrid').innerHTML = publishedBooks
+        .map((b) => {
+          const coverBook = {
+            slug: 'bible-' + b.slug,
+            number: b.number,
+            title: b.title,
+            subtitle: `${b.engTitle} (${b.chaptersCount}장)`,
+            author: b.groupName,
+            categoryId: b.testament === 'old' ? 'bible-ot' : 'bible-nt',
+            sourceTier: 'original',
+            visualMotif: b.visualMotif
+          };
+          const coverSvg = window.WebBookVisuals ? window.WebBookVisuals.renderCoverSVG(coverBook) : '';
+          return `
+            <a class="bible-featured-card" href="./${esc(b.slug)}/">
+              <div class="bible-featured-cover">${coverSvg}</div>
+              <div class="bible-featured-meta">
+                <div class="bible-featured-badges">
+                  <span class="bible-pill live">읽기 가능</span>
+                  <span class="bible-pill">${b.testament === 'old' ? '구약' : '신약'} · ${esc(b.groupName)}</span>
+                  <span class="bible-pill">${b.chaptersCount}장</span>
+                </div>
+                <h3 class="bible-featured-title">${esc(b.number)}. ${esc(b.title)}</h3>
+                <div class="bible-featured-sub">${esc(b.engTitle)} · ${esc(b.readTime || '심층판')}</div>
+                <p class="bible-featured-desc">${esc(b.coreTheme)}</p>
+                <div class="bible-featured-foot">객관 요약 + 4대 학파 렌즈로 열기 →</div>
+              </div>
+            </a>`;
+        })
+        .join('');
+
+      // Group filter buttons
+      const groupFilterRow = document.getElementById('groupFilterRow');
+      function renderGroupFilters() {
+        const visibleGroups = groups.filter((g) => activeFilter === 'all' || activeFilter === 'published' || g.testament === activeFilter);
+        groupFilterRow.innerHTML =
+          `<button type="button" class="bible-filter-btn ${activeGroup === 'all' ? 'active' : ''}" data-group="all">전체 권군</button>` +
+          visibleGroups
+            .map(
+              (g) => `<button type="button" class="bible-filter-btn ${activeGroup === g.id ? 'active' : ''}" data-group="${esc(g.id)}">${esc(g.name)} (${g.count})</button>`
+            )
+            .join('');
+        groupFilterRow.querySelectorAll('[data-group]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeGroup = btn.dataset.group;
+            renderGroupFilters();
+            renderCanon();
+          });
+        });
+      }
+
+      function renderCanon() {
+        const q = searchQuery.trim().toLowerCase();
+        const container = document.getElementById('canonGroupsContainer');
+
+        const filteredGroups = groups.filter((g) => {
+          if (activeFilter === 'old' && g.testament !== 'old') return false;
+          if (activeFilter === 'new' && g.testament !== 'new') return false;
+          if (activeGroup !== 'all' && g.id !== activeGroup) return false;
+          return true;
+        });
+
+        const html = filteredGroups
+          .map((g) => {
+            const list = books.filter((b) => {
+              if (b.groupId !== g.id) return false;
+              if (activeFilter === 'published' && b.status !== 'published') return false;
+              if (q) {
+                const hay = `${b.number} ${b.title} ${b.engTitle} ${b.abbr} ${b.groupName} ${b.coreTheme} ${b.era}`.toLowerCase();
+                if (!hay.includes(q)) return false;
+              }
+              return true;
+            });
+            if (!list.length) return '';
+
+            const cardsHtml = list
+              .map((b) => {
+                const isLive = b.status === 'published';
+                const tag = isLive ? 'a' : 'div';
+                const hrefAttr = isLive ? ` href="./${esc(b.slug)}/"` : '';
+                return `
+                  <${tag} class="bible-canon-card ${isLive ? 'published' : 'planned'}"${hrefAttr}>
+                    <div class="bible-canon-top">
+                      <span class="bible-canon-num">No.${esc(b.number)} · ${esc(b.abbr)} · ${b.chaptersCount}장</span>
+                      <span class="bible-pill ${isLive ? 'live' : ''}">${isLive ? '읽기 가능' : '준비 중'}</span>
+                    </div>
+                    <h4 class="bible-canon-title">${esc(b.title)}</h4>
+                    <div class="bible-canon-eng">${esc(b.engTitle)}</div>
+                    <p class="bible-canon-theme">${esc(b.coreTheme)}</p>
+                  </${tag}>`;
+              })
+              .join('');
+
+            return `
+              <section class="bible-group-section">
+                <div class="bible-group-header">
+                  <h3 class="bible-group-title">${g.testament === 'old' ? '구약' : '신약'} · ${esc(g.name)} (${list.length}권)</h3>
+                  <span class="bible-group-eng">${esc(g.eng)}</span>
+                </div>
+                <div class="bible-canon-grid">${cardsHtml}</div>
+              </section>`;
+          })
+          .filter(Boolean)
+          .join('');
+
+        container.innerHTML =
+          html ||
+          '<div class="empty-state"><p><strong>조건에 맞는 성경 권이 없습니다.</strong></p><p>검색어나 필터를 초기화해 전체 66권 지도를 확인해 보세요.</p></div>';
+      }
+
+      document.getElementById('testamentFilterRow').querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          activeGroup = 'all';
+          document.getElementById('testamentFilterRow').querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderGroupFilters();
+          renderCanon();
+        });
+      });
+
+      document.getElementById('bibleSearch').addEventListener('input', (e) => {
+        searchQuery = e.target.value || '';
+        renderCanon();
+      });
+
+      renderGroupFilters();
+      renderCanon();
+    })();
+  </script>
+</body>
+</html>
