@@ -195,6 +195,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "relativity-einstein",
     "path": "./relativity-einstein/",
+    "cover": "./relativity-einstein/cover.webp",
     "number": "006",
     "title": "상대성 이론: 특수 상대성 이론과 일반 상대성 이론",
     "subtitle": "Relativity: The Special and General Theory (1916)",
@@ -220,6 +221,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "influence-cialdini",
     "path": "./influence-cialdini/",
+    "cover": "./influence-cialdini/cover.webp",
     "number": "007",
     "title": "설득의 심리학",
     "subtitle": "Influence: The Psychology of Persuasion (1984)",
@@ -245,6 +247,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "wealth-of-nations",
     "path": "./wealth-of-nations/",
+    "cover": "./wealth-of-nations/cover.webp",
     "number": "008",
     "title": "국부론",
     "subtitle": "An Inquiry into the Nature and Causes of the Wealth of Nations (1776)",
@@ -270,6 +273,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "innovators-dilemma",
     "path": "./innovators-dilemma/",
+    "cover": "./innovators-dilemma/cover.webp",
     "number": "009",
     "title": "혁신 기업의 딜레마",
     "subtitle": "The Innovator's Dilemma: When New Technologies Cause Great Firms to Fail (1997)",
@@ -295,6 +299,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "guns-germs-and-steel",
     "path": "./guns-germs-and-steel/",
+    "cover": "./guns-germs-and-steel/cover.webp",
     "number": "010",
     "title": "총, 균, 쇠",
     "subtitle": "Guns, Germs, and Steel: The Fates of Human Societies (1997)",
@@ -320,6 +325,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "meditations",
     "path": "./meditations/",
+    "cover": "./meditations/cover.webp",
     "number": "011",
     "title": "명상록",
     "subtitle": "Meditations (Τὰ εἰς ἑαυτόν)",
@@ -345,6 +351,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "why-we-sleep",
     "path": "./why-we-sleep/",
+    "cover": "./why-we-sleep/cover.webp",
     "number": "012",
     "title": "우리는 왜 잠을 자야 할까",
     "subtitle": "Why We Sleep: Unlocking the Power of Sleep and Dreams (2017)",
@@ -370,6 +377,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "mythical-man-month",
     "path": "./mythical-man-month/",
+    "cover": "./mythical-man-month/cover.webp",
     "number": "013",
     "title": "맨머스 미신: 소프트웨어 공학에 관한 에세이",
     "subtitle": "The Mythical Man-Month: Essays on Software Engineering (1975)",
@@ -395,6 +403,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "design-of-everyday-things",
     "path": "./design-of-everyday-things/",
+    "cover": "./design-of-everyday-things/cover.webp",
     "number": "014",
     "title": "디자인과 인간 심리",
     "subtitle": "The Design of Everyday Things (1988/2013)",
@@ -420,6 +429,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "master-algorithm",
     "path": "./master-algorithm/",
+    "cover": "./master-algorithm/cover.webp",
     "number": "015",
     "title": "마스터 알고리즘: 머신러닝은 어떻게 모든 것을 바꾸는가",
     "subtitle": "The Master Algorithm: How the Quest for the Ultimate Learning Machine Will Remake Our World (2015)",
@@ -445,6 +455,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "selfish-gene",
     "path": "./selfish-gene/",
+    "cover": "./selfish-gene/cover.webp",
     "number": "016",
     "title": "이기적 유전자",
     "subtitle": "The Selfish Gene (1976 / 30th Anniversary Edition)",
@@ -470,6 +481,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "power-of-habit",
     "path": "./power-of-habit/",
+    "cover": "./power-of-habit/cover.webp",
     "number": "017",
     "title": "습관의 힘",
     "subtitle": "The Power of Habit: Why We Do What We Do in Life and Business (2012)",
@@ -495,6 +507,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "capital-in-the-twenty-first-century",
     "path": "./capital-in-the-twenty-first-century/",
+    "cover": "./capital-in-the-twenty-first-century/cover.webp",
     "number": "018",
     "title": "21세기 자본",
     "subtitle": "Capital in the Twenty-First Century (2013)",
