@@ -13,6 +13,7 @@
   const BACK_HREF = typeof window.BOOK_BACK_HREF === 'string' ? window.BOOK_BACK_HREF : BASE_PREFIX;
   const BACK_LABEL = typeof window.BOOK_BACK_LABEL === 'string' ? window.BOOK_BACK_LABEL : '서재';
   const BACK_END_LABEL = typeof window.BOOK_BACK_END_LABEL === 'string' ? window.BOOK_BACK_END_LABEL : '서재로 돌아가기';
+  const ENGINE_BASE = ((document.currentScript && document.currentScript.src) || '').replace(/reader\.js(?:[?#].*)?$/, '') || `${BASE_PREFIX}reader/`;
   const STORAGE_KEYS = {
     theme: 'webbook_theme',
     fontSize: 'webbook_font_size',
@@ -56,7 +57,8 @@
     top: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>',
     theme: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" fill-opacity="0.25"/></svg>',
     play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
-    pause: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>'
+    pause: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
+    pdf: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg>'
   };
 
   // Build normalized chapter list
@@ -90,6 +92,7 @@
             <button class="btn-secondary" id="coverOriginalBtn" type="button">원문 보기</button>
             <button class="btn-secondary" id="coverBookmarkBtn" type="button">${ICONS.bookmark} <span>서재에 담기</span></button>
             <button class="btn-secondary" id="coverLikeBtn" type="button">${ICONS.heart} <span>추천</span></button>
+            <button class="btn-secondary" id="coverPdfBtn" type="button" data-pdf-action>${ICONS.pdf} <span>PDF로 저장</span></button>
           </div>
         </div>
       </section>
@@ -317,6 +320,7 @@
         <button class="icon-btn" id="topSearchBtn" aria-label="책 내 및 전체 빠른 검색" title="빠른 검색 (Cmd/Ctrl + K 또는 /)">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
+        <button class="icon-btn" id="topPdfBtn" type="button" data-pdf-action aria-label="책 전체를 PDF로 저장" title="책 전체를 PDF로 저장">${ICONS.pdf}</button>
         <button class="icon-btn" id="topBookmarkBtn" aria-label="내 서재에 담기" title="내 서재에 담기">${ICONS.bookmark}</button>
         <button class="aa-btn" id="settingsToggle" aria-label="글자 크기 및 화면 테마 설정" aria-expanded="false">Aa</button>
       </div>
@@ -1056,6 +1060,52 @@
     }
     coverOriginalBtn.addEventListener('click', openOriginalModal);
   }
+
+  // Feature: Clean Book-Style PDF Export (lazy-loaded reader/print.js + print.css)
+  const printCtx = { book, chapters, coverSvg };
+  let printEnginePromise = null;
+  function loadPrintEngine() {
+    if (printEnginePromise) return printEnginePromise;
+    const cssReady = new Promise((resolve) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = `${ENGINE_BASE}print.css`;
+      link.onload = resolve;
+      link.onerror = resolve;
+      document.head.appendChild(link);
+    });
+    const jsReady = window.WebBookPrint
+      ? Promise.resolve()
+      : new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = `${ENGINE_BASE}print.js`;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+    printEnginePromise = Promise.all([cssReady, jsReady]).then(() => window.WebBookPrint);
+    printEnginePromise.catch(() => { printEnginePromise = null; });
+    return printEnginePromise;
+  }
+
+  async function exportPdf() {
+    stopAutoScroll();
+    try {
+      const engine = await loadPrintEngine();
+      if (!engine) throw new Error('print engine unavailable');
+      if (motion) motion.showToast('인쇄 창에서 대상(프린터)을 “PDF로 저장”으로 선택하세요.');
+      await engine.print(printCtx);
+    } catch (_) {
+      if (motion) motion.showToast('PDF 엔진을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }
+  }
+
+  document.querySelectorAll('[data-pdf-action]').forEach((btn) => btn.addEventListener('click', exportPdf));
+  window.addEventListener('beforeprint', () => {
+    if (window.WebBookPrint) window.WebBookPrint.ensure(printCtx);
+  });
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2000));
+  idle(() => { loadPrintEngine().catch(() => {}); });
 
   const initialHash = location.hash.replace('#', '');
   if (initialHash) {

@@ -1231,3 +1231,12 @@ img { max-width: 100%; display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Print fallback — the full book layout lives in reader/print.css (lazy-loaded).
+   If printing starts before it loads, at least strip the interactive chrome. */
+@media print {
+  .progress-track, .topbar, .settings-popover, .drawer-overlay, .sidebar,
+  .reader-remote, .cover-actions, .quote-copy-btn, .book-end-card, #bookNotesSlot {
+    display: none !important;
+  }
+}

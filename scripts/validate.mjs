@@ -74,7 +74,7 @@ function findRasterImages(dir) {
 }
 
 // 1. Validate shared reader scripts syntax
-for (const rel of ['reader/visuals.js', 'reader/widgets.js', 'reader/motion.js', 'reader/features.js', 'reader/reader.js', 'sw.js']) {
+for (const rel of ['reader/visuals.js', 'reader/widgets.js', 'reader/motion.js', 'reader/features.js', 'reader/reader.js', 'reader/print.js', 'sw.js']) {
   const full = path.join(ROOT, rel);
   if (!fs.existsSync(full)) {
     fail(`Missing required shared engine file: ${rel}`);

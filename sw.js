@@ -2,7 +2,7 @@
    Web Book Offline Service Worker (sw.js)
    Network-first with automatic offline cache for visited books & reader engine.
    ========================================================================== */
-const CACHE_NAME = 'webbook-v2-offline';
+const CACHE_NAME = 'webbook-v3-offline';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -17,7 +17,9 @@ const CORE_ASSETS = [
   './reader/widgets.js',
   './reader/motion.js',
   './reader/features.js',
-  './reader/reader.js'
+  './reader/reader.js',
+  './reader/print.js',
+  './reader/print.css'
 ];
 
 self.addEventListener('install', (event) => {

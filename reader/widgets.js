@@ -491,6 +491,7 @@
 
   window.WebBookWidgets = {
     renderWidgetHTML,
-    bindWidgets
+    bindWidgets,
+    evalPresetFormula
   };
 })();
