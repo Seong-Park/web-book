@@ -2275,6 +2275,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "the-body-keeps-the-score",
     "path": "./the-body-keeps-the-score/",
+    "cover": "./the-body-keeps-the-score/cover.webp",
     "number": "085",
     "title": "몸은 기억한다",
     "subtitle": "The Body Keeps the Score: Brain, Mind, and Body in the Healing of Trauma (2014)",
@@ -2305,6 +2306,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "pragmatic-programmer",
     "path": "./pragmatic-programmer/",
+    "cover": "./pragmatic-programmer/cover.webp",
     "number": "086",
     "title": "실용주의 프로그래머",
     "subtitle": "The Pragmatic Programmer: From Journeyman to Master (1999)",
@@ -2334,6 +2336,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "a-pattern-language",
     "path": "./a-pattern-language/",
+    "cover": "./a-pattern-language/cover.webp",
     "number": "087",
     "title": "패턴 랭귀지",
     "subtitle": "A Pattern Language: Towns, Buildings, Construction (1977)",
@@ -2363,6 +2366,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "mere-christianity",
     "path": "./mere-christianity/",
+    "cover": "./mere-christianity/cover.webp",
     "number": "088",
     "title": "순전한 기독교",
     "subtitle": "Mere Christianity (1952)",

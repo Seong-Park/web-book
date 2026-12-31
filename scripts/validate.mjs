@@ -143,13 +143,17 @@ if (!fs.existsSync(booksPath)) {
         continue;
       }
 
-      // Enforce zero raster images for all new books
+      // Enforce zero raster images in body; allow optional single lightweight cover.webp (<= 65KB)
       const rasters = findRasterImages(bookDir);
-      if (rasters.length > 0) {
-        fail(`${prefix} Raster images are disallowed to minimize storage cost: ${rasters.join(', ')}`);
-      }
-      if (book.cover) {
-        fail(`${prefix} New books should omit "cover" to use zero-image generative SVG covers`);
+      for (const r of rasters) {
+        if (path.basename(r) === 'cover.webp') {
+          const sizeKB = fs.statSync(path.join(ROOT, r)).size / 1024;
+          if (sizeKB > 65) {
+            fail(`${prefix} cover.webp (${sizeKB.toFixed(1)} KB) exceeds 65 KB budget`);
+          }
+        } else {
+          fail(`${prefix} Raster images other than cover.webp are disallowed: ${r}`);
+        }
       }
 
       // Verify index.html loads shared reader engine

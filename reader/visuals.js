@@ -323,10 +323,6 @@
 
   function renderCoverSVG(book, options) {
     const opts = options || {};
-    if (book.cover) {
-      return `<img src="${esc(book.cover)}" alt="${esc(book.title)} 책 표지" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
-    }
-
     const theme = CATEGORY_THEMES[book.categoryId] || CATEGORY_THEMES['tech-ai'];
     const seed = hashString(book.slug || book.title);
     const motif = book.visualMotif || theme.motif;
@@ -339,6 +335,61 @@
     const yearText = book.year ? String(book.year) : '';
     const numText = book.number || '001';
     const tierText = book.sourceTier === 'original' ? '원문 기반' : '오픈소스 검증';
+
+    let coverUrl = typeof book.cover === 'string' ? book.cover : null;
+    if (!coverUrl && typeof window !== 'undefined' && Array.isArray(window.LIBRARY_BOOKS)) {
+      const reg = window.LIBRARY_BOOKS.find((b) => b.slug === book.slug);
+      if (reg && typeof reg.cover === 'string') coverUrl = reg.cover;
+    }
+
+    if (coverUrl) {
+      const inBookSubdir = typeof window !== 'undefined' && window.BOOK_DATA && window.BOOK_DATA.slug === book.slug;
+      if (inBookSubdir && coverUrl.startsWith('./' + book.slug + '/')) {
+        coverUrl = './' + coverUrl.slice(('./' + book.slug + '/').length);
+      }
+      const scrimTop = 'st_' + seed + '_' + (opts.compact ? 'c' : 'f');
+      const scrimBot = 'sb_' + seed + '_' + (opts.compact ? 'c' : 'f');
+      return `
+        <svg viewBox="0 0 400 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(book.title)} 책 표지">
+          <defs>
+            <linearGradient id="${scrimTop}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#090D16" stop-opacity="0.82"/>
+              <stop offset="55%" stop-color="#090D16" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="${scrimBot}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#090D16" stop-opacity="0"/>
+              <stop offset="45%" stop-color="#090D16" stop-opacity="0.48"/>
+              <stop offset="100%" stop-color="#090D16" stop-opacity="0.90"/>
+            </linearGradient>
+            <linearGradient id="${spineId}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#000000" stop-opacity="0.52"/>
+              <stop offset="65%" stop-color="#000000" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="580" fill="${theme.bg1}"/>
+          <image href="${esc(coverUrl)}" x="0" y="0" width="400" height="580" preserveAspectRatio="xMidYMid slice"/>
+          <rect x="0" y="0" width="400" height="230" fill="url(#${scrimTop})"/>
+          <rect x="0" y="370" width="400" height="210" fill="url(#${scrimBot})"/>
+          <!-- Top editorial typography -->
+          <text x="40" y="48" fill="${theme.warm}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1">${esc(theme.label)} · NO.${esc(numText)}</text>
+          <g font-family="'Noto Serif KR', Georgia, serif" fill="#FFFFFF" font-weight="700" style="text-shadow:0 2px 12px rgba(0,0,0,0.45)">
+            ${titleLines
+              .map((line, i) => `<text x="40" y="${96 + i * 42}" font-size="${titleLines.length > 2 ? 29 : 34}" letter-spacing="-0.8">${esc(line)}</text>`)
+              .join('')}
+          </g>
+          <text x="40" y="${108 + titleLines.length * 40}" fill="#E2E8F0" fill-opacity="0.92" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12.5">${esc(subText)}</text>
+          <!-- Bottom author & edition band -->
+          <line x1="40" y1="514" x2="366" y2="514" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+          <text x="40" y="544" fill="#FFFFFF" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="15" font-weight="700">${esc(authorText)}</text>
+          <text x="366" y="544" text-anchor="end" fill="${theme.warm}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12" font-weight="700">${yearText ? esc(yearText) + ' · ' : ''}${tierText}</text>
+          <!-- Realistic book spine -->
+          <rect x="0" y="0" width="20" height="580" fill="url(#${spineId})"/>
+          <line x1="20" y1="0" x2="20" y2="580" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"/>
+        </svg>
+      `;
+    }
 
     const spineOverlay = `
       <rect x="0" y="0" width="22" height="580" fill="url(#${spineId})"/>
