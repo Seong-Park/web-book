@@ -87,6 +87,7 @@
           ${coverObj.thesis ? `<div class="cover-thesis">${esc(coverObj.thesis)}</div>` : ''}
           <div class="cover-actions">
             <button class="btn-primary" data-goto="${esc((book.chapters && book.chapters[0] && book.chapters[0].id) || 'prologue')}">이어서 쭉 읽기</button>
+            <button class="btn-secondary" id="coverOriginalBtn" type="button">원문 보기</button>
             <button class="btn-secondary" id="coverBookmarkBtn" type="button">${ICONS.bookmark} <span>서재에 담기</span></button>
             <button class="btn-secondary" id="coverLikeBtn" type="button">${ICONS.heart} <span>추천</span></button>
           </div>
@@ -963,6 +964,97 @@
 
     // Feature 9: PWA offline support
     features.initPWA(`${BASE_PREFIX}sw.js`);
+  }
+
+  // Feature: Original Text & Bilingual Excerpt Modal (Lazy-loaded)
+  const coverOriginalBtn = document.getElementById('coverOriginalBtn');
+  if (coverOriginalBtn) {
+    let origModal = null;
+    async function openOriginalModal() {
+      if (!origModal) {
+        origModal = document.createElement('div');
+        origModal.id = 'originalTextModal';
+        origModal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;';
+        origModal.innerHTML = `
+          <div style="background:var(--card-bg, #ffffff);color:var(--ink, #0f172a);max-width:780px;width:100%;max-height:85vh;border-radius:16px;border:1px solid var(--border, #e2e8f0);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,0.28);">
+            <div style="padding:18px 22px;border-bottom:1px solid var(--border, #e2e8f0);display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--accent, #0f766e);letter-spacing:0.04em;">ORIGINAL TEXT · 원문 대조</div>
+                <div style="font-size:17px;font-weight:700;margin-top:2px;">${esc(book.title)}${book.subtitle ? ` — ${esc(book.subtitle)}` : ''}</div>
+              </div>
+              <button type="button" id="closeOrigModalBtn" aria-label="닫기" style="background:transparent;border:1px solid var(--border, #cbd5e1);color:inherit;border-radius:8px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;">${ICONS.close}</button>
+            </div>
+            <div id="origModalBody" style="padding:22px;overflow-y:auto;line-height:1.75;font-size:15px;">
+              <p style="opacity:0.7;">원문 데이터를 불러오는 중입니다...</p>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(origModal);
+        origModal.addEventListener('click', (e) => {
+          if (e.target === origModal) origModal.style.display = 'none';
+        });
+        const closeBtn = origModal.querySelector('#closeOrigModalBtn');
+        if (closeBtn) closeBtn.addEventListener('click', () => { origModal.style.display = 'none'; });
+
+        const bodyEl = origModal.querySelector('#origModalBody');
+        let fullText = null;
+        try {
+          const resp = await fetch('./original.txt');
+          if (resp.ok) {
+            const txt = await resp.text();
+            if (txt && txt.trim().length > 100) fullText = txt;
+          }
+        } catch (_) {}
+
+        const excerptsHtml = Array.isArray(book.excerpts) && book.excerpts.length
+          ? book.excerpts.map((ex, i) => `
+              <div style="padding:16px;border:1px solid var(--border, #e2e8f0);border-radius:12px;margin-bottom:14px;">
+                <div style="font-size:12px;font-weight:700;color:var(--accent, #0f766e);margin-bottom:6px;">#${i + 1} · ${esc(ex.location || '')}</div>
+                ${ex.original ? `<blockquote style="margin:0 0 10px 0;padding-left:12px;border-left:3px solid var(--accent, #0f766e);font-family:Georgia,serif;font-size:14.5px;opacity:0.92;">${esc(ex.original)}</blockquote>` : ''}
+                <p style="margin:0;font-weight:500;">${esc(ex.quote || '')}</p>
+              </div>
+            `).join('')
+          : '';
+
+        const refs = (book.appendix && Array.isArray(book.appendix.references)) ? book.appendix.references : [];
+        const refsHtml = refs.length
+          ? `<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border, #e2e8f0);">
+              <div style="font-size:13px;font-weight:700;margin-bottom:8px;">공식 원문 및 검증 출처</div>
+              <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;">
+                ${refs.map((r) => {
+                  const label = typeof r === 'string' ? r : (r.title || r.label || r.url || '');
+                  const url = typeof r === 'object' && r.url ? r.url : null;
+                  return `<li>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent, #0f766e);text-decoration:underline;">${esc(label)}</a>` : esc(label)}</li>`;
+                }).join('')}
+              </ul>
+            </div>`
+          : '';
+
+        if (fullText) {
+          bodyEl.innerHTML = `
+            <div style="margin-bottom:14px;font-size:13px;padding:10px 14px;border-radius:10px;background:rgba(15,118,110,0.08);color:var(--accent, #0f766e);font-weight:600;">
+              퍼블릭 도메인 원문 파일(original.txt)을 불러왔습니다.
+            </div>
+            <pre style="white-space:pre-wrap;font-family:Georgia,serif;font-size:14.5px;line-height:1.8;margin:0 0 20px 0;">${esc(fullText)}</pre>
+            ${refsHtml}
+          `;
+        } else {
+          const notice = book.sourceTier === 'original'
+            ? '핵심 원문 발췌와 번역 대조를 제공합니다. 아래 출처 링크에서 원문 전문을 바로 열람할 수 있습니다.'
+            : '저작권 보호 도서이므로 공정 이용 범위의 핵심 원문 발췌 대조와 공식 원서·출처 링크를 제공합니다.';
+          bodyEl.innerHTML = `
+            <div style="margin-bottom:16px;font-size:13px;padding:10px 14px;border-radius:10px;background:rgba(15,118,110,0.08);color:var(--accent, #0f766e);font-weight:600;">
+              ${notice}
+            </div>
+            ${excerptsHtml}
+            ${refsHtml}
+          `;
+        }
+      } else {
+        origModal.style.display = 'flex';
+      }
+    }
+    coverOriginalBtn.addEventListener('click', openOriginalModal);
   }
 
   const initialHash = location.hash.replace('#', '');

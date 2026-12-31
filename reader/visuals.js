@@ -323,14 +323,141 @@
 
   function renderCoverSVG(book, options) {
     const opts = options || {};
+    if (book.cover) {
+      return `<img src="${esc(book.cover)}" alt="${esc(book.title)} 책 표지" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
+    }
+
     const theme = CATEGORY_THEMES[book.categoryId] || CATEGORY_THEMES['tech-ai'];
     const seed = hashString(book.slug || book.title);
     const motif = book.visualMotif || theme.motif;
+    const styleVariant = seed % 4;
     const gradId = 'bk_' + seed + '_' + (opts.compact ? 'c' : 'f');
-    const titleLines = wrapLines(book.title, 11);
-    const subText = (book.subtitle || '').length > 34 ? book.subtitle.slice(0, 34) + '…' : (book.subtitle || '');
+    const spineId = 'sp_' + seed + '_' + (opts.compact ? 'c' : 'f');
+    const titleLines = wrapLines(book.title, 10);
+    const subText = (book.subtitle || '').length > 32 ? book.subtitle.slice(0, 32) + '…' : (book.subtitle || '');
     const authorText = (book.author || '').replace(/\s*\([^)]*\)/g, '');
+    const yearText = book.year ? String(book.year) : '';
+    const numText = book.number || '001';
+    const tierText = book.sourceTier === 'original' ? '원문 기반' : '오픈소스 검증';
 
+    const spineOverlay = `
+      <rect x="0" y="0" width="22" height="580" fill="url(#${spineId})"/>
+      <line x1="22" y1="0" x2="22" y2="580" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+      <line x1="24" y1="0" x2="24" y2="580" stroke="#000000" stroke-opacity="0.28" stroke-width="1"/>
+    `;
+
+    // Style 0: Penguin Classics 3-Band Edition
+    if (styleVariant === 0) {
+      return `
+        <svg viewBox="0 0 400 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(book.title)} 책 표지">
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${theme.bg1}"/>
+              <stop offset="100%" stop-color="${theme.bg2}"/>
+            </linearGradient>
+            <linearGradient id="${spineId}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#000000" stop-opacity="0.45"/>
+              <stop offset="65%" stop-color="#000000" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="580" fill="url(#${gradId})"/>
+          <g opacity="0.72" transform="translate(0, 72)">${buildPortraitMotif(motif, seed, theme.accent, theme.warm)}</g>
+          <!-- Classic cream editorial band -->
+          <rect x="22" y="130" width="378" height="236" fill="#F8F5EE"/>
+          <rect x="22" y="130" width="378" height="5" fill="${theme.accent}"/>
+          <rect x="22" y="361" width="378" height="5" fill="${theme.warm}"/>
+          <text x="48" y="168" fill="#475569" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">${esc(theme.label.toUpperCase())} · NO.${esc(numText)}</text>
+          <g font-family="'Noto Serif KR', Georgia, serif" fill="#0F172A" font-weight="700">
+            ${titleLines
+              .map((line, i) => `<text x="48" y="${216 + i * 42}" font-size="${titleLines.length > 2 ? 28 : 33}" letter-spacing="-0.8">${esc(line)}</text>`)
+              .join('')}
+          </g>
+          <text x="48" y="${228 + titleLines.length * 40}" fill="#64748B" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12.5">${esc(subText)}</text>
+          <!-- Top & bottom metadata -->
+          <text x="48" y="64" fill="${theme.ink}" fill-opacity="0.88" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="14" font-weight="600">${esc(authorText)}</text>
+          <text x="366" y="64" text-anchor="end" fill="${theme.warm}" font-family="ui-monospace, monospace" font-size="13" font-weight="700">${esc(yearText)}</text>
+          <text x="48" y="538" fill="${theme.ink}" fill-opacity="0.72" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="11.5" font-weight="600">BOOKFEED CLASSICS</text>
+          <text x="366" y="538" text-anchor="end" fill="${theme.accent}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="11.5" font-weight="700">${tierText}</text>
+          ${spineOverlay}
+        </svg>
+      `;
+    }
+
+    // Style 1: Swiss International Grid Poster
+    if (styleVariant === 1) {
+      return `
+        <svg viewBox="0 0 400 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(book.title)} 책 표지">
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${theme.bg2}"/>
+              <stop offset="100%" stop-color="${theme.bg1}"/>
+            </linearGradient>
+            <linearGradient id="${spineId}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#000000" stop-opacity="0.42"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="580" fill="url(#${gradId})"/>
+          <!-- Giant Swiss edition number watermark -->
+          <text x="382" y="210" text-anchor="end" fill="#FFFFFF" fill-opacity="0.07" font-family="ui-monospace, monospace" font-size="148" font-weight="800">${esc(numText)}</text>
+          <!-- Swiss grid lines -->
+          <line x1="46" y1="0" x2="46" y2="580" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+          <line x1="22" y1="92" x2="400" y2="92" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+          <line x1="22" y1="498" x2="400" y2="498" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+          <rect x="46" y="34" width="10" height="36" fill="${theme.accent}"/>
+          <text x="68" y="52" fill="${theme.accent}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="13" font-weight="700">${esc(theme.label)}</text>
+          <text x="68" y="70" fill="#FFFFFF" fill-opacity="0.65" font-family="ui-monospace, monospace" font-size="11.5">EDITION ${esc(numText)} ${yearText ? '· ' + esc(yearText) : ''}</text>
+          <g font-family="'Noto Serif KR', Georgia, serif" fill="${theme.ink}" font-weight="700">
+            ${titleLines
+              .map((line, i) => `<text x="58" y="${156 + i * 46}" font-size="${titleLines.length > 2 ? 30 : 36}" letter-spacing="-1">${esc(line)}</text>`)
+              .join('')}
+          </g>
+          <text x="58" y="${168 + titleLines.length * 44}" fill="#CBD5E1" fill-opacity="0.86" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="13">${esc(subText)}</text>
+          <g transform="translate(12, 34)">${buildPortraitMotif(motif, seed, theme.accent, theme.warm)}</g>
+          <text x="58" y="538" fill="${theme.ink}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="15" font-weight="700">${esc(authorText)}</text>
+          <text x="366" y="538" text-anchor="end" fill="${theme.warm}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12" font-weight="700">${tierText}</text>
+          ${spineOverlay}
+        </svg>
+      `;
+    }
+
+    // Style 2: Classic Hardcover Framed Edition
+    if (styleVariant === 2) {
+      return `
+        <svg viewBox="0 0 400 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(book.title)} 책 표지">
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${theme.bg1}"/>
+              <stop offset="100%" stop-color="${theme.bg2}"/>
+            </linearGradient>
+            <linearGradient id="${spineId}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#000000" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="580" fill="url(#${gradId})"/>
+          <!-- Double gold/accent hardcover frame -->
+          <rect x="40" y="28" width="334" height="524" fill="none" stroke="${theme.warm}" stroke-opacity="0.52" stroke-width="1.5"/>
+          <rect x="48" y="36" width="318" height="508" fill="none" stroke="${theme.accent}" stroke-opacity="0.28" stroke-width="1"/>
+          <text x="207" y="72" text-anchor="middle" fill="${theme.warm}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">${esc(theme.label)} · NO.${esc(numText)}</text>
+          <line x1="157" y1="88" x2="257" y2="88" stroke="${theme.warm}" stroke-opacity="0.45" stroke-width="1"/>
+          <g font-family="'Noto Serif KR', Georgia, serif" fill="${theme.ink}" font-weight="700" text-anchor="middle">
+            ${titleLines
+              .map((line, i) => `<text x="207" y="${142 + i * 44}" font-size="${titleLines.length > 2 ? 28 : 33}" letter-spacing="-0.6">${esc(line)}</text>`)
+              .join('')}
+          </g>
+          <text x="207" y="${156 + titleLines.length * 40}" text-anchor="middle" fill="#CBD5E1" fill-opacity="0.8" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12.5">${esc(subText)}</text>
+          <g transform="translate(6, 26)">${buildPortraitMotif(motif, seed, theme.accent, theme.warm)}</g>
+          <line x1="120" y1="484" x2="294" y2="484" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1"/>
+          <text x="207" y="512" text-anchor="middle" fill="${theme.ink}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="15" font-weight="600">${esc(authorText)}</text>
+          <text x="207" y="532" text-anchor="middle" fill="${theme.accent}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="11" font-weight="700">${yearText ? esc(yearText) + ' · ' : ''}${tierText}</text>
+          ${spineOverlay}
+        </svg>
+      `;
+    }
+
+    // Style 3: Modern Split Paperback (Art Top + Warm Paper Bottom)
     return `
       <svg viewBox="0 0 400 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(book.title)} 책 표지">
         <defs>
@@ -338,27 +465,27 @@
             <stop offset="0%" stop-color="${theme.bg1}"/>
             <stop offset="100%" stop-color="${theme.bg2}"/>
           </linearGradient>
+          <linearGradient id="${spineId}" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#000000" stop-opacity="0.42"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+          </linearGradient>
         </defs>
-        <rect width="400" height="580" fill="url(#${gradId})"/>
-        <!-- Subtle book spine crease -->
-        <rect x="0" y="0" width="18" height="580" fill="#000000" fill-opacity="0.26"/>
-        <line x1="19" y1="0" x2="19" y2="580" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
-        <!-- Editorial top rule & edition label -->
-        <rect x="42" y="38" width="320" height="1" fill="#FFFFFF" fill-opacity="0.18"/>
-        <text x="42" y="64" fill="${theme.accent}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="13" font-weight="700">${esc(theme.label)}  <tspan fill="#FFFFFF" fill-opacity="0.58" font-family="ui-monospace, monospace" font-size="11.5">No.${esc(book.number || '001')}</tspan></text>
-        <!-- Book title typography -->
-        <g font-family="'Noto Serif KR', Georgia, serif" fill="${theme.ink}" font-weight="700">
+        <rect width="400" height="310" fill="url(#${gradId})"/>
+        <g transform="translate(0, -172)">${buildPortraitMotif(motif, seed, theme.accent, theme.warm)}</g>
+        <rect x="22" y="310" width="378" height="270" fill="#FAF7F0"/>
+        <rect x="22" y="310" width="378" height="4" fill="${theme.accent}"/>
+        <text x="48" y="46" fill="${theme.accent}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12.5" font-weight="700">${esc(theme.label)}</text>
+        <text x="366" y="46" text-anchor="end" fill="#FFFFFF" fill-opacity="0.72" font-family="ui-monospace, monospace" font-size="12">No.${esc(numText)}</text>
+        <g font-family="'Noto Serif KR', Georgia, serif" fill="#0F172A" font-weight="700">
           ${titleLines
-            .map((line, i) => `<text x="42" y="${118 + i * 44}" font-size="${titleLines.length > 2 ? 30 : 34}" letter-spacing="-0.8">${esc(line)}</text>`)
+            .map((line, i) => `<text x="48" y="${366 + i * 40}" font-size="${titleLines.length > 2 ? 27 : 31}" letter-spacing="-0.8">${esc(line)}</text>`)
             .join('')}
         </g>
-        <text x="42" y="${130 + titleLines.length * 40}" fill="#CBD5E1" fill-opacity="0.82" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="13.5">${esc(subText)}</text>
-        <!-- Geometric motif art -->
-        ${buildPortraitMotif(motif, seed, theme.accent, theme.warm)}
-        <!-- Bottom author band -->
-        <rect x="42" y="514" width="320" height="1" fill="#FFFFFF" fill-opacity="0.18"/>
-        <text x="42" y="544" fill="${theme.ink}" fill-opacity="0.92" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="15" font-weight="600">${esc(authorText)}</text>
-        <text x="362" y="544" text-anchor="end" fill="${theme.warm}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12" font-weight="700">${book.sourceTier === 'original' ? '원문 기반' : '오픈소스 검증'}</text>
+        <text x="48" y="${378 + titleLines.length * 38}" fill="#64748B" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12.5">${esc(subText)}</text>
+        <line x1="48" y1="518" x2="366" y2="518" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="48" y="546" fill="#1E293B" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="14.5" font-weight="700">${esc(authorText)}</text>
+        <text x="366" y="546" text-anchor="end" fill="#0F766E" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="11.5" font-weight="700">${tierText}</text>
+        ${spineOverlay}
       </svg>
     `;
   }
