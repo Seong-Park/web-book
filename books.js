@@ -91,6 +91,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "art-of-war",
     "path": "./art-of-war/",
+    "cover": "./art-of-war/cover.webp",
     "number": "002",
     "title": "손자병법",
     "subtitle": "The Art of War (13 Chapters)",
@@ -166,6 +167,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "superintelligence",
     "path": "./superintelligence/",
+    "cover": "./superintelligence/cover.webp",
     "number": "005",
     "title": "슈퍼인텔리전스",
     "subtitle": "Superintelligence: Paths, Dangers, Strategies (2014)",
@@ -692,6 +694,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "cosmos-sagan",
     "path": "./cosmos-sagan/",
+    "cover": "./cosmos-sagan/cover.webp",
     "number": "026",
     "title": "코스모스",
     "subtitle": "Cosmos (1980)",
@@ -1049,6 +1052,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "peloponnesian-war",
     "path": "./peloponnesian-war/",
+    "cover": "./peloponnesian-war/cover.webp",
     "number": "040",
     "title": "펠로폰네소스 전쟁사",
     "subtitle": "History of the Peloponnesian War (기원전 5세기경)",
@@ -1309,6 +1313,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "competitive-strategy",
     "path": "./competitive-strategy/",
+    "cover": "./competitive-strategy/cover.webp",
     "number": "050",
     "title": "경쟁 전략",
     "subtitle": "Competitive Strategy: Techniques for Analyzing Industries and Competitors (1980)",
@@ -1337,6 +1342,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "democracy-in-america",
     "path": "./democracy-in-america/",
+    "cover": "./democracy-in-america/cover.webp",
     "number": "051",
     "title": "미국의 민주주의",
     "subtitle": "Democracy in America (De la démocratie en Amérique, 1835)",
@@ -1364,6 +1370,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "plato-republic",
     "path": "./plato-republic/",
+    "cover": "./plato-republic/cover.webp",
     "number": "052",
     "title": "국가",
     "subtitle": "The Republic (Politeia, c. 375 BC)",
@@ -1636,6 +1643,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "theory-of-justice-rawls",
     "path": "./theory-of-justice-rawls/",
+    "cover": "./theory-of-justice-rawls/cover.webp",
     "number": "062",
     "title": "정의론",
     "subtitle": "A Theory of Justice",
@@ -1663,6 +1671,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "brain-that-changes-itself",
     "path": "./brain-that-changes-itself/",
+    "cover": "./brain-that-changes-itself/cover.webp",
     "number": "063",
     "title": "기적을 부르는 뇌",
     "subtitle": "The Brain That Changes Itself: Stories of Personal Triumph from the Frontiers of Brain Science",
@@ -1963,6 +1972,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "wisdom-of-the-body-cannon",
     "path": "./wisdom-of-the-body-cannon/",
+    "cover": "./wisdom-of-the-body-cannon/cover.webp",
     "number": "074",
     "title": "몸의 지혜",
     "subtitle": "The Wisdom of the Body (1932)",
