@@ -1,0 +1,30 @@
+name: Weekly Maintenance Routine
+
+on:
+  schedule:
+    # Every Sunday at 06:00 KST (Saturday 21:00 UTC)
+    - cron: '0 21 * * 6'
+  workflow_dispatch:
+
+jobs:
+  weekly-health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run full verification gate (Schema + Security + Prose)
+        run: node scripts/verify-all.mjs --recent 22
+
+      - name: Run performance & bundle budget audit
+        run: node scripts/perf-audit.mjs
