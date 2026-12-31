@@ -40,13 +40,13 @@
 
 ---
 
-## 3. 제로 이미지(Zero-Image) 정책 & 대체 시각화 규칙
+## 3. 표지 아트워크(`cover.webp`) + 본문 제로 래스터 시각화 규칙
 
-저장 용량과 대역폭 비용을 최소화하기 위해 **신규 웹북에는 래스터 이미지(`.jpg`, `.png`, `.webp` 등)를 일절 생성·추가하지 않습니다.**
-
-대신 공용 엔진(`/reader/visuals.js`, `/reader/widgets.js`)의 **코드 기반 시각화**를 적극 활용합니다:
-- **표지**: `books.js`에서 `cover` 속성을 생략하면 `reader/visuals.js`가 카테고리 색상 + `slug` 해시 기반의 고유 SVG 에디토리얼 표지를 자동 렌더링합니다.
-- **본문 시각화 (권당 최소 4개 이상, 최소 3종 이상의 서로 다른 위젯 타입 사용 권장)**:
+- **표지 (`/<slug>/cover.webp` — 필수 1장, `400×600px`, `<= 65 KB`)**:
+  - `generate_image`로 책의 주제에 맞는 **글자 없는(Text-free) 2:3 에디토리얼 일러스트**를 생성한 뒤 `400×600px` 초경량 WebP(`<= 65 KB`)로 저장한다.
+  - `books.js`에 `cover: "./<slug>/cover.webp"`를 등록하면 `reader/visuals.js`가 일러스트 배경 위에 은은한 상하단 그라데이션, 책등 입체감, 그리고 **책 제목(`Noto Serif KR`)과 저자명만** 깔끔하게 자동 합성한다.
+- **본문 시각화 (제로 래스터 유지 — 권당 최소 4개 이상, 최소 3종 이상의 서로 다른 위젯 타입 사용 권장)**:
+  - 본문에는 래스터 이미지를 일절 넣지 않고, 공용 엔진(`/reader/widgets.js`)의 **코드 기반 선언형 위젯**을 적극 활용한다:
   1. `flow`: 인과관계·단계·피드백 루프 개념 도식 (`layout: 'horizontal' | 'vertical'`, `cycleNote`)
   2. `chart`: 책의 핵심 통계·실험 수치를 보여주는 가로 막대 데이터 차트 (`items: [{ label, value, display, tone, note }]`, `caption`)
   3. `quadrant`: 2×2 전략·개념 사분면 매트릭스 (`yTop`, `yBottom`, `xLeft`, `xRight`, `cells` 4개)
