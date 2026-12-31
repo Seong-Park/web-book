@@ -253,10 +253,10 @@
       });
 
       function renderBookCover(b) {
-        if (b.cover) {
-          return `<img src="${esc(b.cover)}" alt="${esc(b.title)} 표지" loading="lazy" />`;
+        if (window.WebBookVisuals) {
+          return window.WebBookVisuals.renderCoverSVG(b);
         }
-        return window.WebBookVisuals ? window.WebBookVisuals.renderCoverSVG(b) : '';
+        return b.cover ? `<img src="${esc(b.cover)}" alt="${esc(b.title)} 표지" loading="lazy" />` : '';
       }
 
       let prevSavedCount = null;

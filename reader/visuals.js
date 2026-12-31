@@ -372,21 +372,16 @@
           <image href="${esc(coverUrl)}" x="0" y="0" width="400" height="580" preserveAspectRatio="xMidYMid slice"/>
           <rect x="0" y="0" width="400" height="230" fill="url(#${scrimTop})"/>
           <rect x="0" y="370" width="400" height="210" fill="url(#${scrimBot})"/>
-          <!-- Top editorial typography -->
-          <text x="40" y="48" fill="${theme.warm}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1">${esc(theme.label)} · NO.${esc(numText)}</text>
-          <g font-family="'Noto Serif KR', Georgia, serif" fill="#FFFFFF" font-weight="700" style="text-shadow:0 2px 12px rgba(0,0,0,0.45)">
+          <!-- Clean title & author typography only -->
+          <g font-family="'Noto Serif KR', Georgia, serif" fill="#FFFFFF" font-weight="700" style="text-shadow:0 2px 14px rgba(0,0,0,0.65)">
             ${titleLines
-              .map((line, i) => `<text x="40" y="${96 + i * 42}" font-size="${titleLines.length > 2 ? 29 : 34}" letter-spacing="-0.8">${esc(line)}</text>`)
+              .map((line, i) => `<text x="40" y="${78 + i * 44}" font-size="${titleLines.length > 2 ? 30 : 35}" letter-spacing="-0.8">${esc(line)}</text>`)
               .join('')}
           </g>
-          <text x="40" y="${108 + titleLines.length * 40}" fill="#E2E8F0" fill-opacity="0.92" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12.5">${esc(subText)}</text>
-          <!-- Bottom author & edition band -->
-          <line x1="40" y1="514" x2="366" y2="514" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
-          <text x="40" y="544" fill="#FFFFFF" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="15" font-weight="700">${esc(authorText)}</text>
-          <text x="366" y="544" text-anchor="end" fill="${theme.warm}" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="12" font-weight="700">${yearText ? esc(yearText) + ' · ' : ''}${tierText}</text>
+          <text x="40" y="544" fill="#FFFFFF" fill-opacity="0.95" font-family="'Pretendard Variable', Pretendard, sans-serif" font-size="16" font-weight="600" style="text-shadow:0 2px 10px rgba(0,0,0,0.7)">${esc(authorText)}</text>
           <!-- Realistic book spine -->
           <rect x="0" y="0" width="20" height="580" fill="url(#${spineId})"/>
-          <line x1="20" y1="0" x2="20" y2="580" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"/>
+          <line x1="20" y1="0" x2="20" y2="580" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
         </svg>
       `;
     }
