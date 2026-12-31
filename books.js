@@ -117,6 +117,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "thinking-fast-and-slow",
     "path": "./thinking-fast-and-slow/",
+    "cover": "./thinking-fast-and-slow/cover.webp",
     "number": "003",
     "title": "생각에 관한 생각",
     "subtitle": "Thinking, Fast and Slow",
@@ -142,6 +143,7 @@ window.LIBRARY_BOOKS = [
   {
     "slug": "origin-of-species",
     "path": "./origin-of-species/",
+    "cover": "./origin-of-species/cover.webp",
     "number": "004",
     "title": "종의 기원",
     "subtitle": "On the Origin of Species (1859 First Edition)",
