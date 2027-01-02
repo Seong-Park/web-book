@@ -15,6 +15,9 @@ description: >-
 Produces publication-grade, zero-image Korean informative non-fiction web-books for `Seong-Park/web-book` through a unified 6-stage editorial and engineering pipeline:
 **Research → Deep Drafting → Fact & Structure Review → Anti-Translationese & Yoo Si-min Idiomatic Polishing → Zero-Image UI/UX Assembly → Automated Validation & Deploy**.
 
+### Scheduled Execution Protocol (Zero Turn-Yielding)
+When invoked by a daily scheduled task (e.g., 05:00 AM KST), the system operates unattended. **Never pause or yield the conversation turn to wait for user input or approval.** Execute the entire pipeline end-to-end in a single continuous autonomous chain: research → parallel drafting → prose audit → schema validation (`validate.mjs`) → `git commit` → **`git push origin main`** → Gmail completion report dispatch. Waiting for user prompts like "이어해" or "push해" is strictly treated as a workflow failure.
+
 ## Dependencies
 Reference and use these installed skills rather than reimplementing their capabilities:
 - **`uv`**: Ensures `uv` is available to execute `scripts/webbook_cli.py` cleanly.
