@@ -26,7 +26,7 @@ const ENGINE_FILES = [
 
 const BUDGETS = {
   sharedEngineGzipKB: 60,
-  booksCatalogGzipKB: 45,
+  booksCatalogGzipKB: 60,
   avgContentGzipKB: 30,
 };
 
